@@ -1,0 +1,107 @@
+using PaCo.Shared;
+using PaCo.Shared.Exercises;
+
+namespace PaCo.Tests;
+
+public class ExerciseTests
+{
+    public static IEnumerable<object[]> AllGenerators() => ExerciseCatalog.Generators.Select(g => new object[] { g.Id });
+
+    [Theory]
+    [MemberData(nameof(AllGenerators))]
+    public void EveryExerciseIsDeterministicAndKnowsItsAnswers(string id)
+    {
+        for (var level = Levels.Min; level <= Levels.Max; level++)
+        {
+            for (var seed = 0; seed < 300; seed++)
+            {
+                var e = ExerciseCatalog.Generate(id, level, seed);
+                Assert.Equal(PaCoJson.Serialize(e), PaCoJson.Serialize(ExerciseCatalog.Generate(id, level, seed)));
+                Assert.NotEmpty(e.Questions);
+                foreach (var q in e.Questions)
+                {
+                    Assert.False(string.IsNullOrWhiteSpace(q.Prompt), $"{id} L{level} S{seed}: empty prompt");
+                    Assert.True(q.Check(q.Answer), $"{id} L{level} S{seed}: answer '{q.Answer}' fails its own check ({q.Prompt})");
+                    if (q.Kind == AnswerKind.Choice)
+                    {
+                        Assert.True(q.Options.Count >= 2, $"{id} L{level} S{seed}: too few options ({q.Prompt})");
+                        Assert.Equal(q.Options.Count, q.Options.Distinct().Count());
+                        Assert.Single(q.Options, o => o == q.Answer);
+                        Assert.All(q.Options.Where(o => o != q.Answer), o => Assert.False(q.Check(o)));
+                    }
+                    if (q.Kind == AnswerKind.Number) Assert.NotNull(Answers.ParseNumber(q.Answer));
+                }
+            }
+        }
+    }
+
+    [Fact]
+    public void StoriesAreAlwaysNewAndContainTheirAnswers()
+    {
+        for (var level = 1; level <= 10; level++)
+        {
+            var texts = new HashSet<string>();
+            for (var seed = 0; seed < 300; seed++)
+            {
+                var e = ReadingStories.Generate(level, seed);
+                texts.Add(e.Passage!);
+                foreach (var q in e.Questions.Where(q => q.Skill is "wer" or "farbe" or "zahl"))
+                    Assert.Contains(q.Answer, e.Passage!, StringComparison.OrdinalIgnoreCase);
+                foreach (var q in e.Questions.Where(q => q.Skill == "wo"))
+                    Assert.Contains(q.Answer, e.Passage!, StringComparison.OrdinalIgnoreCase);
+            }
+            Assert.True(texts.Count >= 295, $"level {level}: only {texts.Count} different stories in 300");
+        }
+    }
+
+    [Fact]
+    public void HigherLevelsMeanLongerTextsAndMoreQuestions()
+    {
+        double Avg(int level, Func<Exercise, int> f) => Enumerable.Range(0, 100).Select(s => f(ReadingStories.Generate(level, s))).Average();
+        Assert.True(Avg(10, e => e.Passage!.Length) > Avg(5, e => e.Passage!.Length));
+        Assert.True(Avg(5, e => e.Passage!.Length) > Avg(1, e => e.Passage!.Length));
+        Assert.True(Avg(10, e => e.Questions.Count) > Avg(1, e => e.Questions.Count));
+        // Hard question types only on higher levels.
+        Assert.DoesNotContain(Enumerable.Range(0, 100).SelectMany(s => ReadingStories.Generate(3, s).Questions), q => q.Skill is "warum" or "reihenfolge" or "nicht");
+        Assert.Contains(Enumerable.Range(0, 100).SelectMany(s => ReadingStories.Generate(9, s).Questions), q => q.Skill == "nicht");
+    }
+
+    [Theory]
+    [InlineData("3,50", "3,5", true)]
+    [InlineData("3.50", "3,5", true)]
+    [InlineData("3,50 €", "3,5", true)]
+    [InlineData("1.000", "1000", true)]
+    [InlineData("12", "13", false)]
+    public void NumbersAreCheckedTolerantly(string input, string answer, bool ok) =>
+        Assert.Equal(ok, new Question { Kind = AnswerKind.Number, Answer = answer }.Check(input));
+
+    [Theory]
+    [InlineData("16:15", true)]
+    [InlineData("16.15", true)]
+    [InlineData("16 Uhr 15", true)]
+    [InlineData("16:50", false)]
+    public void TimesAreCheckedTolerantly(string input, bool ok) =>
+        Assert.Equal(ok, new Question { Kind = AnswerKind.Time, Answer = "16:15" }.Check(input));
+
+    [Fact]
+    public void LevelAdaptsToResults()
+    {
+        Assert.Equal(5, Levels.Next(4, 5, 5));   // 100 % → up
+        Assert.Equal(4, Levels.Next(4, 3, 5));   // 60 % → stay
+        Assert.Equal(3, Levels.Next(4, 2, 5));   // 40 % → down
+        Assert.Equal(10, Levels.Next(10, 5, 5)); // never above 10
+        Assert.Equal(1, Levels.Next(1, 0, 5));
+    }
+
+    [Fact]
+    public void CurriculumPointsToExistingGeneratorsAndIsFoundByLanguage()
+    {
+        var de = ExerciseCatalog.CurriculumFor("DE", "de-DE");
+        Assert.NotNull(de);
+        Assert.All(de!.Topics.Where(t => t.GeneratorId is not null), t => Assert.NotNull(ExerciseCatalog.Generator(t.GeneratorId!)));
+        Assert.All(ExerciseCatalog.Generators, g => Assert.StartsWith(g.Language + ".", g.Id));
+        Assert.Same(de, ExerciseCatalog.CurriculumFor("AT", "de")); // no Austrian one yet → German of Germany
+        Assert.Null(ExerciseCatalog.CurriculumFor("GB", "en"));     // no English exercises yet
+        Assert.Contains(de.TopicsForGrade(2), t => t.GeneratorId == ReadingStories.TopicId);
+    }
+}
