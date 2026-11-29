@@ -79,13 +79,39 @@ def rebuild(ex, tr):
     return out
 
 
+def translate_batch(tr, batch, lang):
+    """Several exercises in ONE request (texts + shared context); yields (exercise, translated, error).
+    If the whole batch fails the checks, its exercises are translated one by one, so only faulty ones are lost."""
+    parts = [texts_of(ex) for ex in batch]
+    failure = None
+    try:
+        flat = tr.translate([t for p in parts for t in p], lang, CONTEXT)
+    except TranslationError as e:
+        if len(batch) == 1:
+            flat, failure = None, str(e)
+        else:
+            for ex in batch:
+                yield from translate_batch(tr, [ex], lang)
+            return
+    pos = 0
+    for ex, p in zip(batch, parts):
+        try:
+            if flat is None:
+                raise TranslationError(failure)
+            yield ex, rebuild(ex, flat[pos:pos + len(p)]), None
+        except TranslationError as e:
+            yield ex, None, str(e)
+        pos += len(p)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", required=True, help="comma separated language codes, e.g. fr,it")
     ap.add_argument("--topic", action="append", help="only these generator ids (default: all translatable)")
     ap.add_argument("--levels", default="1-10")
     ap.add_argument("--per-level", type=int, default=20)
-    ap.add_argument("--backend", default="auto", choices=["auto", "ollama", "deepl"])
+    ap.add_argument("--batch", type=int, default=8, help="exercises per request (split automatically if too long)")
+    ap.add_argument("--backend", default="auto", choices=["auto", "local", "ollama", "deepl"])
     ap.add_argument("--model")
     ap.add_argument("--ollama-url")
     ap.add_argument("--out", default=os.path.join(ROOT, "src", "PaCo.Server", "ExerciseBank"))
@@ -111,20 +137,18 @@ def main():
                 seed0 = level * 100000 + 1 + max([i["exercise"]["seed"] % 100000 for i in mine], default=0)
                 candidates = export(topic, level, need * 2, seed0)
                 added = 0
-                for ex in candidates:
-                    bank_id = f"{lang}:{topic}:{level}:{ex['seed']}"
-                    if added >= need or bank_id in have:
-                        continue
-                    try:
-                        texts = texts_of(ex)
-                        item = rebuild(ex, tr.translate(texts, lang, CONTEXT))
-                    except TranslationError as e:
-                        rejected += 1
-                        print(f"    ✗ {topic} {level}/{ex['seed']}: {str(e)[:120]}")
-                        continue
-                    bank["items"].append({"id": bank_id, "exercise": item})
-                    have.add(bank_id)
-                    added += 1
+                queue = [ex for ex in candidates if f"{lang}:{topic}:{level}:{ex['seed']}" not in have]
+                while queue and added < need:
+                    batch, queue = queue[:min(a.batch, need - added)], queue[min(a.batch, need - added):]
+                    for ex, item, error in translate_batch(tr, batch, lang):
+                        if error:
+                            rejected += 1
+                            print(f"    ✗ {topic} {level}/{ex['seed']}: {error[:120]}")
+                            continue
+                        bank_id = f"{lang}:{topic}:{level}:{ex['seed']}"
+                        bank["items"].append({"id": bank_id, "exercise": item})
+                        have.add(bank_id)
+                        added += 1
                 print(f"{lang} {topic} Stufe {level}: +{added}")
                 bank["updated"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
                 with open(path, "w", encoding="utf-8", newline="\n") as f:   # saved after every step – can be stopped any time

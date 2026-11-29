@@ -43,10 +43,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lang", help="comma separated language codes (default: all)")
     ap.add_argument("--catalog", choices=list(CATALOGS), action="append")
-    ap.add_argument("--backend", default="auto", choices=["auto", "ollama", "deepl"])
+    ap.add_argument("--backend", default="auto", choices=["auto", "local", "ollama", "deepl"])
     ap.add_argument("--model")
     ap.add_argument("--ollama-url")
-    ap.add_argument("--batch", type=int, default=25)
+    ap.add_argument("--batch", type=int, default=80, help="texts per request (split automatically if too long)")
     a = ap.parse_args()
     tr = Translator(a.backend, a.ollama_url, a.model, style=STYLE)
     langs = a.lang.split(",") if a.lang else [l for l in LANGUAGE_NAMES if l != "de"]
