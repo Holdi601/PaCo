@@ -53,6 +53,12 @@ internal sealed class Enforcer : BackgroundService
         /// <summary>Learning label the shown lock screen was given (to update it when the parents change learning mode).</summary>
         public string? LockLearning;
         public bool? LastLearnable;
+        /// <summary>The exercise block on screen (re-generated from topic/level/seed for checking).</summary>
+        public string? PracticeTopic;
+        public int PracticeLevel;
+        public int PracticeSeed;
+        public TimeSpan PracticeStart = Mono.Never;
+        public TimeSpan PracticeRetryAt = Mono.Never;
         public string? LastAudio;
         public DateOnly LearnWarnDay;
         public HashSet<int> LearnWarned = [];
@@ -423,6 +429,7 @@ internal sealed class Enforcer : BackgroundService
         var (title, text) = BlockText(child, eval);
         var lang = child.Language;
         var learning = learnable ? LearningLabel(child) : null;
+        var practice = PracticeLabel(child, eval, track);
         if (track.LastLearnable != learnable)
         {
             track.LastLearnable = learnable;
@@ -440,18 +447,18 @@ internal sealed class Enforcer : BackgroundService
         {
             if (connected && !track.LockRequested)
             {
-                await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning });
+                await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice });
                 track.LockRequested = true;
                 track.LockRequestedAt = Mono.Now;
-                track.LockLearning = learning;
+                track.LockLearning = learning + "|" + practice;
                 lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.Locked, EventText(eval.Reason, logoff: false), child.ChildId);
             }
-            else if (connected && track.LockRequested && agent?.LockShown == true && track.LockLearning != learning)
+            else if (connected && track.LockRequested && agent?.LockShown == true && track.LockLearning != learning + "|" + practice)
             {
                 // Parents switched learning mode on/off (or changed the learning groups) while the lock screen is up.
                 Log.Info($"{child.Name}: Sperrbildschirm aktualisiert (Lernen: {learning ?? "-"})");
-                await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning });
-                track.LockLearning = learning;
+                await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice });
+                track.LockLearning = learning + "|" + practice;
             }
             else if (connected && track.LockRequested && agent?.LockShown != true && Mono.Since(track.LockRequestedAt) > LockConfirmTimeout)
             {
@@ -471,20 +478,20 @@ internal sealed class Enforcer : BackgroundService
             if (track.ExpiredDuringUse)
             {
                 track.LogoffAt = now + LogoffDelayAfterExpiry;
-                if (connected) await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Seconds = (int)LogoffDelayAfterExpiry.TotalSeconds });
+                if (connected) await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice, Seconds = (int)LogoffDelayAfterExpiry.TotalSeconds });
             }
             else
             {
                 // Logged in although no time is left: short window to type an unlock code, then sign out.
                 track.LogoffAt = now + LogoffCountdownAfterLogin;
-                if (connected) await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Seconds = (int)LogoffCountdownAfterLogin.TotalSeconds });
+                if (connected) await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice, Seconds = (int)LogoffCountdownAfterLogin.TotalSeconds });
             }
             track.LockRequested = connected;
         }
         else if (!track.LockRequested && connected)
         {
             var left = (int)Math.Max(1, (track.LogoffAt.Value - now).TotalSeconds);
-            await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Seconds = left });
+            await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice, Seconds = left });
             track.LockRequested = true;
         }
 
@@ -663,6 +670,16 @@ internal sealed class Enforcer : BackgroundService
                 await CloseNonLearningAsync(sessionId, child, windows, msg.AudioProcesses ?? []);
                 break;
 
+            case IpcMessage.ExerciseRequest when child is not null && policy is not null:
+                await StartPracticeAsync(sessionId, child, policy);
+                break;
+
+            case IpcMessage.ExerciseAnswers when child is not null && policy is not null:
+                string[] answers;
+                try { answers = PaCoJson.Deserialize<string[]>(msg.Text ?? "[]") ?? []; } catch (System.Text.Json.JsonException) { answers = []; }
+                await CheckPracticeAsync(sessionId, child, policy, answers.Take(50).Select(a => Cut(a ?? "", 100)).ToArray());
+                break;
+
             case IpcMessage.LockState:
                 var a = _agents.Get(sessionId);
                 if (a is not null) a.LockShown = msg.Flag;
@@ -733,6 +750,102 @@ internal sealed class Enforcer : BackgroundService
             Title = L.In(child.Language, "Lernzeit für heute aufgebraucht"),
             Text = L.In(child.Language, "Lern-Apps und Lern-Websites zählen ab jetzt als normale PC-Zeit."),
         });
+    }
+
+    /// <summary>
+    /// Text for the "Übung" button, or null: exercises only when the day's time is used up (not when the parents
+    /// locked the PC or outside the allowed hours – extra minutes would not help there) and blocks are left today.
+    /// </summary>
+    private string? PracticeLabel(ChildPolicy child, Evaluation eval, Track track)
+    {
+        var s = child.Practice;
+        if (!s.Enabled || child.Paused || child.LockedByParent || eval.Reason != BlockReason.LimitReached) return null;
+        if (s.Topics.All(t => PaCo.Shared.Exercises.ExerciseCatalog.Generator(t) is null)) return null;
+        int done;
+        lock (_rt.Gate) done = PaCo.Shared.Exercises.Practice.BlocksToday(_rt.State.UsageFor(child.ChildId, eval.Day));
+        var left = s.BlocksPerDay - done;
+        if (left <= 0) return null;
+        return L.In(child.Language, "Löse eine Übung und bekomme {0} Minuten dazu. Heute noch {1}.", s.MinutesPerBlock, left);
+    }
+
+    /// <summary>"Übung" pressed: pick a topic and level, generate a NEW exercise, show it without the answers.</summary>
+    private async Task StartPracticeAsync(int sessionId, ChildPolicy child, PolicyDocument policy)
+    {
+        Track? track;
+        lock (_tracksGate) _tracks.TryGetValue(sessionId, out track);
+        if (track is null) return;
+        Evaluation eval;
+        lock (_rt.Gate)
+        {
+            var now = _rt.Now();
+            var tz = FamilyClock.Resolve(policy.TimeZoneId);
+            eval = TimeRules.Evaluate(child, _rt.State.UsageFor(child.ChildId, FamilyClock.Day(now, tz)), now, tz);
+        }
+        if (PracticeLabel(child, eval, track) is null)
+        {
+            await _agents.SendAsync(sessionId, new IpcMessage { Type = IpcMessage.ExerciseResult, Flag = false, Text = L.In(child.Language, "Für heute gibt es keine Übungen mehr.") });
+            return;
+        }
+        if (Mono.Now < track.PracticeRetryAt)
+        {
+            var wait = (int)Math.Ceiling((track.PracticeRetryAt - Mono.Now).TotalSeconds);
+            await _agents.SendAsync(sessionId, new IpcMessage { Type = IpcMessage.ExerciseResult, Flag = false, Text = L.In(child.Language, "Bitte warte noch {0} Sekunden, dann kannst du es nochmal versuchen.", wait) });
+            return;
+        }
+        var s = child.Practice;
+        var topics = s.Topics.Where(t => PaCo.Shared.Exercises.ExerciseCatalog.Generator(t) is not null).ToList();
+        var topic = topics[Random.Shared.Next(topics.Count)];
+        int level;
+        lock (_rt.Gate) level = s.Adaptive ? _rt.State.PracticeLevels.GetValueOrDefault($"{child.ChildId:N}|{topic}", s.Level) : s.Level;
+        var seed = Random.Shared.Next();
+        var exercise = PaCo.Shared.Exercises.ExerciseCatalog.Generate(topic, level, seed);
+        (track.PracticeTopic, track.PracticeLevel, track.PracticeSeed, track.PracticeStart) = (topic, exercise.Level, seed, Mono.Now);
+        Log.Info($"{child.Name}: Übung {topic}, Stufe {exercise.Level}");
+        await _agents.SendAsync(sessionId, new IpcMessage { Type = IpcMessage.ShowExercise, Text = PaCoJson.Serialize(PaCo.Shared.Exercises.Practice.WithoutAnswers(exercise)) });
+    }
+
+    /// <summary>Checks the answers against the re-generated exercise; a passed block earns the minutes (like a code).</summary>
+    private async Task CheckPracticeAsync(int sessionId, ChildPolicy child, PolicyDocument policy, string[] answers)
+    {
+        Track? track;
+        lock (_tracksGate) _tracks.TryGetValue(sessionId, out track);
+        if (track?.PracticeTopic is not { } topic) return;
+        track.PracticeTopic = null; // one answer per block
+        var s = child.Practice;
+        var exercise = PaCo.Shared.Exercises.ExerciseCatalog.Generate(topic, track.PracticeLevel, track.PracticeSeed);
+        var (correct, skills) = PaCo.Shared.Exercises.Practice.Check(exercise, answers);
+        var total = exercise.Questions.Count;
+        var passed = PaCo.Shared.Exercises.Practice.Passed(s, correct, total);
+        var seconds = (int)Math.Min(3600, (Mono.Now - track.PracticeStart).TotalSeconds);
+        string text;
+        lock (_rt.Gate)
+        {
+            var now = _rt.Now();
+            var day = FamilyClock.Day(now, FamilyClock.Resolve(policy.TimeZoneId));
+            var usage = _rt.State.UsageFor(child.ChildId, day);
+            var minutes = passed && PaCo.Shared.Exercises.Practice.BlocksToday(usage) < s.BlocksPerDay ? s.MinutesPerBlock : 0;
+            if (minutes > 0)
+                usage.Codes.Add(new RedeemedCode { Nonce = PaCo.Shared.Exercises.Practice.RewardNonceBase + usage.Codes.Count, Minutes = minutes, RedeemedUtc = now });
+            if (s.Adaptive)
+                _rt.State.PracticeLevels[$"{child.ChildId:N}|{topic}"] = PaCo.Shared.Exercises.Levels.Next(track.PracticeLevel, correct, total);
+            _rt.State.PendingPractice.Add(new PaCo.Shared.Exercises.PracticeResult
+            {
+                ChildId = child.ChildId, TimeUtc = now, TopicId = topic, Level = track.PracticeLevel, Correct = correct, Total = total,
+                Seconds = seconds, Minutes = minutes, Skills = skills,
+            });
+            if (_rt.State.PendingPractice.Count > 200) _rt.State.PendingPractice.RemoveRange(0, _rt.State.PendingPractice.Count - 200);
+            _rt.State.AddEvent(minutes > 0 ? DeviceEventKind.Unlocked : DeviceEventKind.Info, minutes > 0
+                ? LocText.Of("Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu", correct, total, minutes)
+                : LocText.Of("Übung nicht geschafft ({0} von {1} richtig)", correct, total), child.ChildId);
+            _rt.SaveIfNeeded(force: true);
+            text = minutes > 0
+                ? L.In(child.Language, "Super! {0} von {1} richtig – du bekommst {2} Minuten dazu.", correct, total, minutes)
+                : L.In(child.Language, "{0} von {1} richtig – das reicht leider noch nicht. In 2 Minuten kannst du eine neue Übung versuchen.", correct, total);
+            if (minutes == 0) track.PracticeRetryAt = Mono.Now + PaCo.Shared.Exercises.Practice.RetryWait;
+        }
+        Log.Info($"{child.Name}: Übung {topic} Stufe {track.PracticeLevel}: {correct}/{total}");
+        _rt.RequestSyncNow();
+        await _agents.SendAsync(sessionId, new IpcMessage { Type = IpcMessage.ExerciseResult, Flag = passed, Text = text });
     }
 
     /// <summary>The child pressed "Lernen": re-checked here – the lock screen only asks.</summary>

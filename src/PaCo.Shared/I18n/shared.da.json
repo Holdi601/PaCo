@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Tændt i hjemmenetværket, men PaCo har ikke meldt sig siden {0} – forældrene har fået besked.",
  "Im Lernmodus geschlossen: {0}": "Lukket i læringstilstand: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Læringstilstand startet – kun lære-apps, læringshjemmesider og hjælpemidler",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tid til »{0}« brugt op – browseren genstartet, så intet kører videre i baggrunden"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tid til »{0}« brugt op – browseren genstartet, så intet kører videre i baggrunden",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Øvelse løst ({0} ud af {1} rigtige) – {2} minutter ekstra",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Øvelse ikke bestået ({0} ud af {1} rigtige)"
 }

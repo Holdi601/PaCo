@@ -140,6 +140,56 @@
         </div>
     </section>
 
+    <section class="card mb-3" aria-labelledby="sec-practice">
+        <div class="card-header" id="sec-practice"><span class="head-ico" aria-hidden="true"><span class="ico ico-check-circle" aria-hidden="true"></span></span>@T("Übungen gegen Zusatzzeit")</div>
+        <div class="card-body">
+            <input type="hidden" name="PracticeForm" value="true" />
+            @if (Model.PracticeCurriculum is null)
+            {
+                <p class="form-text mt-0">@T("Für die Sprache dieses Kindes gibt es noch keine Übungen.")</p>
+            }
+            else
+            {
+                <p class="form-text mt-0">@T("Ist die Zeit aufgebraucht, kann das Kind auf dem Sperrbildschirm eine Übung lösen. Jede Übung ist neu erzeugt. Mit mindestens 80 % richtig bekommt es die eingestellten Minuten dazu. Keine Auswahl = keine Übungen.")</p>
+                <fieldset class="mb-3">
+                    <legend class="form-label">@T("Themen")</legend>
+                    @foreach (var subject in Model.PracticeCurriculum.Subjects)
+                    {
+                        <div class="fw-semibold small mt-2">@subject.Name</div>
+                        @foreach (var t in subject.Areas.SelectMany(a => a.Topics).Where(t => t.GeneratorId is not null))
+                        {
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="PracticeTopics" value="@t.GeneratorId" id="pt-@t.Id" checked="@Model.PracticeTopics.Contains(t.GeneratorId!)" />
+                                <label class="form-check-label" for="pt-@t.Id">@t.Title <span class="text-muted small">(@F("Klasse {0}–{1}", t.FromGrade, t.ToGrade))</span></label>
+                            </div>
+                        }
+                    }
+                </fieldset>
+                <div class="row g-3 align-items-end">
+                    <div class="col-6 col-md-3">
+                        <label asp-for="PracticeLevel" class="form-label">@T("Schwierigkeit (1–10)")</label>
+                        <input asp-for="PracticeLevel" class="form-control" type="number" min="1" max="10" inputmode="numeric" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label asp-for="PracticeMinutes" class="form-label">@T("Minuten pro Übung")</label>
+                        <input asp-for="PracticeMinutes" class="form-control" type="number" min="1" max="120" inputmode="numeric" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label asp-for="PracticeBlocks" class="form-label">@T("Übungen pro Tag höchstens")</label>
+                        <input asp-for="PracticeBlocks" class="form-control" type="number" min="1" max="20" inputmode="numeric" />
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <div class="form-check form-switch">
+                            <input asp-for="PracticeAdaptive" class="form-check-input" role="switch" />
+                            <label asp-for="PracticeAdaptive" class="form-check-label">@T("Schwierigkeit passt sich an")</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-text">@T("Stufe 1–2: Hauptsachen, 3–4: einzelne Angaben, 5–6: wer hat was getan, wo genau, warum, 7–8: Nebensachen und Verwechslungen, 9–10: Antworten selbst schreiben. Passt sich an: ab 80 % richtig eine Stufe höher, unter 50 % eine niedriger – die eingestellte Stufe ist der Start.")</div>
+            }
+        </div>
+    </section>
+
     <section class="card mb-3" aria-labelledby="sec-web">
         <div class="card-header" id="sec-web"><span class="head-ico" aria-hidden="true"><span class="ico ico-globe" aria-hidden="true"></span></span>@T("Internet")</div>
         <div class="card-body">

@@ -28,6 +28,12 @@ internal sealed class ClientState
     /// <summary>Alarm hits not yet delivered to the server (kept across reboots / offline).</summary>
     public List<AlertReport> PendingAlerts { get; set; } = [];
 
+    /// <summary>Exercise blocks not yet reported to the server.</summary>
+    public List<PaCo.Shared.Exercises.PracticeResult> PendingPractice { get; set; } = [];
+
+    /// <summary>Current level per child and exercise topic ("childId|topic"), when the level adapts.</summary>
+    public Dictionary<string, int> PracticeLevels { get; set; } = [];
+
     /// <summary>Audio was muted by PaCo and must be restored the next time the child is allowed again.</summary>
     public bool AudioMutedByPaCo { get; set; }
 

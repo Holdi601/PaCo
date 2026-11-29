@@ -52,6 +52,28 @@ public sealed class EditModel(PaCoDb db) : PageModel
     [BindProperty]
     public bool GroupsForm { get; set; }
 
+    // ----- Exercises that earn extra minutes -----
+    [BindProperty]
+    public bool PracticeForm { get; set; }
+
+    [BindProperty]
+    public List<string> PracticeTopics { get; set; } = [];
+
+    [BindProperty]
+    public bool PracticeAdaptive { get; set; } = true;
+
+    [BindProperty]
+    public int PracticeLevel { get; set; } = 3;
+
+    [BindProperty]
+    public int PracticeMinutes { get; set; } = 10;
+
+    [BindProperty]
+    public int PracticeBlocks { get; set; } = 3;
+
+    /// <summary>Topics with a generator from the curriculum of the child's language (null = none in that language yet).</summary>
+    public PaCo.Shared.Exercises.Curriculum? PracticeCurriculum { get; private set; }
+
     /// <summary>Set by the "add group" buttons (preset id) – saves the form and adds the group.</summary>
     [BindProperty]
     public string? AddGroupPreset { get; set; }
@@ -201,6 +223,8 @@ public sealed class EditModel(PaCoDb db) : PageModel
 
     private async Task LoadKnownAppsAsync(Guid childId)
     {
+        var lang = await db.Children.Where(c => c.Id == childId).Select(c => c.Language).FirstOrDefaultAsync() ?? "de";
+        PracticeCurriculum = PaCo.Shared.Exercises.ExerciseCatalog.CurriculumFor(null, lang);
         var deviceIds = await db.DeviceAccounts.Where(a => a.ChildId == childId).Select(a => a.DeviceId).Distinct().ToListAsync();
         ChildDevices = (await db.Devices.Where(d => deviceIds.Contains(d.Id) && !d.Revoked).ToListAsync())
             .OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase).Select(d => (d.Id, d.Name)).ToList();
@@ -304,6 +328,15 @@ public sealed class EditModel(PaCoDb db) : PageModel
             child.BlockSystemTools = BlockSystemTools;
         }
         child.BlockStore = BlockStore;
+        if (PracticeForm)
+        {
+            var valid = PracticeTopics.Where(t => PaCo.Shared.Exercises.ExerciseCatalog.Generator(t) is not null).Distinct().Take(30).ToList();
+            child.PracticeJson = PaCoJson.Serialize(new PaCo.Shared.Exercises.PracticeSettings
+            {
+                Topics = valid, Adaptive = PracticeAdaptive, Level = Math.Clamp(PracticeLevel, 1, 10),
+                MinutesPerBlock = Math.Clamp(PracticeMinutes, 1, 120), BlocksPerDay = Math.Clamp(PracticeBlocks, 1, 20),
+            });
+        }
         if (GroupsForm)
         {
             var old = child.GetTimeGroups().ToDictionary(g => g.Id);
@@ -365,6 +398,12 @@ public sealed class EditModel(PaCoDb db) : PageModel
         Name = c.Name;
         ChildLanguage = Languages.IsSupported(c.Language) ? CanonicalLanguage(c.Language) : Languages.Source;
         ExpiryAction = c.ExpiryAction;
+        var practice = c.GetPractice();
+        PracticeTopics = practice.Topics.ToList();
+        PracticeAdaptive = practice.Adaptive;
+        PracticeLevel = practice.Level;
+        PracticeMinutes = practice.MinutesPerBlock;
+        PracticeBlocks = practice.BlocksPerDay;
         LearningAfterExpiry = c.LearningAfterExpiry;
         LearningOutsideWindow = c.LearningOutsideWindow;
         LearningMinutesPerDay = c.LearningMinutesPerDay;

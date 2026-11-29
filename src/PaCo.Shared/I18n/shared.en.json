@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "On in the home network, but PaCo has not reported in since {0} – the parents have been notified.",
  "Im Lernmodus geschlossen: {0}": "Closed in learning mode: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Learning mode started – only learning apps, learning websites and aids",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Time for “{0}” used up – browser restarted so that nothing keeps playing in the background"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Time for “{0}” used up – browser restarted so that nothing keeps playing in the background",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Exercise solved ({0} of {1} right) – {2} more minutes",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Exercise not passed ({0} of {1} right)"
 }

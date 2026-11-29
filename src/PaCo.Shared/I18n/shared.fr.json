@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Allumé dans le réseau domestique, mais PaCo ne donne plus de nouvelles depuis {0} – les parents ont été prévenus.",
  "Im Lernmodus geschlossen: {0}": "Fermé en mode apprentissage : {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Mode apprentissage démarré – seulement applis, sites d'apprentissage et outils",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Temps pour « {0} » épuisé – navigateur redémarré pour que rien ne continue en arrière-plan"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Temps pour « {0} » épuisé – navigateur redémarré pour que rien ne continue en arrière-plan",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Exercice réussi ({0} sur {1} justes) – {2} minutes de plus",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Exercice non réussi ({0} sur {1} justes)"
 }

@@ -26,6 +26,10 @@ internal sealed record IpcMessage
     public const string CloseTab = "closeTab";
     /// <summary>Learning mode on/off (Flag); while on, the agent reports the programs with visible windows.</summary>
     public const string LearningMode = "learningMode";
+    /// <summary>An exercise to solve on the lock screen (Text = JSON, without answers).</summary>
+    public const string ShowExercise = "showExercise";
+    /// <summary>Result of the checked exercise (Flag = minutes earned, Text = message).</summary>
+    public const string ExerciseResult = "exerciseResult";
 
     // Agent → service
     public const string Hello = "hello";
@@ -41,6 +45,10 @@ internal sealed record IpcMessage
     public const string StartLearning = "startLearning";
     /// <summary>Programs with visible windows in the session (learning mode only).</summary>
     public const string Windows = "windows";
+    /// <summary>The child pressed "Übung" on the lock screen.</summary>
+    public const string ExerciseRequest = "exerciseRequest";
+    /// <summary>The child's answers (Text = JSON string array).</summary>
+    public const string ExerciseAnswers = "exerciseAnswers";
 
     public string Type { get; init; } = "";
 
@@ -81,6 +89,9 @@ internal sealed record IpcMessage
 
     /// <summary>ShowLock: names of the learning groups if learning mode is possible (null = no "Lernen" button).</summary>
     public string? Learning { get; init; }
+
+    /// <summary>ShowLock: text for the "Übung" button area if exercises can earn time now (null = no button).</summary>
+    public string? Practice { get; init; }
 
     public IReadOnlyList<WindowProcess>? WindowProcesses { get; init; }
 

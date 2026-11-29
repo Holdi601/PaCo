@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Zapnutý v domácí síti, ale PaCo se neozývá od {0} – rodiče byli upozorněni.",
  "Im Lernmodus geschlossen: {0}": "Zavřeno v režimu učení: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Režim učení spuštěn – jen výukové aplikace, weby a pomůcky",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Čas pro „{0}“ vypršel – prohlížeč restartován, aby nic nehrálo na pozadí"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Čas pro „{0}“ vypršel – prohlížeč restartován, aby nic nehrálo na pozadí",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Cvičení vyřešeno ({0} z {1} správně) – {2} minut navíc",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Cvičení nezvládnuto ({0} z {1} správně)"
 }

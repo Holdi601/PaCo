@@ -92,6 +92,9 @@ public sealed record ChildPolicy
     /// </summary>
     public int? LearningMinutesPerDay { get; init; }
 
+    /// <summary>Exercises on the lock screen that earn extra minutes (see <see cref="Exercises.PracticeSettings"/>).</summary>
+    public Exercises.PracticeSettings Practice { get; init; } = new();
+
     /// <summary>Exactly 7 entries, index = <see cref="DayOfWeek"/> (0 = Sunday).</summary>
     public IReadOnlyList<DayRule> Days { get; init; } = Enumerable.Repeat(DayRule.Unrestricted, 7).ToArray();
 

@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Ar siúl sa líonra baile, ach níl PaCo tar éis teagmháil a dhéanamh ó {0} – cuireadh na tuismitheoirí ar an eolas.",
  "Im Lernmodus geschlossen: {0}": "Dúnta sa mhód foghlama: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Mód foghlama tosaithe – aipeanna, suíomhanna foghlama agus áiseanna amháin",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Am do “{0}” ídithe – atosaíodh an brabhsálaí ionas nach seinnfidh aon rud sa chúlra"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Am do “{0}” ídithe – atosaíodh an brabhsálaí ionas nach seinnfidh aon rud sa chúlra",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Cleachtadh réitithe ({0} as {1} ceart) – {2} nóiméad breise",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Níor éirigh leis an gcleachtadh ({0} as {1} ceart)"
 }

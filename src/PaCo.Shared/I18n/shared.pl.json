@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Włączony w sieci domowej, ale PaCo nie zgłasza się od {0} – rodzice zostali powiadomieni.",
  "Im Lernmodus geschlossen: {0}": "Zamknięte w trybie nauki: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Tryb nauki włączony – tylko aplikacje, strony do nauki i pomoce",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Czas na „{0}” się skończył – przeglądarka uruchomiona ponownie, by nic nie grało w tle"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Czas na „{0}” się skończył – przeglądarka uruchomiona ponownie, by nic nie grało w tle",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Ćwiczenie rozwiązane ({0} z {1} dobrze) – {2} minut więcej",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Ćwiczenie nie zaliczone ({0} z {1} dobrze)"
 }

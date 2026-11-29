@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "홈 네트워크에서 켜져 있지만 PaCo는 {0} 이후 연락이 없습니다. 부모에게 알렸습니다.",
  "Im Lernmodus geschlossen: {0}": "학습 모드에서 닫음: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "학습 모드 시작 – 학습 앱, 학습 웹사이트, 보조 도구만",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "‘{0}’ 시간이 끝남 – 백그라운드에서 아무것도 재생되지 않도록 브라우저를 다시 시작함"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "‘{0}’ 시간이 끝남 – 백그라운드에서 아무것도 재생되지 않도록 브라우저를 다시 시작함",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "연습 문제 해결({1}문제 중 {0}문제 정답) – {2}분 추가",
+ "Übung nicht geschafft ({0} von {1} richtig)": "연습 문제 통과 못 함({1}문제 중 {0}문제 정답)"
 }

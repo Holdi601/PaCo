@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Включен в домашната мрежа, но PaCo не се е обаждал от {0} – родителите са уведомени.",
  "Im Lernmodus geschlossen: {0}": "Затворено в режим на учене: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Режимът на учене е включен – само приложения, сайтове за учене и помагала",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Времето за „{0}“ изтече – браузърът е рестартиран, за да не свири нищо на заден план"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Времето за „{0}“ изтече – браузърът е рестартиран, за да не свири нищо на заден план",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Упражнението е решено ({0} от {1} верни) – {2} минути повече",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Упражнението не е издържано ({0} от {1} верни)"
 }

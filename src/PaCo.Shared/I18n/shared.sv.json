@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "På i hemnätverket, men PaCo har inte hört av sig sedan {0} – föräldrarna har meddelats.",
  "Im Lernmodus geschlossen: {0}": "Stängt i inlärningsläget: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Inlärningsläge startat – bara inlärningsappar, inlärningssajter och hjälpmedel",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tiden för ”{0}” är slut – webbläsaren startades om så att inget fortsätter spela i bakgrunden"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tiden för ”{0}” är slut – webbläsaren startades om så att inget fortsätter spela i bakgrunden",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Övning löst ({0} av {1} rätt) – {2} minuter extra",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Övning inte klarad ({0} av {1} rätt)"
 }

@@ -62,5 +62,7 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "在家用網路中已開機，但 PaCo 自 {0} 起沒有回報——已通知家長。",
  "Im Lernmodus geschlossen: {0}": "在學習模式下關閉：{0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "學習模式已開始——僅學習應用程式、學習網站和輔助工具",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "「{0}」的時間已用完——瀏覽器已重新啟動，背景不會再繼續播放"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "「{0}」的時間已用完——瀏覽器已重新啟動，背景不會再繼續播放",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "練習完成（{1} 題答對 {0} 題）——多得 {2} 分鐘",
+ "Übung nicht geschafft ({0} von {1} richtig)": "練習未通過（{1} 題答對 {0} 題）"
 }
