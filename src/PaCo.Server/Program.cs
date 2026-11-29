@@ -9,6 +9,8 @@ using PaCo.Server.Services;
 
 if (args.Length > 0 && AdminCli.IsCommand(args[0]))
     return await AdminCli.RunAsync(args);
+if (args.Length > 0 && args[0] == "upnp")
+    return await Upnp.RunCliAsync(args[1..]);
 
 var builder = WebApplication.CreateBuilder(args);
 var opts = builder.Configuration.GetSection(ServerOptions.Section).Get<ServerOptions>() ?? new ServerOptions();
@@ -28,6 +30,7 @@ builder.Services.AddScoped<IFamilyContext, HttpFamilyContext>();
 builder.Services.AddDbContext<PaCoDb>(o => o.UseSqlite($"Data Source={Path.Combine(opts.DataDir, "paco.db")}"));
 builder.Services.AddSingleton<SigningKeyStore>();
 builder.Services.AddSingleton<ClientPackage>();
+builder.Services.AddSingleton<ExerciseBank>();
 builder.Services.AddSingleton<TlsCertificateProvider>();
 builder.Services.AddScoped<PolicyBuilder>();
 builder.Services.AddScoped<ParentActions>();

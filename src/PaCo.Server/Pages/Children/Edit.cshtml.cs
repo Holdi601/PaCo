@@ -43,7 +43,7 @@ public sealed class GroupInput
     public bool Remove { get; set; }
 }
 
-public sealed class EditModel(PaCoDb db) : PageModel
+public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank) : PageModel
 {
     /// <summary>Per-app/site limits and learning time. Only used when <see cref="GroupsForm"/> is posted.</summary>
     [BindProperty]
@@ -228,7 +228,9 @@ public sealed class EditModel(PaCoDb db) : PageModel
     private async Task LoadKnownAppsAsync(Guid childId)
     {
         var lang = await db.Children.Where(c => c.Id == childId).Select(c => c.Language).FirstOrDefaultAsync() ?? "de";
-        PracticeCurriculum = PaCo.Shared.Exercises.ExerciseCatalog.CurriculumFor(null, lang);
+        // No own generators in the child's language: the translatable topics, if the server has translated exercises.
+        PracticeCurriculum = PaCo.Shared.Exercises.ExerciseCatalog.CurriculumFor(null, lang)
+            ?? (bank.Has(lang) ? PaCo.Shared.Exercises.ExerciseCatalog.TranslatedCurriculum : null);
         var deviceIds = await db.DeviceAccounts.Where(a => a.ChildId == childId).Select(a => a.DeviceId).Distinct().ToListAsync();
         ChildDevices = (await db.Devices.Where(d => deviceIds.Contains(d.Id) && !d.Revoked).ToListAsync())
             .OrderBy(d => d.Name, StringComparer.CurrentCultureIgnoreCase).Select(d => (d.Id, d.Name)).ToList();

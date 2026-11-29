@@ -51,3 +51,6 @@ logs/
 
 # Local end-to-end test tooling (contains host details) – never commit
 /.local-e2e/
+
+# Python caches of the tools
+__pycache__/

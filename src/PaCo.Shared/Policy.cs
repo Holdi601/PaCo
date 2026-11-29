@@ -95,6 +95,12 @@ public sealed record ChildPolicy
     /// <summary>Exercises on the lock screen that earn extra minutes (see <see cref="Exercises.PracticeSettings"/>).</summary>
     public Exercises.PracticeSettings Practice { get; init; } = new();
 
+    /// <summary>
+    /// Ready exercises in the child's language when no generator writes in it (translated, from the server's bank) –
+    /// a few per topic, so they also work offline; solved ones are replaced at the next sync.
+    /// </summary>
+    public IReadOnlyList<Exercises.BankExercise> PracticeBank { get; init; } = [];
+
     /// <summary>Exactly 7 entries, index = <see cref="DayOfWeek"/> (0 = Sunday).</summary>
     public IReadOnlyList<DayRule> Days { get; init; } = Enumerable.Repeat(DayRule.Unrestricted, 7).ToArray();
 

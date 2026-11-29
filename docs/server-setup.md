@@ -3,6 +3,11 @@
 Der PaCo-Server läuft als Docker-Container auf einem Heimserver/NAS mit Linux. Er spricht selbst HTTPS, ein
 Reverse-Proxy ist nicht nötig.
 
+> **Einfacher geht's:** Für Windows (Docker Desktop) und Linux gibt es ein fertiges Image und ein Einrichtungsskript, das
+> DuckDNS-Adresse, Let's-Encrypt-Zertifikat, UPnP-Portfreigabe, Push und den ersten Zugang selbst einrichtet:
+> [deploy/easy](../deploy/easy/LIESMICH.md) (als `PaCo-Server-Einfach.zip` bei jedem Release). Die Anleitung hier ist der
+> Weg von Hand, z. B. mit eigenem Zertifikat.
+
 ## Voraussetzungen
 
 - Linux-Server mit Docker und Docker Compose

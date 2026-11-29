@@ -1,0 +1,123 @@
+# PaCo – simple setup for Windows (Docker Desktop) and Linux (Docker). Start: setup.ps1 (Windows) or setup.sh (Linux);
+# they write .env next to this file. Everything else (address, certificate, push) is set up automatically:
+#   paco     the PaCo website + API (ready-made image, nothing is built here)
+#   ntfy     push notifications to the parents' phones
+#   duckdns  keeps the DuckDNS address current and gets/renews the Let's Encrypt certificate
+#   upnp     (Linux only, COMPOSE_PROFILES=upnp) opens the ports in the router via UPnP; on Windows setup.ps1 does this
+# Own project name: does not touch a PaCo installed by hand (deploy/docker-compose.yml, project "paco").
+name: paco-server
+
+x-hardening: &hardening
+  restart: unless-stopped
+  security_opt:
+    - no-new-privileges:true
+  logging:
+    driver: json-file
+    options:
+      max-size: "5m"
+      max-file: "3"
+
+services:
+  paco:
+    <<: *hardening
+    image: ghcr.io/holdi601/paco-server:${PACO_VERSION:-latest}
+    depends_on:
+      duckdns:
+        condition: service_healthy
+    user: "1000:1000"
+    ports:
+      - "${PACO_PORT:-8790}:8790"
+    environment:
+      PaCo__PublicUrl: https://${PACO_DOMAIN:?PACO_DOMAIN fehlt in .env – bitte setup ausführen}:${PACO_PORT:-8790}
+      PaCo__TlsCertPath: /tls/fullchain.pem
+      PaCo__TlsKeyPath: /tls/key.pem
+      PaCo__NtfyUrl: http://ntfy:8080
+      PaCo__NtfyPublicUrl: https://${PACO_DOMAIN}:${PACO_NTFY_PORT:-8792}
+      PaCo__NtfyToken: ${PACO_NTFY_TOKEN:-}
+      PaCo__MasterKey: ${PACO_MASTER_KEY:?PACO_MASTER_KEY fehlt in .env}
+      TZ: ${PACO_TZ:-Europe/Berlin}
+    volumes:
+      - paco-data:/data
+      - tls:/tls:ro
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    mem_limit: 768m
+    pids_limit: 256
+
+  ntfy:
+    <<: *hardening
+    image: binwiederhier/ntfy:v2.37.0
+    command: serve
+    depends_on:
+      duckdns:
+        condition: service_healthy
+    user: "1000:1000"
+    ports:
+      - "${PACO_NTFY_PORT:-8792}:8792"
+    environment:
+      NTFY_BASE_URL: https://${PACO_DOMAIN}:${PACO_NTFY_PORT:-8792}
+      NTFY_LISTEN_HTTP: ":8080"
+      NTFY_LISTEN_HTTPS: ":8792"
+      NTFY_CERT_FILE: /tls/fullchain.pem
+      NTFY_KEY_FILE: /tls/key.pem
+      NTFY_CACHE_FILE: /var/lib/ntfy/cache.db
+      NTFY_CACHE_DURATION: "48h"
+      NTFY_AUTH_FILE: /var/lib/ntfy/user.db
+      NTFY_AUTH_DEFAULT_ACCESS: read-only
+      NTFY_UPSTREAM_BASE_URL: https://ntfy.sh
+      NTFY_ENABLE_SIGNUP: "false"
+      NTFY_ENABLE_LOGIN: "false"
+      NTFY_WEB_ROOT: disable
+      TZ: ${PACO_TZ:-Europe/Berlin}
+    volumes:
+      - ntfy-data:/var/lib/ntfy
+      - tls:/tls:ro
+    read_only: true
+    cap_drop:
+      - ALL
+
+  duckdns:
+    <<: *hardening
+    image: neilpang/acme.sh:3.1.5
+    entrypoint: ["/bin/sh", "/duckdns.sh"]
+    environment:
+      PACO_DOMAIN: ${PACO_DOMAIN}
+      DUCKDNS_TOKEN: ${DUCKDNS_TOKEN:?DUCKDNS_TOKEN fehlt in .env}
+      PACO_UID: "1000"
+      TZ: ${PACO_TZ:-Europe/Berlin}
+    volumes:
+      - ./duckdns.sh:/duckdns.sh:ro
+      - acme:/acme.sh
+      - tls:/tls
+      - ntfy-data:/ntfy-data
+    healthcheck:
+      # Healthy as soon as the certificate is there – paco and ntfy wait for it (the first time 2–5 minutes).
+      test: ["CMD", "test", "-s", "/tls/fullchain.pem"]
+      interval: 1m
+      start_period: 30m
+      start_interval: 10s
+    mem_limit: 128m
+
+  upnp:
+    <<: *hardening
+    profiles: ["upnp"]
+    image: ghcr.io/holdi601/paco-server:${PACO_VERSION:-latest}
+    command: ["upnp", "--watch", "--port", "${PACO_PORT:-8790}", "--port", "${PACO_NTFY_PORT:-8792}"]
+    # UPnP needs the home network directly (SSDP multicast does not cross Docker's NAT).
+    network_mode: host
+    user: "1000:1000"
+    environment:
+      TZ: ${PACO_TZ:-Europe/Berlin}
+    read_only: true
+    cap_drop:
+      - ALL
+    mem_limit: 128m
+
+volumes:
+  paco-data:
+  ntfy-data:
+  tls:
+  acme:

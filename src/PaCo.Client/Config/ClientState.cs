@@ -34,6 +34,9 @@ internal sealed class ClientState
     /// <summary>Current level per child and exercise topic ("childId|topic"), when the level adapts.</summary>
     public Dictionary<string, int> PracticeLevels { get; set; } = [];
 
+    /// <summary>Exercises from the translated exercise bank already tried here (ids) – the next block takes another one.</summary>
+    public List<string> PracticeBankUsed { get; set; } = [];
+
     /// <summary>Audio was muted by PaCo and must be restored the next time the child is allowed again.</summary>
     public bool AudioMutedByPaCo { get; set; }
 

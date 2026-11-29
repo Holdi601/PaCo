@@ -6,7 +6,7 @@ using PaCo.Shared.I18n;
 namespace PaCo.Server.Services;
 
 /// <summary>Builds the signed rule set for a device and aggregates usage across devices.</summary>
-public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider clock)
+public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider clock, ExerciseBank bank)
 {
     public async Task<PolicyDocument> BuildAsync(Device device, CancellationToken ct)
     {
@@ -55,6 +55,23 @@ public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider 
             groupsByChild[c.Id] = groups;
         }
 
+        // Translated exercises for children whose language has no own generators (offline on the PC, unused ones first).
+        var banks = new Dictionary<Guid, IReadOnlyList<PaCo.Shared.Exercises.BankExercise>>();
+        foreach (var c in children)
+        {
+            var practice = c.GetPractice();
+            if (!practice.Enabled || practice.Topics.All(t => PaCo.Shared.Exercises.ExerciseCatalog.GeneratesIn(t, c.Language)) || !bank.Has(c.Language))
+                continue;
+            var since = now.AddDays(-120);
+            var results = await db.PracticeResults.IgnoreQueryFilters().Where(r => r.FamilyId == device.FamilyId && r.ChildId == c.Id && r.TimeUtc >= since)
+                .Select(r => new { r.TopicId, r.Level, r.Correct, r.Total, r.TimeUtc, r.BankId }).ToListAsync(ct);
+            var levels = results.GroupBy(r => r.TopicId)
+                .ToDictionary(g => g.Key, g => g.MaxBy(r => r.TimeUtc) is { } last && practice.Adaptive
+                    ? PaCo.Shared.Exercises.Levels.Next(last.Level, last.Correct, last.Total) : practice.Level);
+            var used = results.Where(r => r.BankId != null).Select(r => r.BankId!).ToHashSet();
+            banks[c.Id] = bank.Pick(c.Language, practice, levels, used, HashCode.Combine(c.Id, today));
+        }
+
         var childPolicies = children.Select(c =>
         {
             // Time used elsewhere only counts with a shared budget, and never from PCs without time limit.
@@ -74,6 +91,7 @@ public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider 
                 LearningOutsideWindow = c.LearningOutsideWindow,
                 LearningMinutesPerDay = c.LearningMinutesPerDay,
                 Practice = c.GetPractice(),
+                PracticeBank = banks.GetValueOrDefault(c.Id) ?? [],
                 Days = timeLimitHere ? c.GetDays() : Enumerable.Repeat(DayRule.Unrestricted, 7).ToArray(),
                 BlockedApps = c.GetBlockedApps()
                     .Concat(c.BlockedToolProcesses())
