@@ -30,7 +30,7 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
   optional „erst üben, dann PC-Zeit“; Statistik, welche Fragearten schwerfallen
   Andere Sprachen: Lese- und Matheaufgaben werden mit einer kostenlosen KI (lokal mit Ollama oder DeepL Free)
   übersetzt und geprüft – `python tools/exercises/build_bank.py --lang fr`; Oberflächentexte genauso mit
-  `python tools/i18n/ai_translate.py`
+  `python tools/i18n/ai_translate.py`; alles zusammen rund um die Uhr: `python tools/ai/run_all.py`
 - Bei Zeitablauf wahlweise **Sperrbildschirm** oder **sofortiges Abmelden**, jeweils vorher Ton aus; Warnung 5 und 1 Minute vorher
 - Gesperrte Programme, gesperrte Webseiten (mit Vorlagen), SafeSearch, YouTube-Jugendschutz, kein privates Surfen,
   andere Browser sperren

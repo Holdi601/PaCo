@@ -54,3 +54,6 @@ logs/
 
 # Python caches of the tools
 __pycache__/
+
+# Log of tools/ai/run_all.py
+tools/ai/run_all.log
