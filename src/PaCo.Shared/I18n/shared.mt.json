@@ -62,5 +62,8 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Mixgħul fin-netwerk tad-dar, iżda PaCo ma kkomunikax minn {0} – il-ġenituri ġew infurmati.",
  "Im Lernmodus geschlossen: {0}": "Magħluq fil-modalità tat-tagħlim: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Il-modalità tat-tagħlim bdiet – apps, siti tat-tagħlim u għajnuniet biss",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Il-ħin għal “{0}” spiċċa – il-browser reġa' nbeda biex xejn ma jibqa' jdoqq fl-isfond"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Il-ħin għal “{0}” spiċċa – il-browser reġa' nbeda biex xejn ma jibqa' jdoqq fl-isfond",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Eżerċizzju solvut ({0} minn {1} tajbin) – {2} minuti aktar",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Eżerċizzju mhux mgħoddi ({0} minn {1} tajbin)",
+ "Erst Übungen lösen – Sperrbildschirm": "L-ewwel eżerċizzji – skrin tal-qfil"
 }

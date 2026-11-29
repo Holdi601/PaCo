@@ -112,6 +112,37 @@
                 }
             </div>
         </div>
+        @if (Model.Practice.Count > 0)
+        {
+            <div class="card mb-3">
+                <div class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-check-circle" aria-hidden="true"></span></span>@T("Übungen (14 Tage)")</div>
+                <div class="card-body small">
+                    <div class="mb-2 fw-semibold">@T("Was fällt schwer?")</div>
+                    <ul class="list-unstyled mb-3">
+                        @foreach (var k in Model.PracticeSkills.Take(6))
+                        {
+                            <li>@PracticeText.Skill(k.Skill): @F("{0} von {1} richtig", k.Right, k.Total)</li>
+                        }
+                    </ul>
+                    <table class="table table-sm align-middle mb-0">
+                        <thead><tr><th>@T("Wann")</th><th>@T("Thema")</th><th>@T("Stufe")</th><th>@T("Richtig")</th><th>@T("Dauer")</th><th>@T("Zeit dazu")</th></tr></thead>
+                        <tbody>
+                            @foreach (var p in Model.Practice)
+                            {
+                                <tr>
+                                    <td>@Format.DayMonthTime(TimeZoneInfo.ConvertTime(p.TimeUtc, Model.Tz))</td>
+                                    <td>@PracticeText.Topic(p.TopicId)</td>
+                                    <td>@p.Level</td>
+                                    <td>@p.Correct / @p.Total</td>
+                                    <td>@F("{0} Min", Math.Max(1, (p.Seconds + 59) / 60))</td>
+                                    <td>@(p.Minutes > 0 ? F("+{0} Min", p.Minutes) : "–")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
         <div class="card">
             <div class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-list" aria-hidden="true"></span></span>@T("Ereignisse (14 Tage)")</div>
             <div class="list-group list-group-flush small event-list">

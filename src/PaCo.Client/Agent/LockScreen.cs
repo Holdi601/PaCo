@@ -23,23 +23,31 @@ internal sealed class LockScreen
     private readonly Action<string> _onCode;
     private readonly Action _onLogoff;
     private readonly Action _onLearn;
+    private readonly Action _onPractice;
+    private readonly Action<string[]> _onAnswers;
 
-    public LockScreen(Action<string> onCode, Action onLogoff, Action onLearn)
+    public LockScreen(Action<string> onCode, Action onLogoff, Action onLearn, Action onPractice, Action<string[]> onAnswers)
     {
         _onCode = onCode;
         _onLogoff = onLogoff;
         _onLearn = onLearn;
+        _onPractice = onPractice;
+        _onAnswers = onAnswers;
     }
+
+    public void ShowExercise(PaCo.Shared.Exercises.Exercise e) => _form?.BeginInvoke(() => _form.ShowExercise(e));
+
+    public void ShowExerciseResult(bool earned, string text) => _form?.BeginInvoke(() => _form.ShowExerciseResult(earned, text));
 
     public bool IsShown => _active;
 
     /// <summary>Shows the lock; returns true only if the lock desktop is really the active input desktop.</summary>
     /// <param name="learning">Names of the learning groups if learning mode is possible (shows a "Lernen" button).</param>
-    public bool Show(string title, string text, int? logoffInSeconds, string? learning = null)
+    public bool Show(string title, string text, int? logoffInSeconds, string? learning = null, string? practice = null)
     {
         if (_active)
         {
-            _form?.BeginInvoke(() => _form.Update(title, text, logoffInSeconds, learning));
+            _form?.BeginInvoke(() => _form.Update(title, text, logoffInSeconds, learning, practice));
             return IsOnLockDesktop();
         }
 
@@ -66,8 +74,8 @@ internal sealed class LockScreen
             {
                 // Must happen before this thread creates any window.
                 if (!Win32.SetThreadDesktop(_desktop)) throw Win32.LastError("SetThreadDesktop");
-                _form = new LockForm(_onCode, _onLogoff, _onLearn);
-                _form.Update(title, text, logoffInSeconds, learning);
+                _form = new LockForm(_onCode, _onLogoff, _onLearn, _onPractice, _onAnswers);
+                _form.Update(title, text, logoffInSeconds, learning, practice);
                 _form.Shown += (_, _) => { shown = true; ready.Set(); };
                 Application.Run(_form);
             }
@@ -161,14 +169,24 @@ internal sealed class LockForm : Form
     private readonly Label _result = new() { ForeColor = Color.Gainsboro, Font = new Font("Segoe UI", 12), AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 40 };
     private readonly Button _logoff = new() { Text = L.T("Abmelden"), Font = new Font("Segoe UI", 11), Width = 140, Height = 40, ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
     private readonly Button _learn = new() { Text = "&" + L.T("Lernen"), Font = new Font("Segoe UI", 13), Width = 180, Height = 48, BackColor = Color.FromArgb(46, 125, 80), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Visible = false };
+    private readonly Button _practice = new() { Text = "&" + L.T("Übung"), Font = new Font("Segoe UI", 13), Width = 180, Height = 48, BackColor = Color.FromArgb(120, 80, 160), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Visible = false };
+    private readonly Label _practiceHint = new() { ForeColor = Color.Gainsboro, Font = new Font("Segoe UI", 11), AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 0 };
+    private readonly Panel _lockView;
+    private readonly FlowLayoutPanel _learnRow = new() { Dock = DockStyle.Top, Height = 60, Padding = new Padding(290, 6, 0, 0) };
+    private readonly Panel _exerciseView = new() { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.Black, Visible = false };
+    private readonly Action<string[]> _onAnswers;
+    private readonly List<Func<string>> _answerReaders = [];
+    private Label? _exerciseResult;
+    private Button? _exerciseSubmit;
     private readonly Label _learnHint = new() { ForeColor = Color.Gainsboro, Font = new Font("Segoe UI", 11), AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 0 };
     private readonly System.Windows.Forms.Timer _timer = new() { Interval = 1000 };
     private readonly Action<string> _onCode;
     private bool _allowClose;
     private int? _secondsLeft;
 
-    public LockForm(Action<string> onCode, Action onLogoff, Action onLearn)
+    public LockForm(Action<string> onCode, Action onLogoff, Action onLearn, Action onPractice, Action<string[]> onAnswers)
     {
+        _onAnswers = onAnswers;
         _onCode = onCode;
         FormBorderStyle = FormBorderStyle.None;
         WindowState = FormWindowState.Maximized;
@@ -196,13 +214,16 @@ internal sealed class LockForm : Form
         var bottom = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 60, Padding = new Padding(310, 10, 0, 0) };
         bottom.Controls.Add(_logoff);
         // Learning mode (if the parents allow it): back to the desktop, but only learning apps and sites work.
-        var learnRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 60, Padding = new Padding(290, 6, 0, 0) };
+        var learnRow = _learnRow;
         learnRow.Controls.Add(_learn);
+        // Exercises that earn extra minutes (if the parents set them up).
+        learnRow.Controls.Add(_practice);
 
         // Dock=Top stacks in reverse order of adding.
         box.Controls.Add(bottom);
         box.Controls.Add(learnRow);
         box.Controls.Add(_learnHint);
+        box.Controls.Add(_practiceHint);
         box.Controls.Add(_result);
         box.Controls.Add(hint);
         box.Controls.Add(entry);
@@ -212,20 +233,29 @@ internal sealed class LockForm : Form
         center.Controls.Add(new Panel { BackColor = Color.Black, Dock = DockStyle.Fill }, 0, 0);
         center.Controls.Add(box, 0, 1);
         center.Controls.Add(new Panel { BackColor = Color.Black, Dock = DockStyle.Fill }, 0, 2);
+        _lockView = center;
+        Controls.Add(_exerciseView);
         Controls.Add(center);
 
         _unlock.Click += (_, _) => Submit();
         _code.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) { e.SuppressKeyPress = true; Submit(); } };
         _logoff.Click += (_, _) => onLogoff();
         _learn.Click += (_, _) => { _learn.Enabled = false; onLearn(); };
+        _practice.Click += (_, _) => { _practice.Enabled = false; onPractice(); };
         _timer.Tick += (_, _) => Tick();
         _timer.Start();
         Shown += (_, _) => { Activate(); _code.Focus(); };
         Deactivate += (_, _) => BeginInvoke(() => { if (!_allowClose) { TopMost = true; Activate(); } });
     }
 
-    public void Update(string title, string text, int? logoffInSeconds, string? learning)
+    public void Update(string title, string text, int? logoffInSeconds, string? learning, string? practice = null)
     {
+        _practice.Visible = practice is not null;
+        _practice.Enabled = true;
+        _practiceHint.Height = practice is null ? 0 : 40;
+        _practiceHint.Text = practice ?? "";
+        // Centre the one or two buttons ("Lernen", "Übung") in the 760 px box.
+        _learnRow.Padding = new Padding(learning is not null && practice is not null ? 190 : 290, 6, 0, 0);
         _title.Text = title;
         _text.Text = text;
         _learn.Visible = learning is not null;
@@ -234,6 +264,78 @@ internal sealed class LockForm : Form
         _learnHint.Text = learning is null ? "" : L.F("Lernen geht weiter: {0}", learning);
         _secondsLeft = logoffInSeconds;
         _countdown.Text = logoffInSeconds is { } s ? L.F("Du wirst in {0} Sekunden abgemeldet.", s) : "";
+    }
+
+    /// <summary>Exercise view: text to read, questions with choices or input fields, "Fertig".</summary>
+    public void ShowExercise(PaCo.Shared.Exercises.Exercise e)
+    {
+        _exerciseView.SuspendLayout();
+        _exerciseView.Controls.Clear();
+        _answerReaders.Clear();
+        var width = Math.Min(900, Math.Max(500, ClientSize.Width - 80));
+        var flow = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, WrapContents = false, AutoSize = true, BackColor = Color.Black, Padding = new Padding(20) };
+        flow.Location = new Point(Math.Max(0, (ClientSize.Width - width) / 2), 20);
+        Label Text(string t, float size, Color color, FontStyle style = FontStyle.Regular) =>
+            new() { Text = t, ForeColor = color, Font = new Font("Segoe UI", size, style), AutoSize = true, MaximumSize = new Size(width, 0), Margin = new Padding(0, 6, 0, 6) };
+        flow.Controls.Add(Text(e.Title, 20, Color.White, FontStyle.Bold));
+        flow.Controls.Add(Text(e.Instruction, 12, Color.Gainsboro));
+        if (e.Passage is not null)
+            flow.Controls.Add(new Label { Text = e.Passage, ForeColor = Color.White, BackColor = Color.FromArgb(30, 30, 30), Font = new Font("Segoe UI", 15), AutoSize = true, MaximumSize = new Size(width, 0), Padding = new Padding(14), Margin = new Padding(0, 10, 0, 16) });
+        var n = 1;
+        foreach (var q in e.Questions)
+        {
+            flow.Controls.Add(Text($"{n++}. {q.Prompt}", 14, Color.White, FontStyle.Bold));
+            if (q.Kind == PaCo.Shared.Exercises.AnswerKind.Choice)
+            {
+                var group = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Margin = new Padding(16, 0, 0, 8) };
+                foreach (var o in q.Options)
+                    group.Controls.Add(new RadioButton { Text = o, ForeColor = Color.Gainsboro, Font = new Font("Segoe UI", 13), AutoSize = true, MaximumSize = new Size(width - 40, 0) });
+                flow.Controls.Add(group);
+                _answerReaders.Add(() => group.Controls.OfType<RadioButton>().FirstOrDefault(b => b.Checked)?.Text ?? "");
+            }
+            else
+            {
+                var box = new TextBox { Font = new Font("Segoe UI", 14), Width = 260, Margin = new Padding(16, 0, 0, 8), MaxLength = 40 };
+                flow.Controls.Add(box);
+                _answerReaders.Add(() => box.Text);
+            }
+        }
+        _exerciseSubmit = new Button { Text = L.T("Fertig"), Font = new Font("Segoe UI", 13), Width = 180, Height = 48, BackColor = Color.FromArgb(47, 93, 138), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Margin = new Padding(0, 16, 0, 8) };
+        _exerciseSubmit.Click += (_, _) =>
+        {
+            _exerciseSubmit.Enabled = false;
+            _onAnswers(_answerReaders.Select(r => r()).ToArray());
+        };
+        flow.Controls.Add(_exerciseSubmit);
+        _exerciseResult = Text("", 14, Color.Gainsboro, FontStyle.Bold);
+        flow.Controls.Add(_exerciseResult);
+        var back = new Button { Text = L.T("Zurück"), Font = new Font("Segoe UI", 11), Width = 140, Height = 40, ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Margin = new Padding(0, 4, 0, 30) };
+        back.Click += (_, _) => ShowLockView();
+        flow.Controls.Add(back);
+        _exerciseView.Controls.Add(flow);
+        _exerciseView.ResumeLayout();
+        _lockView.Visible = false;
+        _exerciseView.Visible = true;
+        _exerciseView.AutoScrollPosition = new Point(0, 0);
+        // Keyboard users start at the first answer (otherwise the focus stays on the hidden lock view).
+        var first = flow.Controls.OfType<Control>().SelectMany(c => c is FlowLayoutPanel g ? g.Controls.OfType<Control>() : [c])
+            .FirstOrDefault(c => c is RadioButton or TextBox);
+        BeginInvoke(() => first?.Focus());
+    }
+
+    public void ShowExerciseResult(bool earned, string message)
+    {
+        if (_exerciseResult is null) return;
+        _exerciseResult.ForeColor = earned ? Color.LightGreen : Color.Salmon;
+        _exerciseResult.Text = message;
+        _exerciseView.ScrollControlIntoView(_exerciseResult);
+    }
+
+    private void ShowLockView()
+    {
+        _exerciseView.Visible = false;
+        _lockView.Visible = true;
+        _practice.Enabled = true;
     }
 
     public void SetResult(bool ok, string message)

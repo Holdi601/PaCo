@@ -62,5 +62,8 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Kveikt á heimanetinu, en PaCo hefur ekki látið í sér heyra síðan {0} – foreldrunum hefur verið tilkynnt.",
  "Im Lernmodus geschlossen: {0}": "Lokað í námsham: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Námshamur hafinn – aðeins námsforrit, námsvefir og hjálpartæki",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tíminn fyrir „{0}“ er búinn – vafrinn endurræstur svo ekkert haldi áfram í bakgrunni"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tíminn fyrir „{0}“ er búinn – vafrinn endurræstur svo ekkert haldi áfram í bakgrunni",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Æfing leyst ({0} af {1} rétt) – {2} mínútur í viðbót",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Æfing ekki náð ({0} af {1} rétt)",
+ "Erst Übungen lösen – Sperrbildschirm": "Fyrst æfingar – lásskjár"
 }

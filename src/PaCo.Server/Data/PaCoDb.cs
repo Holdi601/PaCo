@@ -33,6 +33,8 @@ public sealed class PaCoDb(DbContextOptions<PaCoDb> options, IFamilyContext? fam
 
     public DbSet<UsageDay> UsageDays => Set<UsageDay>();
 
+    public DbSet<PracticeResultEntity> PracticeResults => Set<PracticeResultEntity>();
+
     public DbSet<DeviceEventEntity> DeviceEvents => Set<DeviceEventEntity>();
 
     public DbSet<AuthSession> AuthSessions => Set<AuthSession>();

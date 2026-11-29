@@ -248,6 +248,9 @@ public sealed record SyncRequest
 
     /// <summary>Programs installed on the PC (Start menu), sent when changed; null = unchanged / not scanned.</summary>
     public IReadOnlyList<InstalledApp>? InstalledApps { get; init; }
+
+    /// <summary>Exercise blocks solved since the last successful sync.</summary>
+    public IReadOnlyList<Exercises.PracticeResult> PracticeResults { get; init; } = [];
 }
 
 /// <summary>A program from the PC's Start menu: process name (without .exe), shortcut name, program description.</summary>

@@ -162,6 +162,12 @@ public sealed class Child : IFamilyScoped
     /// <summary>Process name of the Microsoft Store app.</summary>
     public const string StoreApp = "winstore.app";
 
+    /// <summary>JSON of <see cref="PaCo.Shared.Exercises.PracticeSettings"/> (exercises that earn extra minutes).</summary>
+    public string PracticeJson { get; set; } = "";
+
+    public PaCo.Shared.Exercises.PracticeSettings GetPractice() =>
+        string.IsNullOrEmpty(PracticeJson) ? new PaCo.Shared.Exercises.PracticeSettings() : PaCoJson.Deserialize<PaCo.Shared.Exercises.PracticeSettings>(PracticeJson);
+
     public AlertSettings GetAlerts() => string.IsNullOrEmpty(AlertsJson) ? new AlertSettings() : PaCoJson.Deserialize<AlertSettings>(AlertsJson);
 
     public void SetAlerts(AlertSettings a) => AlertsJson = PaCoJson.Serialize(a);
@@ -388,6 +394,37 @@ public sealed class UnlockCodeIssue : IFamilyScoped
 }
 
 /// <summary>Usage of one child on one device for one day, as last reported by the device (full totals).</summary>
+/// <summary>One solved (or failed) exercise block, for the parents' statistics.</summary>
+public sealed class PracticeResultEntity : IFamilyScoped
+{
+    public Guid Id { get; set; }
+
+    public Guid FamilyId { get; set; }
+
+    public Guid ChildId { get; set; }
+
+    public Guid DeviceId { get; set; }
+
+    public DateTimeOffset TimeUtc { get; set; }
+
+    [MaxLength(80)]
+    public string TopicId { get; set; } = "";
+
+    public int Level { get; set; }
+
+    public int Correct { get; set; }
+
+    public int Total { get; set; }
+
+    public int Seconds { get; set; }
+
+    public int Minutes { get; set; }
+
+    /// <summary>JSON array of <see cref="PaCo.Shared.Exercises.SkillResult"/>.</summary>
+    [MaxLength(4000)]
+    public string SkillsJson { get; set; } = "[]";
+}
+
 public sealed class UsageDay : IFamilyScoped
 {
     public Guid Id { get; set; } = Guid.NewGuid();

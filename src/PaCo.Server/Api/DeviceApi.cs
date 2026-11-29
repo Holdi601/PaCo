@@ -37,6 +37,28 @@ public static class DeviceApi
             .WithMetadata(new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(1024));
     }
 
+    /// <summary>Exercise results for the statistics (idempotent by id, only the PC's own children, bounded).</summary>
+    private static async Task StorePracticeAsync(PaCoDb db, Device device, IReadOnlyList<PaCo.Shared.Exercises.PracticeResult>? results, DateTimeOffset now, CancellationToken ct)
+    {
+        if (results is not { Count: > 0 }) return;
+        var children = await db.DeviceAccounts.IgnoreQueryFilters().Where(a => a.DeviceId == device.Id && a.ChildId != null).Select(a => a.ChildId!.Value).ToListAsync(ct);
+        var batch = results.Where(x => x is not null && children.Contains(x.ChildId)).DistinctBy(x => x.Id).Take(50).ToList();
+        var ids = batch.Select(x => x.Id).ToList();
+        var known = await db.PracticeResults.IgnoreQueryFilters().Where(x => ids.Contains(x.Id)).Select(x => x.Id).ToListAsync(ct);
+        foreach (var x in batch.Where(x => !known.Contains(x.Id)))
+        {
+            var time = x.TimeUtc.ToUniversalTime();
+            db.PracticeResults.Add(new PracticeResultEntity
+            {
+                Id = x.Id, FamilyId = device.FamilyId, ChildId = x.ChildId, DeviceId = device.Id,
+                TimeUtc = time < now.AddDays(-14) || time > now.AddMinutes(5) ? now : time,
+                TopicId = Trim(x.TopicId ?? "", 80), Level = Math.Clamp(x.Level, 1, 10), Total = Math.Clamp(x.Total, 0, 50),
+                Correct = Math.Clamp(x.Correct, 0, 50), Seconds = Math.Clamp(x.Seconds, 0, 3600), Minutes = Math.Clamp(x.Minutes, 0, 240),
+                SkillsJson = PaCoJson.Serialize((x.Skills ?? []).Where(k => k is not null).Take(50).Select(k => new PaCo.Shared.Exercises.SkillResult(Trim(k.Skill ?? "", 40), k.Correct)).ToList()),
+            });
+        }
+    }
+
     /// <summary>"Going to sleep": until the next sync, the PC's presence in the network is no reason for an alarm.</summary>
     private static async Task<IResult> SuspendAsync(HttpContext http, PaCoDb db, Notifier notifier, Microsoft.Extensions.Options.IOptions<ServerOptions> options,
         TimeProvider clock, CancellationToken ct)
@@ -233,6 +255,7 @@ public static class DeviceApi
         await SilentDevices.OnContactAsync(db, notifier, device, options.Value.PublicUrl?.TrimEnd('/'), now, ct);
         device.LastSeenUtc = now;
         LanPresence.RecordMacs(device, req.NetworkMacs, now);
+        await StorePracticeAsync(db, device, req.PracticeResults, now, ct);
         if (req.InstalledApps is { } installed)
         {
             // Comes from the PC: names only, bounded – shown to the parents as a pick list for learning apps/aids.

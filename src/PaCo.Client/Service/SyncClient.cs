@@ -370,6 +370,7 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
                 Security = security,
                 NetworkMacs = NetworkInfo.ActiveMacs(),
                 InstalledApps = installed,
+                PracticeResults = rt.State.PendingPractice.Take(50).ToList(),
             };
         }
 
@@ -419,6 +420,8 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
             rt.State.PendingEvents.RemoveAll(e => sent.Contains(e.Id));
             if (security is not null) _lastAudit = Mono.Now;
             if (installed is not null) _appsSent = _appsPending;
+            var sentPractice = req.PracticeResults.Select(x => x.Id).ToHashSet();
+            rt.State.PendingPractice.RemoveAll(x => sentPractice.Contains(x.Id));
             var sentAlerts = req.Alerts.Select(a => a.Id).ToHashSet();
             rt.State.PendingAlerts.RemoveAll(a => sentAlerts.Contains(a.Id));
             var sentLocations = req.Locations.Select(l => l.Id).ToHashSet();

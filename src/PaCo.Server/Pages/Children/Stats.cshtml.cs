@@ -32,6 +32,12 @@ public sealed class StatsModel(PaCoDb db, ParentActions actions) : PageModel
 
     public IReadOnlyList<DeviceEventEntity> Events { get; private set; } = [];
 
+    /// <summary>Exercise blocks of the last 14 days.</summary>
+    public IReadOnlyList<PracticeResultEntity> Practice { get; private set; } = [];
+
+    /// <summary>Share of right answers per kind of question (what is hard), last 14 days.</summary>
+    public IReadOnlyList<(string Skill, int Right, int Total)> PracticeSkills { get; private set; } = [];
+
     public IReadOnlyDictionary<Guid, string> DeviceNames { get; private set; } = new Dictionary<Guid, string>();
 
     public async Task<IActionResult> OnGetAsync(Guid id, DateOnly? day)
@@ -65,6 +71,10 @@ public sealed class StatsModel(PaCoDb db, ParentActions actions) : PageModel
         var since = DateTimeOffset.UtcNow.AddDays(-14);
         Events = await db.DeviceEvents.Where(e => e.ChildId == id && e.TimeUtc > since).OrderByDescending(e => e.TimeUtc).Take(50).ToListAsync();
         DeviceNames = await db.Devices.ToDictionaryAsync(d => d.Id, d => d.Name);
+        Practice = await db.PracticeResults.Where(p => p.ChildId == id && p.TimeUtc > since).OrderByDescending(p => p.TimeUtc).Take(30).ToListAsync();
+        PracticeSkills = Practice.SelectMany(p => PaCoJson.Deserialize<PaCo.Shared.Exercises.SkillResult[]>(p.SkillsJson))
+            .GroupBy(k => k.Skill).Select(g => (g.Key, g.Count(k => k.Correct), g.Count()))
+            .OrderBy(x => (double)x.Item2 / x.Item3).ToList();
         return Page();
     }
 

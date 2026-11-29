@@ -62,5 +62,8 @@
  "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.": "Ligado na rede doméstica, mas o PaCo não dá sinal desde {0} – os pais foram avisados.",
  "Im Lernmodus geschlossen: {0}": "Fechado no modo de aprendizagem: {0}",
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Modo de aprendizagem iniciado – só apps, sites de aprendizagem e ferramentas",
- "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tempo para «{0}» esgotado – navegador reiniciado para que nada continue a tocar em segundo plano"
+ "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tempo para «{0}» esgotado – navegador reiniciado para que nada continue a tocar em segundo plano",
+ "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Exercício resolvido ({0} de {1} certas) – mais {2} minutos",
+ "Übung nicht geschafft ({0} von {1} richtig)": "Exercício não conseguido ({0} de {1} certas)",
+ "Erst Übungen lösen – Sperrbildschirm": "Primeiro exercícios – ecrã de bloqueio"
 }

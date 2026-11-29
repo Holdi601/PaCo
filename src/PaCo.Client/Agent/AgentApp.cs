@@ -54,7 +54,9 @@ internal sealed class AgentApp : ApplicationContext
         _tray.Click += (_, _) => _tray.ShowBalloonTip(5000, "PaCo", _tray.Text, ToolTipIcon.Info);
         _lock = new LockScreen(code => Send(new IpcMessage { Type = IpcMessage.Code, Text = code }),
             () => Send(new IpcMessage { Type = IpcMessage.RequestLogoff }),
-            () => Send(new IpcMessage { Type = IpcMessage.StartLearning }));
+            () => Send(new IpcMessage { Type = IpcMessage.StartLearning }),
+            () => Send(new IpcMessage { Type = IpcMessage.ExerciseRequest }),
+            answers => Send(new IpcMessage { Type = IpcMessage.ExerciseAnswers, Text = PaCoJson.Serialize(answers) }));
         _sampleTimer.Tick += (_, _) => OnTick();
         _sampleTimer.Start();
         _scanner = new AlertScanner(
@@ -117,7 +119,7 @@ internal sealed class AgentApp : ApplicationContext
                 case IpcMessage.ShowLock:
                     if (msg.Lang is { } lang && Languages.IsSupported(lang)) L.Lang = lang;
                     bool locked;
-                    try { locked = _lock.Show(msg.Title ?? L.T("Bildschirmzeit vorbei"), msg.Text ?? "", msg.Seconds, msg.Learning); }
+                    try { locked = _lock.Show(msg.Title ?? L.T("Bildschirmzeit vorbei"), msg.Text ?? "", msg.Seconds, msg.Learning, msg.Practice); }
                     catch (Exception ex) { Log.Error("Sperrbildschirm", ex); locked = false; }
                     // Only a confirmed lock counts – otherwise the service signs the child out (fail closed).
                     Send(new IpcMessage { Type = IpcMessage.LockState, Flag = locked });
@@ -144,6 +146,12 @@ internal sealed class AgentApp : ApplicationContext
                     break;
                 case IpcMessage.CloseTab:
                     CloseTab(msg.Host, msg.Url);
+                    break;
+                case IpcMessage.ShowExercise when msg.Text is { } exerciseJson:
+                    _lock.ShowExercise(PaCoJson.Deserialize<PaCo.Shared.Exercises.Exercise>(exerciseJson));
+                    break;
+                case IpcMessage.ExerciseResult:
+                    _lock.ShowExerciseResult(msg.Flag, msg.Text ?? "");
                     break;
                 case IpcMessage.LearningMode:
                     _learning = msg.Flag;

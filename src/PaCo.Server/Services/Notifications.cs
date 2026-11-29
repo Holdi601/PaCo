@@ -152,6 +152,7 @@ public sealed class Housekeeping(IServiceScopeFactory scopes, TimeProvider clock
                 await db.AuthSessions.Where(a => a.ExpiresUtc < now).ExecuteDeleteAsync(ct);
                 // Device log: 90 days; usage statistics: 400 days.
                 await db.DeviceEvents.IgnoreQueryFilters().Where(e => e.TimeUtc < oldAlerts).ExecuteDeleteAsync(ct);
+                await db.PracticeResults.IgnoreQueryFilters().Where(e => e.TimeUtc < now.AddDays(-400)).ExecuteDeleteAsync(ct);
                 var oldUsage = DateOnly.FromDateTime(now.UtcDateTime).AddDays(-400);
                 await db.UsageDays.IgnoreQueryFilters().Where(u => u.Day < oldUsage).ExecuteDeleteAsync(ct);
                 await db.SaveChangesAsync(ct);
