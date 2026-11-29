@@ -172,6 +172,7 @@ internal sealed class LockForm : Form
     private readonly Button _practice = new() { Text = "&" + L.T("Übung"), Font = new Font("Segoe UI", 13), Width = 180, Height = 48, BackColor = Color.FromArgb(120, 80, 160), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Visible = false };
     private readonly Label _practiceHint = new() { ForeColor = Color.Gainsboro, Font = new Font("Segoe UI", 11), AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 0 };
     private readonly Panel _lockView;
+    private readonly FlowLayoutPanel _learnRow = new() { Dock = DockStyle.Top, Height = 60, Padding = new Padding(290, 6, 0, 0) };
     private readonly Panel _exerciseView = new() { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.Black, Visible = false };
     private readonly Action<string[]> _onAnswers;
     private readonly List<Func<string>> _answerReaders = [];
@@ -213,7 +214,7 @@ internal sealed class LockForm : Form
         var bottom = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 60, Padding = new Padding(310, 10, 0, 0) };
         bottom.Controls.Add(_logoff);
         // Learning mode (if the parents allow it): back to the desktop, but only learning apps and sites work.
-        var learnRow = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 60, Padding = new Padding(190, 6, 0, 0) };
+        var learnRow = _learnRow;
         learnRow.Controls.Add(_learn);
         // Exercises that earn extra minutes (if the parents set them up).
         learnRow.Controls.Add(_practice);
@@ -253,6 +254,8 @@ internal sealed class LockForm : Form
         _practice.Enabled = true;
         _practiceHint.Height = practice is null ? 0 : 40;
         _practiceHint.Text = practice ?? "";
+        // Centre the one or two buttons ("Lernen", "Übung") in the 760 px box.
+        _learnRow.Padding = new Padding(learning is not null && practice is not null ? 190 : 290, 6, 0, 0);
         _title.Text = title;
         _text.Text = text;
         _learn.Visible = learning is not null;
@@ -314,6 +317,10 @@ internal sealed class LockForm : Form
         _lockView.Visible = false;
         _exerciseView.Visible = true;
         _exerciseView.AutoScrollPosition = new Point(0, 0);
+        // Keyboard users start at the first answer (otherwise the focus stays on the hidden lock view).
+        var first = flow.Controls.OfType<Control>().SelectMany(c => c is FlowLayoutPanel g ? g.Controls.OfType<Control>() : [c])
+            .FirstOrDefault(c => c is RadioButton or TextBox);
+        BeginInvoke(() => first?.Focus());
     }
 
     public void ShowExerciseResult(bool earned, string message)
