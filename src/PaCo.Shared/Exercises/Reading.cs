@@ -93,7 +93,9 @@ public static class ReadingStories
     {
         level = Levels.Clamp(level);
         var r = new Random(seed);
-        var options = level <= 3 ? 3 : 4;
+        // Harder levels: closer distractors (from the text) and finally typed answers – not just more text.
+        var options = level <= 2 ? 3 : 4;
+        var typed = level >= 9;
 
         var all = Girls.Concat(Boys).ToArray();
         var p = r.Pick(all);
@@ -108,12 +110,12 @@ public static class ReadingStories
         var item2 = r.Pick(Items.Where(i => i.Word != item.Word).ToArray());
         var color2 = r.Pick(Colors.Where(c => c != color).ToArray());
         var dog = level >= 3 && r.Next(2) == 0 && place.WhereTo != "in den Zoo" ? r.Pick(DogNames) : null; // no dogs in the zoo
-        var n1 = r.Next(level <= 4 ? 2 : 4, level <= 4 ? 7 : 13);
-        var n2 = r.Next(2, 10);
+        var n1 = r.Next(2, 13);
+        var n2 = r.Next(2, 13);
         var helper = r.Pick(Helpers);
         var spot = r.Pick(place.Spots);
         var problem = dog is not null && r.Next(3) == 0 ? Problem.Dog : r.Next(2) == 0 ? Problem.Lost : Problem.Rain;
-        var other = r.Pick(all.Where(k => k.Name != p.Name && k.Name != f.Name).ToArray()); // distractor child (level ≥ 7)
+        var other = r.Pick(all.Where(k => k.Name != p.Name && k.Name != f.Name).ToArray()); // a second child in the text (level ≥ 7)
         var otherColor = r.Pick(Colors.Where(c => c != color && c != color2).ToArray());
         var feel = r.Pick(new[] { "froh", "glücklich", "erleichtert" });
 
@@ -129,23 +131,28 @@ public static class ReadingStories
             $"{p.Er} morgen Geburtstag hat", $"{p.Er} ein neues Fahrrad bekommen hat",
         ];
 
-        // ----- text -----
+        // ----- text: grows only until level 7 (that is where the extra details come in), then stays the same -----
+        var hasAge = level >= 2;
+        var hasCount = level >= 3;
+        var hasProblem = level >= 4;
+        var hasSecondCount = level >= 5;
+        var hasDetails = level >= 7;
         var s = new List<string>();
-        if (level >= 2) s.Add($"{p.Name} ist {age} Jahre alt.");
+        if (hasAge) s.Add($"{p.Name} ist {age} Jahre alt.");
         s.Add(level >= 2 ? $"Am {weekday} geht {p.Name} mit {f.Name} {place.WhereTo}." : $"{p.Name} geht mit {f.Name} {place.WhereTo}.");
         if (dog is not null) s.Add($"{p.Gen} Hund {dog} kommt auch mit.");
         if (level >= 3) s.Add(weather.Sentence);
         s.Add($"{p.Name} nimmt {item.IndefAdj(color, akk: true)} mit.");
-        if (level >= 8) s.Add($"Außerdem packt {p.Er} {item2.IndefAdj(color2, akk: true)} ein.");
+        if (hasDetails) s.Add($"Außerdem packt {p.Er} {item2.IndefAdj(color2, akk: true)} ein.");
         s.Add($"{Cap(place.Where)} wollen die beiden {activity}.");
-        if (level >= 7)
+        if (hasDetails)
         {
             s.Add($"Am Weg steht ein {otherColor}er Eiswagen.");
             s.Add($"Dort spielt auch {(other.Girl ? "ein Mädchen" : "ein Junge")} namens {other.Name}.");
         }
-        if (level >= 3) s.Add($"{p.Name} sammelt {n1} {place.Collect}.");
-        if (level >= 6) s.Add($"{f.Name} findet {n2} {place.Collect}.");
-        if (level >= 4)
+        if (hasCount) s.Add($"{p.Name} sammelt {n1} {place.Collect}.");
+        if (hasSecondCount) s.Add($"{f.Name} findet {n2} {place.Collect}.");
+        if (hasProblem)
         {
             switch (problem)
             {
@@ -165,66 +172,120 @@ public static class ReadingStories
                     s.Add("Plötzlich fängt es an zu regnen.");
                     s.Add($"{p.Name} friert.");
                     s.Add($"Da kommt {helper.Nom} vorbei und hat einen großen Regenschirm dabei.");
-                    s.Add("Unter dem Schirm bleiben alle trocken.");
+                    s.Add($"Unter dem Schirm warten sie {spot}, bis der Regen aufhört.");
                     break;
             }
         }
         if (level >= 5) s.Add($"Am Abend ist {p.Name} sehr {feel}, weil {reason}.");
 
-        // ----- questions -----
-        var q = new List<Question>();
+        // ----- questions, by how precise a detail they ask for (tier 1 = main facts … 5 = small details) -----
         var names = all.Select(k => k.Name).Where(n => n != p.Name && n != f.Name).ToList();
-        q.Add(level >= 7
-            ? ChoiceWith(r, $"Mit wem geht {p.Name} {place.WhereTo}?", f.Name, other.Name, names, options, "wer")
+        var c = new List<(int Tier, Question Q)>();
+        void Add(int tier, Question q) => c.Add((tier, q));
+
+        // Tier 1: main facts.
+        Add(1, typed ? Typed($"Mit wem geht {p.Name} {place.WhereTo}? Schreibe den Namen.", f.Name, "wer")
+            : hasDetails ? ChoiceWith(r, $"Mit wem geht {p.Name} {place.WhereTo}?", f.Name, other.Name, names, options, "wer")
             : Gen.Choice(r, $"Mit wem geht {p.Name} {place.WhereTo}?", f.Name, names, options, "wer"));
-        q.Add(Gen.Choice(r, "Wohin gehen die Kinder?", Cap(place.WhereTo), Places.Where(x => x != place).Select(x => Cap(x.WhereTo)), options, "wo"));
+        Add(1, Gen.Choice(r, "Wohin gehen die Kinder?", Cap(place.WhereTo), Places.Where(x => x != place).Select(x => Cap(x.WhereTo)), options, "wo"));
+        Add(1, Gen.Choice(r, $"Was wollen die beiden {place.Where} machen?", Cap(activity), Places.SelectMany(x => x.Activities).Where(a => a != activity).Select(Cap), options, "was"));
+        // Tier 2: details named once.
         if (level >= 2)
         {
-            q.Add(Gen.Choice(r, $"An welchem Tag geht {p.Name} {place.WhereTo}?", $"am {weekday}", Weekdays.Where(d => d != weekday).Select(d => $"am {d}"), options, "wann"));
-            q.Add(level >= 8
-                ? ChoiceWith(r, $"Welche Farbe hat {item.Def(false)} {item.Word}, {item.Def(true)} {p.Name} mitnimmt?", color, color2, Colors, options, "farbe")
-                : level >= 7
-                    ? ChoiceWith(r, $"Welche Farbe hat {item.Def(false)} {item.Word}?", color, otherColor, Colors, options, "farbe")
-                    : Gen.Choice(r, $"Welche Farbe hat {item.Def(false)} {item.Word}?", color, Colors, options, "farbe"));
+            Add(2, Gen.Choice(r, $"An welchem Tag geht {p.Name} {place.WhereTo}?", $"am {weekday}", Weekdays.Where(d => d != weekday).Select(d => $"am {d}"), options, "wann"));
+            Add(2, Gen.Number($"Wie alt ist {p.Name}?", age, "alter"));
+            Add(2, hasDetails
+                ? ChoiceWith(r, $"Welche Farbe hat {item.Def(false)} {item.Word}?", color, color2, Colors, options, "farbe")
+                : Gen.Choice(r, $"Welche Farbe hat {item.Def(false)} {item.Word}?", color, Colors, options, "farbe"));
         }
+        // Tier 3.
         if (level >= 3)
         {
-            q.Add(Gen.Choice(r, "Wie ist das Wetter am Anfang der Geschichte?", weather.Label, Weather.Select(w => w.Label), options, "wetter"));
-            q.Add(Gen.Number($"Wie viele {place.Collect} sammelt {p.Name}?", n1, "zahl"));
+            Add(3, Gen.Choice(r, "Wie ist das Wetter am Anfang der Geschichte?", weather.Label, Weather.Select(w => w.Label), options, "wetter"));
+            Add(3, Gen.Number($"Wie viele {place.Collect} sammelt {p.Name}?", n1, "zahl"));
+            if (dog is not null)
+                Add(3, typed ? Typed($"Wie heißt {p.Gen} Hund? Schreibe den Namen.", dog, "name") : Gen.Choice(r, $"Wie heißt {p.Gen} Hund?", dog, DogNames, options, "name"));
         }
-        if (level >= 4)
+        if (hasProblem)
         {
-            q.Add(Gen.Choice(r, $"Wer hilft {p.Name}?", Cap(helper.Label), Helpers.Where(h => h != helper).Select(h => Cap(h.Label)), options, "wer"));
-            q.Add(TrueFalse(r, p, f, place, item, color, n1, level));
+            Add(3, Gen.Choice(r, $"Wer hilft {p.Name}?", Cap(helper.Label), Helpers.Where(h => h != helper).Select(h => Cap(h.Label)), options, "wer"));
+            Add(3, TrueFalse(r, level, p, f, place, item, color, n1, item2, color2, n2, hasDetails));
         }
-        if (level >= 5)
+        // Tier 4: who did what, where exactly, why, order.
+        if (hasSecondCount)
         {
-            q.Add(Gen.Choice(r, $"Warum ist {p.Name} am Abend {feel}?", "Weil " + reason + ".", wrongReasons.Select(w => "Weil " + w + "."), options, "warum"));
-            q.Add(Sequence(r, p, place, item, dog, problem, helper, feel, options));
+            // The other child's number is in the text – the classic mix-up.
+            Add(4, Gen.Number($"Wie viele {place.Collect} findet {f.Name}?", n2, "zuordnung"));
+            Add(4, Gen.Choice(r, $"Wer hat mehr {place.Collect}?", n1 > n2 ? p.Name : n2 > n1 ? f.Name : "beide gleich viele",
+                new[] { p.Name, f.Name, "beide gleich viele" }, 3, "vergleich"));
+            Add(4, Gen.Choice(r, $"Wo genau {(problem == Problem.Rain ? "warten sie unter dem Schirm" : problem == Problem.Dog ? $"finden sie {dog}" : $"finden sie {item.Def(true)} {item.Word}")}?",
+                Cap(spot), place.Spots.Where(x => x != spot).Concat(Places.SelectMany(x => x.Spots)).Distinct().Select(Cap), options, "wo-genau"));
+            Add(4, Gen.Choice(r, $"Warum ist {p.Name} am Abend {feel}?", "Weil " + reason + ".", wrongReasons.Select(w => "Weil " + w + "."), options, "warum"));
+            Add(4, Sequence(r, p, place, item, dog, problem, helper, feel, options));
         }
-        if (level >= 6) q.Add(Gen.Number($"Wie viele {place.Collect} haben {p.Name} und {f.Name} zusammen?", n1 + n2, "rechnen"));
-        if (level >= 8)
+        // Tier 5: small details, mix-ups between similar facts, "how many more", "not".
+        if (hasDetails)
         {
-            var notTaken = r.Pick(Items.Where(i => i != item && i != item2).ToArray());
-            q.Add(new Question
+            Add(5, ChoiceWith(r, $"Welche Farbe hat {item2.Def(false)} {item2.Word}?", color2, color, Colors, options, "farbe2"));
+            Add(5, ChoiceWith(r, "Welche Farbe hat der Eiswagen?", otherColor, color, Colors, options, "nebendetail"));
+            Add(5, typed ? Typed("Wie heißt das andere Kind, das dort spielt? Schreibe den Namen.", other.Name, "nebendetail")
+                : ChoiceWith(r, "Wie heißt das andere Kind, das dort spielt?", other.Name, f.Name, names.Where(n => n != other.Name), options, "nebendetail"));
+            Add(5, Gen.Number($"Wie viele {place.Collect} haben {p.Name} und {f.Name} zusammen?", n1 + n2, "rechnen"));
+            if (n1 != n2)
+                Add(5, Gen.Number($"Wie viele {place.Collect} hat {(n1 > n2 ? p.Name : f.Name)} mehr als {(n1 > n2 ? f.Name : p.Name)}?", Math.Abs(n1 - n2), "unterschied"));
+            if (level >= 8)
             {
-                Prompt = $"Was nimmt {p.Name} NICHT mit?", Kind = AnswerKind.Choice, Answer = notTaken.Word,
-                Options = r.Shuffled(new[] { item.Word, item2.Word, notTaken.Word }), Skill = "nicht",
-            });
+                var notTaken = r.Pick(Items.Where(i => i != item && i != item2).ToArray());
+                Add(5, new Question
+                {
+                    Prompt = $"Was nimmt {p.Name} NICHT mit?", Kind = AnswerKind.Choice, Answer = notTaken.Word,
+                    Options = r.Shuffled(new[] { item.Word, item2.Word, notTaken.Word }), Skill = "nicht",
+                });
+            }
         }
 
-        var count = level switch { <= 2 => 2 + (level - 1), <= 5 => 4, <= 8 => 5, _ => 6 };
-        // Keep the order of the text (easier to follow), but drop some if there are more than needed.
-        var keep = r.PickDistinct(Enumerable.Range(0, q.Count).ToList(), Math.Min(count, q.Count)).Order().Select(i => q[i]).ToList();
+        // ----- choose: mostly from the two highest tiers this level allows -----
+        var top = level switch { 1 => 1, 2 => 2, <= 4 => 3, <= 6 => 4, _ => 5 };
+        var count = level switch { 1 => 2, 2 => 3, <= 5 => 4, <= 7 => 5, _ => 6 };
+        var hard = r.Shuffled(c.Where(x => x.Tier >= top - 1)).ToList();
+        var easy = r.Shuffled(c.Where(x => x.Tier < top - 1)).ToList();
+        var takeHard = Math.Min(hard.Count, level <= 2 ? count : (int)Math.Ceiling(count * 0.75));
+        var picked = hard.Take(takeHard).Concat(easy).Concat(hard.Skip(takeHard)).Take(count)
+            .Select(x => x.Q).ToList();
+        // Ask in the order the facts appear in the story (index in the candidate list follows the text).
+        var keep = picked.OrderBy(q => c.FindIndex(x => ReferenceEquals(x.Q, q))).ToList();
 
         return new Exercise
         {
             TopicId = TopicId, Level = level, Seed = seed,
             Title = $"{p.Name} {place.Where}",
-            Instruction = "Lies die Geschichte genau. Beantworte dann die Fragen.",
+            Instruction = typed ? "Lies die Geschichte genau. Beantworte dann die Fragen – manche Antworten musst du selbst schreiben."
+                : "Lies die Geschichte genau. Beantworte dann die Fragen.",
             Passage = string.Join(" ", s),
             Questions = keep,
         };
+    }
+
+    private static Question Typed(string prompt, string answer, string skill) =>
+        new() { Prompt = prompt, Kind = AnswerKind.Text, Answer = answer, Skill = skill };
+
+    /// <summary>
+    /// True/false. On higher levels the false statements swap details that are both in the text (the other child's
+    /// number, the colour of the other thing) – only careful readers notice.
+    /// </summary>
+    private static Question TrueFalse(Random r, int level, Kid p, Kid f, Place place, Thing item, string color, int n1, Thing item2, string color2, int n2, bool details)
+    {
+        var truth = r.Next(2) == 0;
+        var subtle = details && n1 != n2 && level >= 8;
+        var wrongColor = subtle ? color2 : r.Pick(Colors.Where(x => x != color).ToArray());
+        var wrongCount = subtle ? n2 : n1 + r.Next(1, 4);
+        var statement = r.Next(3) switch
+        {
+            0 => truth ? $"{p.Name} nimmt {item.IndefAdj(color, true)} mit." : $"{p.Name} nimmt {item.IndefAdj(wrongColor, true)} mit.",
+            1 when !subtle => truth ? $"{p.Name} und {f.Name} gehen {place.WhereTo}." : $"{p.Name} und {f.Name} gehen {r.Pick(Places.Where(x => x != place).ToArray()).WhereTo}.",
+            _ => truth ? $"{p.Name} sammelt {n1} {place.Collect}." : $"{p.Name} sammelt {wrongCount} {place.Collect}.",
+        };
+        return new Question { Prompt = $"Stimmt das? „{statement}“", Kind = AnswerKind.Choice, Answer = truth ? "richtig" : "falsch", Options = ["richtig", "falsch"], Skill = subtle ? "richtig-falsch-genau" : "richtig-falsch" };
     }
 
     /// <summary>Choice with one distractor that also appears in the text (harder levels).</summary>
@@ -232,19 +293,6 @@ public static class ReadingStories
     {
         var rest = r.PickDistinct(pool.Where(x => x != answer && x != hard).Distinct().ToList(), options - 2);
         return new Question { Prompt = prompt, Kind = AnswerKind.Choice, Answer = answer, Options = r.Shuffled(rest.Append(hard).Append(answer)), Skill = skill };
-    }
-
-    private static Question TrueFalse(Random r, Kid p, Kid f, Place place, Thing item, string color, int n1, int level)
-    {
-        var truth = r.Next(2) == 0;
-        var wrongColor = r.Pick(Colors.Where(c => c != color).ToArray());
-        var statement = r.Next(level >= 6 ? 3 : 2) switch
-        {
-            0 => truth ? $"{p.Name} nimmt {item.IndefAdj(color, true)} mit." : $"{p.Name} nimmt {item.IndefAdj(wrongColor, true)} mit.",
-            1 => truth ? $"{p.Name} und {f.Name} gehen {place.WhereTo}." : $"{p.Name} und {f.Name} gehen {r.Pick(Places.Where(x => x != place).ToArray()).WhereTo}.",
-            _ => truth ? $"{p.Name} sammelt {n1} {place.Collect}." : $"{p.Name} sammelt {n1 + r.Next(1, 4)} {place.Collect}.",
-        };
-        return new Question { Prompt = $"Stimmt das? „{statement}“", Kind = AnswerKind.Choice, Answer = truth ? "richtig" : "falsch", Options = ["richtig", "falsch"], Skill = "richtig-falsch" };
     }
 
     private static Question Sequence(Random r, Kid p, Place place, Thing item, string? dog, Problem problem, Helper helper, string feel, int options)

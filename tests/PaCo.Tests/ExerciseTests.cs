@@ -45,7 +45,7 @@ public class ExerciseTests
             {
                 var e = ReadingStories.Generate(level, seed);
                 texts.Add(e.Passage!);
-                foreach (var q in e.Questions.Where(q => q.Skill is "wer" or "farbe" or "zahl"))
+                foreach (var q in e.Questions.Where(q => q.Skill is "wer" or "farbe" or "zahl" or "zuordnung" or "farbe2" or "nebendetail" or "name" or "wo-genau"))
                     Assert.Contains(q.Answer, e.Passage!, StringComparison.OrdinalIgnoreCase);
                 foreach (var q in e.Questions.Where(q => q.Skill == "wo"))
                     Assert.Contains(q.Answer, e.Passage!, StringComparison.OrdinalIgnoreCase);
@@ -64,6 +64,24 @@ public class ExerciseTests
         // Hard question types only on higher levels.
         Assert.DoesNotContain(Enumerable.Range(0, 100).SelectMany(s => ReadingStories.Generate(3, s).Questions), q => q.Skill is "warum" or "reihenfolge" or "nicht");
         Assert.Contains(Enumerable.Range(0, 100).SelectMany(s => ReadingStories.Generate(9, s).Questions), q => q.Skill == "nicht");
+    }
+
+    /// <summary>Higher levels ask for more precise details (not just longer texts): who did what, where exactly, small details.</summary>
+    [Fact]
+    public void HigherLevelsAskForFinerDetails()
+    {
+        string[] fine = ["zuordnung", "vergleich", "wo-genau", "warum", "reihenfolge", "farbe2", "nebendetail", "rechnen", "unterschied", "nicht", "richtig-falsch-genau"];
+        double Share(int level) => Enumerable.Range(0, 200).SelectMany(s => ReadingStories.Generate(level, s).Questions).Average(q => fine.Contains(q.Skill) ? 1.0 : 0.0);
+        Assert.Equal(0, Share(1));
+        Assert.Equal(0, Share(2));
+        Assert.True(Share(6) > Share(4));
+        Assert.True(Share(8) >= 0.5, $"level 8: only {Share(8):P0} detail questions");
+        Assert.True(Share(10) >= Share(7));
+        // From level 9 some answers must be written (no options to guess from).
+        Assert.Contains(Enumerable.Range(0, 50).SelectMany(s => ReadingStories.Generate(9, s).Questions), q => q.Kind == AnswerKind.Text);
+        // The text stops growing at level 7 – level 10 is harder because of the questions, not because it is longer.
+        double Len(int level) => Enumerable.Range(0, 100).Average(s => ReadingStories.Generate(level, s).Passage!.Length);
+        Assert.True(Math.Abs(Len(10) - Len(7)) < Len(7) * 0.05);
     }
 
     [Theory]
