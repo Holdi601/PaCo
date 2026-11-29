@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Sa ei ole üksi 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Sind logitakse välja {0} sekundi pärast.",
   "Empfohlene Korrekturen automatisch anwenden": "Rakenda soovitatud parandused automaatselt",
+  "Erst üben, dann geht's los": "Kõigepealt harjuta, siis läheb lahti",
   "Es konnten keine Regeln vom Server geladen werden.": "Serverist ei õnnestunud reegleid laadida.",
   "Fertig": "Valmis",
   "Fertig.": "Valmis.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, tänaseks on su aeg läbi. Homme saab edasi!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, täna võid arvutit kasutada kell {1}–{2}.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, praegu ei ole arvutiaeg.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, lahenda kõigepealt üks harjutus – siis algab sinu arvutiaeg.",
   "Übung": "Harjutus",
   "— kein Kind (nicht überwacht) —": "— pole laps (ei jälgita) —",
   "„{0}“ ist für heute vorbei": "„{0}“ on tänaseks läbi"

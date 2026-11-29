@@ -46,6 +46,8 @@ public enum BlockReason
     LimitReached,
     OutsideWindow,
     LockedByParent,
+    /// <summary>The parents want exercises first: the day's PC time starts after solving them.</summary>
+    PracticeFirst,
 }
 
 public enum TimeSource
@@ -95,6 +97,10 @@ public static class TimeRules
         var time = TimeOnly.FromDateTime(local);
         var hasWindow = rule.WindowStart is not null && rule.WindowEnd is not null;
         var inWindow = !hasWindow || (time >= rule.WindowStart!.Value && time < rule.WindowEnd!.Value);
+
+        // "Erst üben, dann spielen": within the allowed hours the day starts with exercises.
+        if (inWindow && Exercises.Practice.FirstStillOpen(policy.Practice, usage))
+            return new Evaluation { Source = TimeSource.Blocked, Reason = BlockReason.PracticeFirst, RemainingSeconds = 0, Day = day };
 
         long? regularLeft = null;
         if (rule.LimitMinutes is { } limit)

@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Винаги има някой, който може да ти помогне 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Изход след {0} сек.",
  "Empfohlene Korrekturen automatisch anwenden": "Автоматично прилагане на препоръчаните корекции",
+ "Erst üben, dann geht's los": "Първо упражнения, после започваме",
  "Es konnten keine Regeln vom Server geladen werden.": "Не можаха да се заредят правила от сървъра.",
  "Fertig": "Готово",
  "Fertig.": "Готово.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, за днес времето ти свърши. Утре продължаваме!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, днес можеш да си на компютъра от {1} до {2} ч.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, сега не е време за компютър.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, първо реши упражнение – после започва твоето време на компютъра.",
  "Übung": "Упражнение",
  "— kein Kind (nicht überwacht) —": "— не е дете (без наблюдение) —",
  "„{0}“ ist für heute vorbei": "„{0}“ свърши за днес"

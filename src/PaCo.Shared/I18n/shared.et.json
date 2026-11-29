@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Õppimisrežiim algas – ainult õpirakendused, õppesaidid ja abivahendid",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Aeg „{0}“ jaoks otsas – brauser taaskäivitati, et taustal midagi edasi ei mängiks",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Harjutus lahendatud ({0}/{1} õigesti) – {2} minutit juurde",
- "Übung nicht geschafft ({0} von {1} richtig)": "Harjutus ei õnnestunud ({0}/{1} õigesti)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Harjutus ei õnnestunud ({0}/{1} õigesti)",
+ "Erst Übungen lösen – Sperrbildschirm": "Kõigepealt harjutused – lukustuskuva"
 }

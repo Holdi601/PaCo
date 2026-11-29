@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Du bass net eleng 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Du gëss an {0} Sekonnen ofgemellt.",
  "Empfohlene Korrekturen automatisch anwenden": "Recommandéiert Korrekture automatesch uwenden",
+ "Erst üben, dann geht's los": "Éischt üben, dann geet et lass",
  "Es konnten keine Regeln vom Server geladen werden.": "Et konnte keng Reegele vum Server geluede ginn.",
  "Fertig": "Fäerdeg",
  "Fertig.": "Fäerdeg.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, fir haut ass deng Zäit eriwwer. Muer geet et weider!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, haut däerfs du vun {1} bis {2} Auer un de PC.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, elo ass keng PC-Zäit.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, léis fir d'éischt eng Übung – duerno fänkt deng PC-Zäit un.",
  "Übung": "Übung",
  "— kein Kind (nicht überwacht) —": "— kee Kand (net iwwerwaacht) —",
  "„{0}“ ist für heute vorbei": "„{0}“ ass fir haut eriwwer"

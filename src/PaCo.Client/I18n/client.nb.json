@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Du er ikke alene 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Du blir logget av om {0} sekunder.",
   "Empfohlene Korrekturen automatisch anwenden": "Bruk anbefalte rettelser automatisk",
+  "Erst üben, dann geht's los": "Først øve, så kan du starte",
   "Es konnten keine Regeln vom Server geladen werden.": "Kunne ikke hente regler fra serveren.",
   "Fertig": "Ferdig",
   "Fertig.": "Ferdig.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, tiden din er over for i dag. I morgen kan du fortsette!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, i dag kan du bruke PC-en fra kl. {1} til {2}.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, det er ikke PC-tid nå.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, løs først en oppgave – så begynner PC-tiden din.",
   "Übung": "Oppgave",
   "— kein Kind (nicht überwacht) —": "— ikke et barn (overvåkes ikke) —",
   "„{0}“ ist für heute vorbei": "«{0}» er over for i dag"

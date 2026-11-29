@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "No estás solo 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Tu sesión se cerrará en {0} segundos.",
  "Empfohlene Korrekturen automatisch anwenden": "Aplicar automáticamente las correcciones recomendadas",
+ "Erst üben, dann geht's los": "Primero practicar, luego a jugar",
  "Es konnten keine Regeln vom Server geladen werden.": "No se pudieron cargar reglas del servidor.",
  "Fertig": "Listo",
  "Fertig.": "Listo.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, por hoy se acabó tu tiempo. ¡Mañana más!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, hoy puedes usar el PC de {1} a {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, ahora no es hora de PC.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, resuelve primero un ejercicio – después empieza tu tiempo de PC.",
  "Übung": "Ejercicio",
  "— kein Kind (nicht überwacht) —": "— ningún niño (sin supervisión) —",
  "„{0}“ ist für heute vorbei": "«{0}» se acabó por hoy"

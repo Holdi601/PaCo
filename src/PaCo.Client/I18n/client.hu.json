@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Nem vagy egyedül 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "{0} másodperc múlva kijelentkezel.",
  "Empfohlene Korrekturen automatisch anwenden": "Javasolt javítások automatikus alkalmazása",
+ "Erst üben, dann geht's los": "Előbb gyakorlás, aztán indulhat",
  "Es konnten keine Regeln vom Server geladen werden.": "Nem sikerült szabályokat betölteni a szerverről.",
  "Fertig": "Kész",
  "Fertig.": "Kész.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, mára lejárt az időd. Holnap folytathatod!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, ma {1} és {2} között használhatod a gépet.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, most nincs gépidő.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, előbb oldj meg egy feladatot – utána kezdődik a gépidőd.",
  "Übung": "Feladat",
  "— kein Kind (nicht überwacht) —": "— nem gyerek (nincs felügyelet) —",
  "„{0}“ ist für heute vorbei": "Mára vége: „{0}”"

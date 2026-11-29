@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Oppimistila aloitettu – vain oppimissovellukset, oppimissivustot ja apuvälineet",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Aika kohteelle ”{0}” käytetty – selain käynnistettiin uudelleen, jottei mikään jatku taustalla",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Tehtävä ratkaistu ({0}/{1} oikein) – {2} minuuttia lisää",
- "Übung nicht geschafft ({0} von {1} richtig)": "Tehtävä ei mennyt läpi ({0}/{1} oikein)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Tehtävä ei mennyt läpi ({0}/{1} oikein)",
+ "Erst Übungen lösen – Sperrbildschirm": "Ensin tehtävät – lukitusnäyttö"
 }

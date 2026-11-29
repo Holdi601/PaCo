@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "你並不孤單 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "{0} 秒後你會被登出。",
  "Empfohlene Korrekturen automatisch anwenden": "自動套用建議的修正",
+ "Erst üben, dann geht's los": "先練習，再開始",
  "Es konnten keine Regeln vom Server geladen werden.": "無法從伺服器載入規則。",
  "Fertig": "完成",
  "Fertig.": "完成。",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}，今天的時間用完了。明天見！",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}，今天你可以在 {1} 到 {2} 之間用電腦。",
  "{0}, jetzt ist keine PC-Zeit.": "{0}，現在不是用電腦的時間。",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}，先完成一個練習——然後你的電腦時間才開始。",
  "Übung": "練習",
  "— kein Kind (nicht überwacht) —": "— 不是孩子（不受監控）—",
  "„{0}“ ist für heute vorbei": "今天的「{0}」結束了"

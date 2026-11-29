@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Tu n'es pas seul(e) 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Ta session sera fermée dans {0} secondes.",
  "Empfohlene Korrekturen automatisch anwenden": "Appliquer automatiquement les corrections recommandées",
+ "Erst üben, dann geht's los": "D'abord s'entraîner, puis c'est parti",
  "Es konnten keine Regeln vom Server geladen werden.": "Impossible de charger les règles depuis le serveur.",
  "Fertig": "Terminé",
  "Fertig.": "Terminé.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, ton temps est terminé pour aujourd'hui. À demain !",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, aujourd'hui tu peux utiliser le PC de {1} à {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, ce n'est pas l'heure du PC.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, résous d'abord un exercice – ensuite ton temps d'écran commence.",
  "Übung": "Exercice",
  "— kein Kind (nicht überwacht) —": "— pas un enfant (non surveillé) —",
  "„{0}“ ist für heute vorbei": "« {0} » est terminé pour aujourd'hui"

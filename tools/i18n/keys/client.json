@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙",
  "Du wirst in {0} Sekunden abgemeldet.",
  "Empfohlene Korrekturen automatisch anwenden",
+ "Erst üben, dann geht's los",
  "Es konnten keine Regeln vom Server geladen werden.",
  "Fertig",
  "Fertig.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.",
  "{0}, jetzt ist keine PC-Zeit.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.",
  "Übung",
  "— kein Kind (nicht überwacht) —",
  "„{0}“ ist für heute vorbei"

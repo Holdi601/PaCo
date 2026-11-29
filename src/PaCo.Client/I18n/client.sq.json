@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Nuk je vetëm 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Do të nxirresh nga llogaria pas {0} sekondash.",
  "Empfohlene Korrekturen automatisch anwenden": "Zbato automatikisht korrigjimet e rekomanduara",
+ "Erst üben, dann geht's los": "Fillimisht ushtrim, pastaj nisemi",
  "Es konnten keine Regeln vom Server geladen werden.": "Rregullat nuk mund të ngarkoheshin nga serveri.",
  "Fertig": "Gati",
  "Fertig.": "U krye.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, për sot koha jote mbaroi. Nesër vazhdojmë!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, sot mund ta përdorësh kompjuterin nga ora {1} deri në {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, tani nuk është koha për kompjuter.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, zgjidh fillimisht një ushtrim – pastaj fillon koha jote në kompjuter.",
  "Übung": "Ushtrim",
  "— kein Kind (nicht überwacht) —": "— nuk është fëmijë (pa mbikëqyrje) —",
  "„{0}“ ist für heute vorbei": "„{0}“ mbaroi për sot"

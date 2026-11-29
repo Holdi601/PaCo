@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Η λειτουργία μάθησης ξεκίνησε – μόνο εφαρμογές, ιστότοποι μάθησης και βοηθήματα",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Ο χρόνος για «{0}» τελείωσε – ο περιηγητής επανεκκινήθηκε ώστε να μην παίζει τίποτα στο παρασκήνιο",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Η άσκηση λύθηκε ({0} από {1} σωστά) – {2} λεπτά επιπλέον",
- "Übung nicht geschafft ({0} von {1} richtig)": "Η άσκηση δεν πέτυχε ({0} από {1} σωστά)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Η άσκηση δεν πέτυχε ({0} από {1} σωστά)",
+ "Erst Übungen lösen – Sperrbildschirm": "Πρώτα ασκήσεις – οθόνη κλειδώματος"
 }

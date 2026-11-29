@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "学习模式已开始——仅学习应用、学习网站和辅助工具",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "“{0}”的时间已用完——浏览器已重启，后台不会再继续播放",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "练习完成（{1} 题答对 {0} 题）——多得 {2} 分钟",
- "Übung nicht geschafft ({0} von {1} richtig)": "练习未通过（{1} 题答对 {0} 题）"
+ "Übung nicht geschafft ({0} von {1} richtig)": "练习未通过（{1} 题答对 {0} 题）",
+ "Erst Übungen lösen – Sperrbildschirm": "先做练习——锁屏"
 }

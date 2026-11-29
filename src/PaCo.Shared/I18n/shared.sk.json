@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Režim učenia spustený – len výučbové aplikácie, weby a pomôcky",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Čas pre „{0}“ vypršal – prehliadač reštartovaný, aby nič nehralo na pozadí",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Cvičenie vyriešené ({0} z {1} správne) – {2} minút navyše",
- "Übung nicht geschafft ({0} von {1} richtig)": "Cvičenie nezvládnuté ({0} z {1} správne)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Cvičenie nezvládnuté ({0} z {1} správne)",
+ "Erst Übungen lösen – Sperrbildschirm": "Najprv cvičenia – uzamknutá obrazovka"
 }

@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Et ole yksin 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Sinut kirjataan ulos {0} sekunnin kuluttua.",
   "Empfohlene Korrekturen automatisch anwenden": "Ota suositellut korjaukset käyttöön automaattisesti",
+  "Erst üben, dann geht's los": "Ensin harjoitellaan, sitten mennään",
   "Es konnten keine Regeln vom Server geladen werden.": "Sääntöjä ei voitu ladata palvelimelta.",
   "Fertig": "Valmis",
   "Fertig.": "Valmis.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, aikasi loppui tältä päivältä. Huomenna jatketaan!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, tänään saat käyttää tietokonetta klo {1}–{2}.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, nyt ei ole koneaikaa.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, ratkaise ensin tehtävä – sitten tietokoneaikasi alkaa.",
   "Übung": "Tehtävä",
   "— kein Kind (nicht überwacht) —": "— ei lapsi (ei valvota) —",
   "„{0}“ ist für heute vorbei": "”{0}” loppui tältä päivältä"

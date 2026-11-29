@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "혼자가 아니에요 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "{0}초 후에 로그아웃돼요.",
  "Empfohlene Korrekturen automatisch anwenden": "권장 수정 사항 자동 적용",
+ "Erst üben, dann geht's los": "먼저 연습하고 시작해요",
  "Es konnten keine Regeln vom Server geladen werden.": "서버에서 규칙을 불러올 수 없습니다.",
  "Fertig": "완료",
  "Fertig.": "완료되었습니다.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, 오늘 시간은 끝났어요. 내일 또 만나요!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, 오늘은 {1}부터 {2}까지 PC를 쓸 수 있어요.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, 지금은 PC 시간이 아니에요.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, 먼저 연습 문제를 하나 풀어요 – 그다음 PC 시간이 시작돼요.",
  "Übung": "연습",
  "— kein Kind (nicht überwacht) —": "— 자녀 아님(관리 안 함) —",
  "„{0}“ ist für heute vorbei": "오늘 ‘{0}’ 시간이 끝났어요"

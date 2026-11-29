@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Mokymosi režimas pradėtas – tik mokymosi programėlės, svetainės ir priemonės",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Laikas „{0}“ baigėsi – naršyklė paleista iš naujo, kad niekas nebegrotų fone",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Pratimas išspręstas ({0} iš {1} teisingai) – {2} min. daugiau",
- "Übung nicht geschafft ({0} von {1} richtig)": "Pratimas neįveiktas ({0} iš {1} teisingai)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Pratimas neįveiktas ({0} iš {1} teisingai)",
+ "Erst Übungen lösen – Sperrbildschirm": "Pirmiausia pratimai – užrakinimo ekranas"
 }

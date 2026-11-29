@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "No estàs sol 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "La teva sessió es tancarà d'aquí a {0} segons.",
  "Empfohlene Korrekturen automatisch anwenden": "Aplica automàticament les correccions recomanades",
+ "Erst üben, dann geht's los": "Primer practicar, després som-hi",
  "Es konnten keine Regeln vom Server geladen werden.": "No s'han pogut carregar regles del servidor.",
  "Fertig": "Fet",
  "Fertig.": "Fet.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, per avui s'ha acabat el teu temps. Demà més!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, avui pots fer servir l'ordinador de {1} a {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, ara no és hora d'ordinador.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, resol primer un exercici – després comença el teu temps de PC.",
  "Übung": "Exercici",
  "— kein Kind (nicht überwacht) —": "— cap infant (sense supervisió) —",
  "„{0}“ ist für heute vorbei": "«{0}» s'ha acabat per avui"

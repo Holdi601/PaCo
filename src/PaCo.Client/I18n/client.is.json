@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Það er alltaf einhver sem hlustar 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Útskráning eftir {0} sek.",
   "Empfohlene Korrekturen automatisch anwenden": "Beita ráðlögðum lagfæringum sjálfkrafa",
+  "Erst üben, dann geht's los": "Fyrst að æfa, svo má byrja",
   "Es konnten keine Regeln vom Server geladen werden.": "Ekki tókst að sækja reglur frá þjóninum.",
   "Fertig": "Búið",
   "Fertig.": "Lokið.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, tíminn þinn er búinn í dag. Á morgun heldur þú áfram!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, í dag máttu nota tölvuna frá kl. {1} til {2}.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, nú er ekki tölvutími.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, leystu fyrst æfingu – þá byrjar tölvutíminn þinn.",
   "Übung": "Æfing",
   "— kein Kind (nicht überwacht) —": "— ekkert barn (ekki vaktað) —",
   "„{0}“ ist für heute vorbei": "„{0}“ er búið í dag"

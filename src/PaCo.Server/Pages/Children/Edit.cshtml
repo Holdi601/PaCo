@@ -178,6 +178,10 @@
                         <label asp-for="PracticeBlocks" class="form-label">@T("Übungen pro Tag höchstens")</label>
                         <input asp-for="PracticeBlocks" class="form-control" type="number" min="1" max="20" inputmode="numeric" />
                     </div>
+                    <div class="col-6 col-md-3">
+                        <label asp-for="PracticeFirst" class="form-label">@T("Erst üben: Übungen vor der PC-Zeit (0 = aus)")</label>
+                        <input asp-for="PracticeFirst" class="form-control" type="number" min="0" max="20" inputmode="numeric" />
+                    </div>
                     <div class="col-12 col-md-3">
                         <div class="form-check form-switch">
                             <input asp-for="PracticeAdaptive" class="form-check-input" role="switch" />

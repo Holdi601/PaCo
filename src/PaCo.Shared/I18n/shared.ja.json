@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "学習モード開始 – 学習アプリ、学習サイト、補助ツールのみ",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "「{0}」の時間が終わりました – バックグラウンドで何も再生されないようブラウザーを再起動しました",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "練習問題を解いた（{1} 問中 {0} 問正解）– {2} 分追加",
- "Übung nicht geschafft ({0} von {1} richtig)": "練習問題は不合格（{1} 問中 {0} 問正解）"
+ "Übung nicht geschafft ({0} von {1} richtig)": "練習問題は不合格（{1} 問中 {0} 問正解）",
+ "Erst Übungen lösen – Sperrbildschirm": "まず練習問題 – ロック画面"
 }

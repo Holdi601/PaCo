@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Níl tú i d'aonar 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Sínfear amach thú i gceann {0} soicind.",
  "Empfohlene Korrekturen automatisch anwenden": "Cuir na ceartúcháin mholta i bhfeidhm go huathoibríoch",
+ "Erst üben, dann geht's los": "Cleachtadh ar dtús, ansin ar aghaidh leat",
  "Es konnten keine Regeln vom Server geladen werden.": "Níorbh fhéidir aon rialacha a lódáil ón bhfreastalaí.",
  "Fertig": "Críochnaithe",
  "Fertig.": "Críochnaithe.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, tá d'am thart don lá inniu. Feicfimid amárach thú!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, inniu is féidir leat an ríomhaire a úsáid ó {1} go {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, ní am ríomhaire é anois.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, réitigh cleachtadh ar dtús – ansin tosaíonn d'am ríomhaire.",
  "Übung": "Cleachtadh",
  "— kein Kind (nicht überwacht) —": "— ní páiste é (gan monatóireacht) —",
  "„{0}“ ist für heute vorbei": "Tá “{0}” thart don lá inniu"

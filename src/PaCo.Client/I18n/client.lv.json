@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Tu neesi vienatnē 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Izrakstīšanās pēc {0} s.",
   "Empfohlene Korrekturen automatisch anwenden": "Automātiski lietot ieteiktos labojumus",
+  "Erst üben, dann geht's los": "Vispirms vingrinies, tad var sākt",
   "Es konnten keine Regeln vom Server geladen werden.": "Neizdevās ielādēt noteikumus no servera.",
   "Fertig": "Gatavs",
   "Fertig.": "Gatavs.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, tavs laiks šodien ir beidzies. Rīt varēsi turpināt!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, šodien tu drīksti izmantot datoru no {1} līdz {2}.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, tagad nav datora laiks.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, vispirms atrisini uzdevumu – tad sāksies tavs datora laiks.",
   "Übung": "Uzdevums",
   "— kein Kind (nicht überwacht) —": "— nav bērns (netiek uzraudzīts) —",
   "„{0}“ ist für heute vorbei": "„{0}” šodien ir beidzies"

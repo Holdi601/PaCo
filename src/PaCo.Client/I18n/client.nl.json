@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Je bent niet alleen 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Je wordt over {0} seconden afgemeld.",
  "Empfohlene Korrekturen automatisch anwenden": "Aanbevolen correcties automatisch toepassen",
+ "Erst üben, dann geht's los": "Eerst oefenen, dan mag je",
  "Es konnten keine Regeln vom Server geladen werden.": "Er konden geen regels van de server worden geladen.",
  "Fertig": "Klaar",
  "Fertig.": "Klaar.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, je tijd is voor vandaag voorbij. Morgen weer!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, vandaag mag je van {1} tot {2} uur op de pc.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, het is nu geen pc-tijd.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, los eerst een oefening op – daarna begint je pc-tijd.",
  "Übung": "Oefening",
  "— kein Kind (nicht überwacht) —": "— geen kind (geen toezicht) —",
  "„{0}“ ist für heute vorbei": "‘{0}’ is voor vandaag voorbij"

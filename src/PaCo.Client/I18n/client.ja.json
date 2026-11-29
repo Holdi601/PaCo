@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "あなたはひとりじゃないよ 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "{0} 秒後にサインアウトします。",
  "Empfohlene Korrekturen automatisch anwenden": "おすすめの修正を自動で適用する",
+ "Erst üben, dann geht's los": "まず練習、それからスタート",
  "Es konnten keine Regeln vom Server geladen werden.": "サーバーからルールを読み込めませんでした。",
  "Fertig": "完了",
  "Fertig.": "完了しました。",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}さん、今日の時間はおしまい。また明日ね！",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}さん、今日は {1} から {2} まで PC を使えるよ。",
  "{0}, jetzt ist keine PC-Zeit.": "{0}さん、いまは PC の時間じゃないよ。",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}、まず練習問題を 1 つ解こう – そのあと PC の時間が始まります。",
  "Übung": "練習",
  "— kein Kind (nicht überwacht) —": "— 子どもではない（見守りなし）—",
  "„{0}“ ist für heute vorbei": "今日の「{0}」はおしまい"

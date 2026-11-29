@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Não estás sozinho 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "A tua sessão vai terminar dentro de {0} segundos.",
  "Empfohlene Korrekturen automatisch anwenden": "Aplicar automaticamente as correções recomendadas",
+ "Erst üben, dann geht's los": "Primeiro praticar, depois pode começar",
  "Es konnten keine Regeln vom Server geladen werden.": "Não foi possível carregar regras do servidor.",
  "Fertig": "Pronto",
  "Fertig.": "Concluído.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, por hoje o teu tempo acabou. Amanhã há mais!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, hoje podes usar o PC das {1} às {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, agora não é hora do PC.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, resolve primeiro um exercício – depois começa o teu tempo de PC.",
  "Übung": "Exercício",
  "— kein Kind (nicht überwacht) —": "— nenhuma criança (sem supervisão) —",
  "„{0}“ ist für heute vorbei": "«{0}» acabou por hoje"

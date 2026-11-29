@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Tanulási mód elindult – csak tanulóalkalmazások, tanulóoldalak és segédeszközök",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "A(z) „{0}” ideje lejárt – a böngésző újraindult, hogy semmi ne szóljon a háttérben",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Feladat megoldva ({1}-ből {0} helyes) – {2} perc plusz",
- "Übung nicht geschafft ({0} von {1} richtig)": "Feladat nem sikerült ({1}-ből {0} helyes)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Feladat nem sikerült ({1}-ből {0} helyes)",
+ "Erst Übungen lösen – Sperrbildschirm": "Előbb feladatok – zárolási képernyő"
 }

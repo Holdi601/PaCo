@@ -57,6 +57,28 @@ public partial class WebFlowTests
 public class PracticeRulesTests
 {
     [Fact]
+    public void PracticeFirstLocksUntilTheRequiredExercisesAreSolved()
+    {
+        var tz = TimeZoneInfo.Utc;
+        var now = new DateTimeOffset(2026, 11, 30, 15, 0, 0, TimeSpan.Zero);
+        var child = new ChildPolicy
+        {
+            Days = Enumerable.Repeat(new DayRule { LimitMinutes = 60, WindowStart = new TimeOnly(8, 0), WindowEnd = new TimeOnly(19, 0) }, 7).ToArray(),
+            Practice = new PracticeSettings { Topics = [ReadingStories.TopicId], FirstBlocks = 1, MinutesPerBlock = 10 },
+        };
+        var usage = new DayUsage();
+        Assert.Equal(BlockReason.PracticeFirst, TimeRules.Evaluate(child, usage, now, tz).Reason);
+        usage.Codes.Add(new RedeemedCode { Nonce = Practice.RewardNonceBase, Minutes = 10, RedeemedUtc = now });
+        var after = TimeRules.Evaluate(child, usage, now, tz);
+        Assert.True(after.Allowed);
+        Assert.True(after.RemainingSeconds >= 60 * 60); // the day's time (plus the earned minutes) starts now
+        // Outside the allowed hours it stays "no PC time" – exercises would not help there.
+        Assert.Equal(BlockReason.OutsideWindow, TimeRules.Evaluate(child, new DayUsage(), now.AddHours(5), tz).Reason);
+        // Switched off: nothing changes.
+        Assert.True(TimeRules.Evaluate(child with { Practice = child.Practice with { FirstBlocks = 0 } }, new DayUsage(), now, tz).Allowed);
+    }
+
+    [Fact]
     public void TheChildNeverGetsTheAnswersAndPassingNeeds80Percent()
     {
         var e = ReadingStories.Generate(6, 42);

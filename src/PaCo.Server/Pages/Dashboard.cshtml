@@ -109,6 +109,7 @@
         badge = s.Eval.Reason switch
         {
             BlockReason.LockedByParent => T("Von Eltern gesperrt"),
+            BlockReason.PracticeFirst => T("Erst Übungen lösen"),
             BlockReason.OutsideWindow => T("Außerhalb der erlaubten Zeit"),
             _ => T("Zeit aufgebraucht"),
         };

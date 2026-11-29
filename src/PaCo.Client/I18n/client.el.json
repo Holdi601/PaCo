@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Υπάρχει πάντα κάποιος να σε ακούσει 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Θα αποσυνδεθείς σε {0} δευτερόλεπτα.",
   "Empfohlene Korrekturen automatisch anwenden": "Αυτόματη εφαρμογή προτεινόμενων διορθώσεων",
+  "Erst üben, dann geht's los": "Πρώτα εξάσκηση, μετά ξεκινάμε",
   "Es konnten keine Regeln vom Server geladen werden.": "Δεν ήταν δυνατή η λήψη κανόνων από τον διακομιστή.",
   "Fertig": "Τέλος",
   "Fertig.": "Έτοιμο.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, ο χρόνος σου για σήμερα τελείωσε. Αύριο συνεχίζουμε!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, σήμερα μπορείς να χρησιμοποιήσεις τον υπολογιστή από τις {1} έως τις {2}.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, δεν είναι ώρα για υπολογιστή τώρα.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, λύσε πρώτα μια άσκηση – μετά ξεκινά ο χρόνος σου στον υπολογιστή.",
   "Übung": "Άσκηση",
   "— kein Kind (nicht überwacht) —": "— όχι παιδί (χωρίς επίβλεψη) —",
   "„{0}“ ist für heute vorbei": "Το «{0}» τελείωσε για σήμερα"

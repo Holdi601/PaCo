@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Zawsze jest ktoś, kto ci pomoże 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Wylogowanie za {0} s.",
  "Empfohlene Korrekturen automatisch anwenden": "Automatycznie zastosuj zalecane poprawki",
+ "Erst üben, dann geht's los": "Najpierw ćwiczenia, potem start",
  "Es konnten keine Regeln vom Server geladen werden.": "Nie udało się pobrać reguł z serwera.",
  "Fertig": "Gotowe",
  "Fertig.": "Gotowe.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, twój czas na dziś się skończył. Jutro ciąg dalszy!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, dziś możesz korzystać z komputera od {1} do {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, teraz nie jest czas na komputer.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, najpierw rozwiąż ćwiczenie – potem zaczyna się twój czas przy komputerze.",
  "Übung": "Ćwiczenie",
  "— kein Kind (nicht überwacht) —": "— to nie dziecko (bez nadzoru) —",
  "„{0}“ ist für heute vorbei": "„{0}” – koniec na dziś"

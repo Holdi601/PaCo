@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "You are not alone 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "You will be signed out in {0} seconds.",
  "Empfohlene Korrekturen automatisch anwenden": "Apply recommended fixes automatically",
+ "Erst üben, dann geht's los": "Practice first, then off you go",
  "Es konnten keine Regeln vom Server geladen werden.": "No rules could be loaded from the server.",
  "Fertig": "Done",
  "Fertig.": "Done.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, your time is up for today. See you tomorrow!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, today you can use the PC from {1} to {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, it's not PC time right now.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, solve an exercise first – then your PC time starts.",
  "Übung": "Exercise",
  "— kein Kind (nicht überwacht) —": "— no child (not monitored) —",
  "„{0}“ ist für heute vorbei": "“{0}” is over for today"

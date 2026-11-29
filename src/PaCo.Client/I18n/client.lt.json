@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Visada yra kas tave išklausys 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Atsijungimas po {0} sek.",
   "Empfohlene Korrekturen automatisch anwenden": "Automatiškai taikyti rekomenduojamus pataisymus",
+  "Erst üben, dann geht's los": "Pirmiausia pasipraktikuok, tada pirmyn",
   "Es konnten keine Regeln vom Server geladen werden.": "Nepavyko įkelti taisyklių iš serverio.",
   "Fertig": "Baigta",
   "Fertig.": "Baigta.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, šiandien tavo laikas baigėsi. Rytoj galėsi tęsti!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, šiandien kompiuteriu gali naudotis nuo {1} iki {2} val.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, dabar ne kompiuterio laikas.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, pirmiausia išspręsk pratimą – tada prasidės tavo kompiuterio laikas.",
   "Übung": "Pratimas",
   "— kein Kind (nicht überwacht) —": "— ne vaikas (nestebima) —",
   "„{0}“ ist für heute vorbei": "„{0}“ šiandien baigėsi"

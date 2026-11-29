@@ -39,6 +39,7 @@
   "Du bist nicht allein 💙": "Există mereu cineva care te ascultă 💙",
   "Du wirst in {0} Sekunden abgemeldet.": "Sesiunea se închide în {0} s.",
   "Empfohlene Korrekturen automatisch anwenden": "Aplică automat corecturile recomandate",
+  "Erst üben, dann geht's los": "Întâi exersezi, apoi pornim",
   "Es konnten keine Regeln vom Server geladen werden.": "Nu s-au putut încărca regulile de pe server.",
   "Fertig": "Gata",
   "Fertig.": "Gata.",
@@ -118,6 +119,7 @@
   "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, timpul tău pentru azi s-a terminat. Mâine continui!",
   "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, azi poți folosi calculatorul între {1} și {2}.",
   "{0}, jetzt ist keine PC-Zeit.": "{0}, acum nu e timp de calculator.",
+  "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, rezolvă întâi un exercițiu – apoi începe timpul tău la PC.",
   "Übung": "Exercițiu",
   "— kein Kind (nicht überwacht) —": "— niciun copil (nemonitorizat) —",
   "„{0}“ ist für heute vorbei": "„{0}” s-a terminat pentru azi"

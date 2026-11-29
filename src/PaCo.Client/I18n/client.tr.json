@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Yalnız değilsin 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "{0} saniye sonra oturumun kapatılacak.",
  "Empfohlene Korrekturen automatisch anwenden": "Önerilen düzeltmeleri otomatik uygula",
+ "Erst üben, dann geht's los": "Önce alıştırma, sonra başla",
  "Es konnten keine Regeln vom Server geladen werden.": "Sunucudan kurallar yüklenemedi.",
  "Fertig": "Bitti",
  "Fertig.": "Bitti.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, bugünlük süren bitti. Yarın devam!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, bugün {1} ile {2} arasında bilgisayarı kullanabilirsin.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, şu an bilgisayar zamanı değil.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, önce bir alıştırma çöz – sonra bilgisayar süren başlar.",
  "Übung": "Alıştırma",
  "— kein Kind (nicht überwacht) —": "— çocuk değil (izlenmiyor) —",
  "„{0}“ ist für heute vorbei": "“{0}” bugünlük bitti"

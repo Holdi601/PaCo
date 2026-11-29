@@ -19,6 +19,9 @@ public sealed record PracticeSettings
 
     public int BlocksPerDay { get; init; } = 3;
 
+    /// <summary>Exercises to solve before the day's PC time starts (0 = off).</summary>
+    public int FirstBlocks { get; init; }
+
     /// <summary>Share of correct answers needed for the minutes.</summary>
     public int PassPercent { get; init; } = 80;
 
@@ -74,6 +77,10 @@ public static class Practice
         var skills = e.Questions.Select((q, i) => new SkillResult(q.Skill, q.Check(i < answers.Count ? answers[i] : null))).ToList();
         return (skills.Count(s => s.Correct), skills);
     }
+
+    /// <summary>Exercises required before the PC time are not yet solved today.</summary>
+    public static bool FirstStillOpen(PracticeSettings s, DayUsage usage) =>
+        s.Enabled && s.FirstBlocks > 0 && BlocksToday(usage) < Math.Min(s.FirstBlocks, s.BlocksPerDay);
 
     public static bool Passed(PracticeSettings s, int correct, int total) => total > 0 && correct * 100 >= s.PassPercent * total;
 }

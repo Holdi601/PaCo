@@ -71,6 +71,10 @@ public sealed class EditModel(PaCoDb db) : PageModel
     [BindProperty]
     public int PracticeBlocks { get; set; } = 3;
 
+    /// <summary>Exercises before the day's PC time (0 = off).</summary>
+    [BindProperty]
+    public int PracticeFirst { get; set; }
+
     /// <summary>Topics with a generator from the curriculum of the child's language (null = none in that language yet).</summary>
     public PaCo.Shared.Exercises.Curriculum? PracticeCurriculum { get; private set; }
 
@@ -335,6 +339,7 @@ public sealed class EditModel(PaCoDb db) : PageModel
             {
                 Topics = valid, Adaptive = PracticeAdaptive, Level = Math.Clamp(PracticeLevel, 1, 10),
                 MinutesPerBlock = Math.Clamp(PracticeMinutes, 1, 120), BlocksPerDay = Math.Clamp(PracticeBlocks, 1, 20),
+                FirstBlocks = Math.Clamp(PracticeFirst, 0, Math.Clamp(PracticeBlocks, 1, 20)),
             });
         }
         if (GroupsForm)
@@ -404,6 +409,7 @@ public sealed class EditModel(PaCoDb db) : PageModel
         PracticeLevel = practice.Level;
         PracticeMinutes = practice.MinutesPerBlock;
         PracticeBlocks = practice.BlocksPerDay;
+        PracticeFirst = practice.FirstBlocks;
         LearningAfterExpiry = c.LearningAfterExpiry;
         LearningOutsideWindow = c.LearningOutsideWindow;
         LearningMinutesPerDay = c.LearningMinutesPerDay;

@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Modalità studio avviata – solo app, siti di studio e strumenti",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tempo per «{0}» esaurito – browser riavviato perché niente continui in sottofondo",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Esercizio risolto ({0} su {1} giuste) – {2} minuti in più",
- "Übung nicht geschafft ({0} von {1} richtig)": "Esercizio non superato ({0} su {1} giuste)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Esercizio non superato ({0} su {1} giuste)",
+ "Erst Übungen lösen – Sperrbildschirm": "Prima gli esercizi – schermata di blocco"
 }

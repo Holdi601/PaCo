@@ -443,7 +443,8 @@ internal sealed class Enforcer : BackgroundService
             lock (_rt.Gate) { _rt.State.AudioMutedByPaCo = true; _rt.MarkDirty(); }
         }
 
-        if (child.ExpiryAction == ExpiryAction.LockScreen)
+        // "Erst üben": always the lock screen (with the exercise button), never a sign-out.
+        if (child.ExpiryAction == ExpiryAction.LockScreen || eval.Reason == BlockReason.PracticeFirst)
         {
             if (connected && !track.LockRequested)
             {
@@ -759,7 +760,7 @@ internal sealed class Enforcer : BackgroundService
     private string? PracticeLabel(ChildPolicy child, Evaluation eval, Track track)
     {
         var s = child.Practice;
-        if (!s.Enabled || child.Paused || child.LockedByParent || eval.Reason != BlockReason.LimitReached) return null;
+        if (!s.Enabled || child.Paused || child.LockedByParent || eval.Reason is not (BlockReason.LimitReached or BlockReason.PracticeFirst)) return null;
         if (s.Topics.All(t => PaCo.Shared.Exercises.ExerciseCatalog.Generator(t) is null)) return null;
         int done;
         lock (_rt.Gate) done = PaCo.Shared.Exercises.Practice.BlocksToday(_rt.State.UsageFor(child.ChildId, eval.Day));
@@ -1064,6 +1065,7 @@ internal sealed class Enforcer : BackgroundService
         return eval.Reason switch
         {
             BlockReason.LockedByParent => (L.In(l, "Der PC ist gerade gesperrt"), L.In(l, "{0}, deine Eltern haben den PC gesperrt.", child.Name)),
+            BlockReason.PracticeFirst => (L.In(l, "Erst üben, dann geht's los"), L.In(l, "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.", child.Name)),
             BlockReason.OutsideWindow => (L.In(l, "Jetzt ist keine PC-Zeit"),
                 rule.WindowStart is { } a && rule.WindowEnd is { } b
                     ? L.In(l, "{0}, heute darfst du von {1} bis {2} Uhr an den PC.", child.Name, a.ToString("t", culture), b.ToString("t", culture))
@@ -1077,6 +1079,7 @@ internal sealed class Enforcer : BackgroundService
     {
         (BlockReason.LockedByParent, false) => LocText.Of("Von den Eltern gesperrt – Sperrbildschirm"),
         (BlockReason.LockedByParent, true) => LocText.Of("Von den Eltern gesperrt – abgemeldet."),
+        (BlockReason.PracticeFirst, _) => LocText.Of("Erst Übungen lösen – Sperrbildschirm"),
         (BlockReason.OutsideWindow, false) => LocText.Of("Außerhalb der PC-Zeit – Sperrbildschirm"),
         (BlockReason.OutsideWindow, true) => LocText.Of("Außerhalb der PC-Zeit – abgemeldet."),
         (_, false) => LocText.Of("Bildschirmzeit aufgebraucht – Sperrbildschirm"),

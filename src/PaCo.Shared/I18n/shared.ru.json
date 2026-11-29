@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Режим учёбы включён – только учебные приложения, сайты и средства",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Время для «{0}» закончилось – браузер перезапущен, чтобы ничего не играло в фоне",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Упражнение решено ({0} из {1} верно) – {2} минут сверху",
- "Übung nicht geschafft ({0} von {1} richtig)": "Упражнение не пройдено ({0} из {1} верно)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Упражнение не пройдено ({0} из {1} верно)",
+ "Erst Übungen lösen – Sperrbildschirm": "Сначала упражнения – экран блокировки"
 }

@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "Vždy je tu niekto, kto ti pomôže 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Odhlásenie o {0} s.",
  "Empfohlene Korrekturen automatisch anwenden": "Automaticky použiť odporúčané opravy",
+ "Erst üben, dann geht's los": "Najprv cvičiť, potom to začne",
  "Es konnten keine Regeln vom Server geladen werden.": "Zo servera sa nepodarilo načítať žiadne pravidlá.",
  "Fertig": "Hotovo",
  "Fertig.": "Hotovo.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, na dnes sa tvoj čas skončil. Zajtra sa pokračuje!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, dnes môžeš byť na počítači od {1} do {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, teraz nie je čas na počítač.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, najprv vyrieš cvičenie – potom sa začne tvoj čas pri počítači.",
  "Übung": "Cvičenie",
  "— kein Kind (nicht überwacht) —": "— nie je dieťa (bez dohľadu) —",
  "„{0}“ ist für heute vorbei": "„{0}“ – na dnes koniec"

@@ -64,5 +64,6 @@
  "Lernmodus gestartet – nur Lern-Apps, Lern-Websites und Hilfsmittel": "Öğrenme modu başladı – yalnızca öğrenme uygulamaları, siteleri ve yardımcı araçlar",
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "“{0}” için süre doldu – arka planda hiçbir şey çalmasın diye tarayıcı yeniden başlatıldı",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Alıştırma çözüldü ({1} sorudan {0} doğru) – {2} dakika ek süre",
- "Übung nicht geschafft ({0} von {1} richtig)": "Alıştırma geçilemedi ({1} sorudan {0} doğru)"
+ "Übung nicht geschafft ({0} von {1} richtig)": "Alıştırma geçilemedi ({1} sorudan {0} doğru)",
+ "Erst Übungen lösen – Sperrbildschirm": "Önce alıştırmalar – kilit ekranı"
 }

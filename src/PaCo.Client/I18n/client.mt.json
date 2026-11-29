@@ -39,6 +39,7 @@
  "Du bist nicht allein 💙": "M'intix waħdek 💙",
  "Du wirst in {0} Sekunden abgemeldet.": "Se tinħareġ mill-kont f'{0} sekondi.",
  "Empfohlene Korrekturen automatisch anwenden": "Applika awtomatikament il-korrezzjonijiet rakkomandati",
+ "Erst üben, dann geht's los": "L-ewwel eżerċizzju, imbagħad nibdew",
  "Es konnten keine Regeln vom Server geladen werden.": "Ma setgħux jitniżżlu regoli mis-server.",
  "Fertig": "Lest",
  "Fertig.": "Lest.",
@@ -118,6 +119,7 @@
  "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!": "{0}, għal-lum il-ħin tiegħek spiċċa. Narawk għada!",
  "{0}, heute darfst du von {1} bis {2} Uhr an den PC.": "{0}, illum tista' tuża l-PC minn {1} sa {2}.",
  "{0}, jetzt ist keine PC-Zeit.": "{0}, issa mhux il-ħin tal-PC.",
+ "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.": "{0}, l-ewwel solvi eżerċizzju – imbagħad jibda l-ħin tiegħek fuq il-PC.",
  "Übung": "Eżerċizzju",
  "— kein Kind (nicht überwacht) —": "— mhux wild (mhux sorveljat) —",
  "„{0}“ ist für heute vorbei": "“{0}” spiċċa għal-lum"
