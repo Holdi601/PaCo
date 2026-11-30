@@ -57,6 +57,8 @@ internal sealed class Enforcer : BackgroundService
         public string? PracticeTopic;
         public int PracticeLevel;
         public int PracticeSeed;
+        public PaCo.Shared.Exercises.Exercise? PracticeExercise;
+        public string? PracticeBankId;
         public TimeSpan PracticeStart = Mono.Never;
         public TimeSpan PracticeRetryAt = Mono.Never;
         public string? LastAudio;
@@ -761,7 +763,7 @@ internal sealed class Enforcer : BackgroundService
     {
         var s = child.Practice;
         if (!s.Enabled || child.Paused || child.LockedByParent || eval.Reason is not (BlockReason.LimitReached or BlockReason.PracticeFirst)) return null;
-        if (s.Topics.All(t => PaCo.Shared.Exercises.ExerciseCatalog.Generator(t) is null)) return null;
+        if (PaCo.Shared.Exercises.Practice.UsableTopics(child).Count == 0) return null;
         int done;
         lock (_rt.Gate) done = PaCo.Shared.Exercises.Practice.BlocksToday(_rt.State.UsageFor(child.ChildId, eval.Day));
         var left = s.BlocksPerDay - done;
@@ -794,14 +796,31 @@ internal sealed class Enforcer : BackgroundService
             return;
         }
         var s = child.Practice;
-        var topics = s.Topics.Where(t => PaCo.Shared.Exercises.ExerciseCatalog.Generator(t) is not null).ToList();
+        var topics = PaCo.Shared.Exercises.Practice.UsableTopics(child);
         var topic = topics[Random.Shared.Next(topics.Count)];
         int level;
         lock (_rt.Gate) level = s.Adaptive ? _rt.State.PracticeLevels.GetValueOrDefault($"{child.ChildId:N}|{topic}", s.Level) : s.Level;
         var seed = Random.Shared.Next();
-        var exercise = PaCo.Shared.Exercises.ExerciseCatalog.Generate(topic, level, seed);
+        PaCo.Shared.Exercises.Exercise exercise;
+        string? bankId = null;
+        if (PaCo.Shared.Exercises.ExerciseCatalog.GeneratesIn(topic, child.Language))
+            exercise = PaCo.Shared.Exercises.ExerciseCatalog.Generate(topic, level, seed);
+        else
+        {
+            // Language without own generators: a translated exercise from the bank the server sent (solution included,
+            // it stays here in the service – the lock screen only gets the questions).
+            PaCo.Shared.Exercises.BankExercise? item;
+            lock (_rt.Gate) item = PaCo.Shared.Exercises.Practice.PickFromBank(child, topic, level, _rt.State.PracticeBankUsed, Random.Shared);
+            if (item is null)
+            {
+                await _agents.SendAsync(sessionId, new IpcMessage { Type = IpcMessage.ExerciseResult, Flag = false, Text = L.In(child.Language, "Gerade sind keine Übungen da. Bitte später nochmal versuchen.") });
+                return;
+            }
+            (exercise, bankId) = (item.Exercise, item.Id);
+        }
         (track.PracticeTopic, track.PracticeLevel, track.PracticeSeed, track.PracticeStart) = (topic, exercise.Level, seed, Mono.Now);
-        Log.Info($"{child.Name}: Übung {topic}, Stufe {exercise.Level}");
+        (track.PracticeExercise, track.PracticeBankId) = (exercise, bankId);
+        Log.Info($"{child.Name}: Übung {topic}, Stufe {exercise.Level}{(bankId is null ? "" : $" ({bankId})")}");
         await _agents.SendAsync(sessionId, new IpcMessage { Type = IpcMessage.ShowExercise, Text = PaCoJson.Serialize(PaCo.Shared.Exercises.Practice.WithoutAnswers(exercise)) });
     }
 
@@ -813,7 +832,9 @@ internal sealed class Enforcer : BackgroundService
         if (track?.PracticeTopic is not { } topic) return;
         track.PracticeTopic = null; // one answer per block
         var s = child.Practice;
-        var exercise = PaCo.Shared.Exercises.ExerciseCatalog.Generate(topic, track.PracticeLevel, track.PracticeSeed);
+        var exercise = track.PracticeExercise ?? PaCo.Shared.Exercises.ExerciseCatalog.Generate(topic, track.PracticeLevel, track.PracticeSeed);
+        var bankId = track.PracticeBankId;
+        (track.PracticeExercise, track.PracticeBankId) = (null, null);
         var (correct, skills) = PaCo.Shared.Exercises.Practice.Check(exercise, answers);
         var total = exercise.Questions.Count;
         var passed = PaCo.Shared.Exercises.Practice.Passed(s, correct, total);
@@ -832,8 +853,13 @@ internal sealed class Enforcer : BackgroundService
             _rt.State.PendingPractice.Add(new PaCo.Shared.Exercises.PracticeResult
             {
                 ChildId = child.ChildId, TimeUtc = now, TopicId = topic, Level = track.PracticeLevel, Correct = correct, Total = total,
-                Seconds = seconds, Minutes = minutes, Skills = skills,
+                Seconds = seconds, Minutes = minutes, Skills = skills, BankId = bankId,
             });
+            if (bankId is not null)
+            {
+                _rt.State.PracticeBankUsed.Add(bankId);
+                if (_rt.State.PracticeBankUsed.Count > 1000) _rt.State.PracticeBankUsed.RemoveRange(0, _rt.State.PracticeBankUsed.Count - 1000);
+            }
             if (_rt.State.PendingPractice.Count > 200) _rt.State.PendingPractice.RemoveRange(0, _rt.State.PendingPractice.Count - 200);
             _rt.State.AddEvent(minutes > 0 ? DeviceEventKind.Unlocked : DeviceEventKind.Info, minutes > 0
                 ? LocText.Of("Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu", correct, total, minutes)

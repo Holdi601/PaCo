@@ -4,7 +4,9 @@ namespace PaCo.Shared.Exercises;
 /// A generator: makes exercises of one topic in one content language. Id = "{language}.{subject}.{topic}", e.g.
 /// "de.lesen.geschichte" – an English reading generator would be "en.reading.story", next to it.
 /// </summary>
-public sealed record ExerciseGenerator(string Id, string Language, Func<int, int, Exercise> Generate);
+/// <param name="Translatable">Content can be machine-translated into other languages (reading, maths) – not grammar or
+/// spelling of the generator's own language (German articles make no sense in French).</param>
+public sealed record ExerciseGenerator(string Id, string Language, Func<int, int, Exercise> Generate, bool Translatable = false);
 
 /// <summary>A topic of a curriculum; <see cref="GeneratorId"/> null = not generated yet (e.g. needs pictures).</summary>
 public sealed record CurriculumTopic(string Id, string Title, string Description, int FromGrade, int ToGrade, string? GeneratorId = null);
@@ -35,25 +37,43 @@ public static class ExerciseCatalog
 {
     public static IReadOnlyList<ExerciseGenerator> Generators { get; } =
     [
-        new(ReadingStories.TopicId, "de", ReadingStories.Generate),
-        new(ReadingFacts.TopicId, "de", ReadingFacts.Generate),
+        new(ReadingStories.TopicId, "de", ReadingStories.Generate, Translatable: true),
+        new(ReadingFacts.TopicId, "de", ReadingFacts.Generate, Translatable: true),
         new(LanguageGenerators.WordClasses, "de", LanguageGenerators.Wortarten),
         new(LanguageGenerators.Articles, "de", LanguageGenerators.Artikel),
         new(LanguageGenerators.Plurals, "de", LanguageGenerators.Mehrzahl),
         new(LanguageGenerators.Tenses, "de", LanguageGenerators.Zeitformen),
         new(LanguageGenerators.Spelling, "de", LanguageGenerators.Rechtschreibung),
-        new(MathGenerators.AddSub, "de", MathGenerators.PlusMinus),
-        new(MathGenerators.MulDiv, "de", MathGenerators.MalGeteilt),
-        new(MathGenerators.Sequences, "de", MathGenerators.Folgen),
-        new(MathGenerators.PlaceValue, "de", MathGenerators.Stellenwert),
-        new(MathGenerators.Money, "de", MathGenerators.Geld),
-        new(MathGenerators.Clock, "de", MathGenerators.Uhrzeit),
-        new(MathGenerators.WordProblems, "de", MathGenerators.Sachaufgaben),
+        new(MathGenerators.AddSub, "de", MathGenerators.PlusMinus, Translatable: true),
+        new(MathGenerators.MulDiv, "de", MathGenerators.MalGeteilt, Translatable: true),
+        new(MathGenerators.Sequences, "de", MathGenerators.Folgen, Translatable: true),
+        new(MathGenerators.PlaceValue, "de", MathGenerators.Stellenwert, Translatable: true),
+        new(MathGenerators.Money, "de", MathGenerators.Geld, Translatable: true),
+        new(MathGenerators.Clock, "de", MathGenerators.Uhrzeit, Translatable: true),
+        new(MathGenerators.WordProblems, "de", MathGenerators.Sachaufgaben, Translatable: true),
     ];
 
     public static IReadOnlyList<Curriculum> Curricula { get; } = [GermanyPrimary.Curriculum];
 
     public static ExerciseGenerator? Generator(string id) => Generators.FirstOrDefault(g => g.Id == id);
+
+    /// <summary>A generator writes directly in this language (otherwise translated exercises from the bank are used).</summary>
+    public static bool GeneratesIn(string generatorId, string language) =>
+        Generator(generatorId)?.Language == language.Split('-')[0].ToLowerInvariant();
+
+    /// <summary>
+    /// Topics for a language without own generators: the translatable topics of the German curriculum (exercises come
+    /// translated from the exercise bank, see tools/exercises/build_bank.py).
+    /// </summary>
+    public static Curriculum TranslatedCurriculum { get; } = GermanyPrimary.Curriculum with
+    {
+        Id = "translated-grundschule",
+        Subjects = GermanyPrimary.Curriculum.Subjects.Select(s => s with
+        {
+            Areas = s.Areas.Select(a => a with { Topics = a.Topics.Where(t => t.GeneratorId is { } g && Generator(g)?.Translatable == true).ToList() })
+                .Where(a => a.Topics.Count > 0).ToList(),
+        }).Where(s => s.Areas.Count > 0).ToList(),
+    };
 
     /// <summary>Same (id, level, seed) → same exercise: the solution is re-computed for checking, never stored.</summary>
     public static Exercise Generate(string id, int level, int seed) =>

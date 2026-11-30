@@ -28,6 +28,9 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
 - **Übungen gegen Zusatzzeit** (Deutsch und Mathe, Grundschule nach KMK-Standards): jede Aufgabe neu erzeugt, z. B.
   Leseverständnis mit immer neuen Geschichten; Schwierigkeit 1–10 fest oder automatisch; X Minuten pro gelöster Übung;
   optional „erst üben, dann PC-Zeit“; Statistik, welche Fragearten schwerfallen
+  Andere Sprachen: Lese- und Matheaufgaben werden mit einer kostenlosen KI (lokal mit Ollama oder DeepL Free)
+  übersetzt und geprüft – `python tools/exercises/build_bank.py --lang fr`; Oberflächentexte genauso mit
+  `python tools/i18n/ai_translate.py`; alles zusammen rund um die Uhr: `python tools/ai/run_all.py`
 - Bei Zeitablauf wahlweise **Sperrbildschirm** oder **sofortiges Abmelden**, jeweils vorher Ton aus; Warnung 5 und 1 Minute vorher
 - Gesperrte Programme, gesperrte Webseiten (mit Vorlagen), SafeSearch, YouTube-Jugendschutz, kein privates Surfen,
   andere Browser sperren
@@ -96,6 +99,10 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
 - [Entwicklung](docs/development.md): Build, Tests, Architekturdetails
 
 ## Schnellstart (Server)
+
+**Ohne Technik-Kenntnisse:** `PaCo-Server-Einfach.zip` aus dem neuesten Release entpacken und `setup.cmd` (Windows mit
+Docker Desktop) bzw. `setup.sh` (Linux) starten – fertiges Image, DuckDNS, Zertifikat und Portfreigabe per UPnP werden
+automatisch eingerichtet ([Anleitung](deploy/easy/LIESMICH.md)).
 
 ```bash
 cp deploy/.env.example deploy/.env      # Adresse, Zertifikat, Datenordner eintragen

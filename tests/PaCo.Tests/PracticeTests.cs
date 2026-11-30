@@ -52,10 +52,67 @@ public partial class WebFlowTests
         Assert.Contains("Wer hat was?", stats);
         Assert.Contains("+15 Min", stats);
     }
+
+    [Fact]
+    public async Task ChildrenWithoutOwnGeneratorsGetTranslatedExercisesFromTheBank()
+    {
+        var (_, _, child, device, api) = await FamilyWithDeviceAsync("bank@test.local");
+        // A bank as written by tools/exercises/build_bank.py (here: German texts standing in for the translation).
+        var items = Enumerable.Range(1, 6).SelectMany(seed => new[] { 3, 4, 7 }.Select(level =>
+            new BankExercise($"xx:{ReadingStories.TopicId}:{level}:{seed}", ReadingStories.Generate(level, seed)))).ToList();
+        items.Add(new BankExercise("xx:grammar", LanguageGenerators.Artikel(3, 1))); // not translatable: never offered
+        Directory.CreateDirectory(Path.Combine(_f.DataDir, "exercise-bank"));
+        File.WriteAllText(Path.Combine(_f.DataDir, "exercise-bank", "xx.json"), PaCoJson.Serialize(new { language = "xx", items }));
+
+        async Task<ChildPolicy> PolicyAsync()
+        {
+            using var scope = _f.Services.CreateScope();
+            var db = scope.ServiceProvider.GetRequiredService<PaCoDb>();
+            return (await scope.ServiceProvider.GetRequiredService<PolicyBuilder>().BuildAsync(db.Devices.IgnoreQueryFilters().Single(x => x.Id == device), default)).Children.Single();
+        }
+        using (var scope = _f.Services.CreateScope())
+        {
+            var db = scope.ServiceProvider.GetRequiredService<PaCoDb>();
+            var c = db.Children.IgnoreQueryFilters().Single(x => x.Id == child);
+            c.Language = "xx";
+            c.PracticeJson = PaCoJson.Serialize(new PracticeSettings { Topics = [ReadingStories.TopicId, LanguageGenerators.Articles], Level = 3, Adaptive = true });
+            await db.SaveChangesAsync();
+        }
+        var p = await PolicyAsync() with { Language = "xx" };
+        Assert.NotEmpty(p.PracticeBank);
+        Assert.All(p.PracticeBank, b => Assert.Equal(ReadingStories.TopicId, b.Exercise.TopicId));
+        Assert.All(p.PracticeBank, b => Assert.InRange(b.Exercise.Level, 2, 4)); // around the level, not level 7
+        Assert.Equal([ReadingStories.TopicId], Practice.UsableTopics(p));
+        var first = Practice.PickFromBank(p, ReadingStories.TopicId, 3, [], new Random(1))!;
+        Assert.Equal(3, first.Exercise.Level);
+
+        // Solved well → next time the level goes up and the tried exercise is not offered again.
+        var result = new PracticeResult { ChildId = child, TimeUtc = DateTimeOffset.UtcNow, TopicId = ReadingStories.TopicId, Level = 3, Correct = 5, Total = 5, BankId = first.Id };
+        Assert.Equal(HttpStatusCode.OK, (await api.PostAsJsonAsync(ApiRoutes.Sync, new SyncRequest { PracticeResults = [result] }, PaCoJson.Options)).StatusCode);
+        var next = await PolicyAsync();
+        Assert.Contains(next.PracticeBank, b => b.Exercise.Level == 4);
+        Assert.DoesNotContain(next.PracticeBank, b => b.Id == first.Id);
+    }
 }
 
 public class PracticeRulesTests
 {
+    [Fact]
+    public void PracticeFirstNeverLocksWhenNoExercisesExistInTheChildsLanguage()
+    {
+        var now = new DateTimeOffset(2026, 11, 30, 15, 0, 0, TimeSpan.Zero);
+        var child = new ChildPolicy
+        {
+            Language = "fr",
+            Days = Enumerable.Repeat(new DayRule { LimitMinutes = 60 }, 7).ToArray(),
+            Practice = new PracticeSettings { Topics = [ReadingStories.TopicId], FirstBlocks = 1, MinutesPerBlock = 10 },
+        };
+        Assert.Empty(Practice.UsableTopics(child));
+        Assert.True(TimeRules.Evaluate(child, new DayUsage(), now, TimeZoneInfo.Utc).Allowed);
+        var withBank = child with { PracticeBank = [new BankExercise("fr:1", ReadingStories.Generate(3, 1))] };
+        Assert.Equal(BlockReason.PracticeFirst, TimeRules.Evaluate(withBank, new DayUsage(), now, TimeZoneInfo.Utc).Reason);
+    }
+
     [Fact]
     public void PracticeFirstLocksUntilTheRequiredExercisesAreSolved()
     {

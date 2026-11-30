@@ -99,7 +99,7 @@ public static class TimeRules
         var inWindow = !hasWindow || (time >= rule.WindowStart!.Value && time < rule.WindowEnd!.Value);
 
         // "Erst üben, dann spielen": within the allowed hours the day starts with exercises.
-        if (inWindow && Exercises.Practice.FirstStillOpen(policy.Practice, usage))
+        if (inWindow && Exercises.Practice.FirstStillOpen(policy, usage))
             return new Evaluation { Source = TimeSource.Blocked, Reason = BlockReason.PracticeFirst, RemainingSeconds = 0, Day = day };
 
         long? regularLeft = null;

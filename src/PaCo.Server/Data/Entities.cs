@@ -420,6 +420,10 @@ public sealed class PracticeResultEntity : IFamilyScoped
 
     public int Minutes { get; set; }
 
+    /// <summary>Id of a translated exercise from the exercise bank (null = generated on the PC).</summary>
+    [MaxLength(120)]
+    public string? BankId { get; set; }
+
     /// <summary>JSON array of <see cref="PaCo.Shared.Exercises.SkillResult"/>.</summary>
     [MaxLength(4000)]
     public string SkillsJson { get; set; } = "[]";

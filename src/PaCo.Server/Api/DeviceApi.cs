@@ -54,6 +54,7 @@ public static class DeviceApi
                 TimeUtc = time < now.AddDays(-14) || time > now.AddMinutes(5) ? now : time,
                 TopicId = Trim(x.TopicId ?? "", 80), Level = Math.Clamp(x.Level, 1, 10), Total = Math.Clamp(x.Total, 0, 50),
                 Correct = Math.Clamp(x.Correct, 0, 50), Seconds = Math.Clamp(x.Seconds, 0, 3600), Minutes = Math.Clamp(x.Minutes, 0, 240),
+                BankId = string.IsNullOrWhiteSpace(x.BankId) ? null : Trim(x.BankId, 120),
                 SkillsJson = PaCoJson.Serialize((x.Skills ?? []).Where(k => k is not null).Take(50).Select(k => new PaCo.Shared.Exercises.SkillResult(Trim(k.Skill ?? "", 40), k.Correct)).ToList()),
             });
         }
