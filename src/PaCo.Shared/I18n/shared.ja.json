@@ -70,5 +70,17 @@
  "KI-Chatbot benutzt: {0}": "AIチャットボットを使用しました: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "新しいルールを読み込めませんでした。PaCoが更新されるまで、現在のルールは有効のままです。",
  "Außerhalb der Handyzeit – Sperrbildschirm": "スマホ利用時間外 – ロック画面",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "スマホの時刻がサーバー時刻と{0}分ずれていたため、修正しました。"
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "スマホの時刻がサーバー時刻と{0}分ずれていたため、修正しました。",
+ "Alarm: das gesperrte Gerät blieb an": "アラート：ブロックされたデバイスがオンのままになっています",
+ "Anonyme Chats": "匿名チャット",
+ "Aufgabe erledigt (Code eingegeben): {0}": "タスク完了（コード入力済み）：{0}",
+ "Aufgabe offen – Sperrbildschirm": "課題未完了 – ロック画面",
+ "Glücksspiel": "ギャンブル",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "コードで開いたテーマを再度ロックしました：{0}",
+ "Online-Spiele im Browser": "ブラウザのオンラインゲーム",
+ "Pornografie und Erwachseneninhalte": "ポルノおよび成人向けコンテンツ",
+ "Soziale Netzwerke": "ソーシャルネットワーク",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "コードでテーマを開きました：{0} – {1}分間",
+ "Video-Plattformen (außer YouTube)": "動画プラットフォーム（YouTubeを除く）",
+ "YouTube komplett": "YouTube 完全ブロック"
 }

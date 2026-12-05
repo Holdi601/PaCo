@@ -133,6 +133,10 @@
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
                 <span class="small text-muted fw-normal device-meta">@F("Zuletzt gemeldet: {0}", Format.Ago(d.LastSeenUtc, Model.Now)) · PaCo @d.ClientVersion · @d.OsVersion</span>
+                @if (d.BatteryPercent is { } battery && !d.Revoked)
+                {
+                    <span class="small fw-normal text-nowrap @(Format.BatteryLow(battery, d.BatteryCharging) ? "text-danger" : "text-muted")"><span class="ico ico-battery me-1" aria-hidden="true"></span>@Format.Battery(battery, d.BatteryCharging, d.BatteryUtc, Model.Now)</span>
+                }
                 @if (!d.Revoked)
                 {
                     <a asp-page="./Log" asp-route-id="@d.Id" class="btn btn-sm btn-outline-secondary"><span class="ico ico-list" aria-hidden="true"></span>@T("Protokoll")</a>

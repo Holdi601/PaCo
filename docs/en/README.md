@@ -18,6 +18,21 @@ no subscription, and children's data never leaves your own network.
 - **Lock now** (individually or all children)
 - **Unlock codes** (e.g. “30 minutes”). They work even if the child's PC is **offline**, and apply only
 to that child, only today, and only once.
+  A code is entered on the lock screen, via the PaCo icon in the notification area ("Enter code …") or in the PaCo
+  app on the phone.
+- **Tasks with a code** (e.g. "take out the rubbish"): all of the child's devices stay locked until the task's code is
+  entered. Print the code and hang it up where the task is done; it works only once. Parents see right away on which
+  device the task was reported done.
+- **Alarm while locked** (optional, per child or per task): if a locked device stays on and is used for 30 seconds,
+  PaCo plays an unpleasant sound – PC and phone are set to full volume for it, turning it down does not help. It stops
+  once the code is entered, an exercise is solved or time is given, or when the device is switched off or its screen
+  locked. Never during a phone call; the previous volume comes back afterwards.
+- **Block whole topics** (social networks, videos, YouTube, online games, gambling, anonymous chats, pornography) – the
+  matching sites on the PC, the matching apps on the phone. Pornography is also blocked through a family filter (DNS
+  from Cloudflare for Families) in the browser on the PC and on the whole phone. A **topic code** opens a blocked topic
+  for a while, e.g. as a reward after a finished task (also meant for therapy). Pornography and gambling can only be
+  opened for profiles marked **of age**.
+- **Battery level** of every device (PC and phone) with the time of the last report, on the overview and the devices page
 - Weekly schedule: minutes per day and allowed time period (e.g. 14:00–19:00), with copy to other days
 - Multiple PCs: daily time for all PCs combined or per PC; individual PCs (e.g. school laptop) without time limit
 - **Time limits for apps, websites and categories** (e.g. “Games 60 min”, “Videos 30 min”) – only what is in the

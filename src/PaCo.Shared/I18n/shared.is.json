@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "AI-spjallbotur notaður: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nýjar reglurnar gátu ekki verið lesnar – núverandi reglur eru áfram virkar þar til PaCo er uppfært.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Út fyrir tíma í síma – Lásaskjár",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Klukka símans var {0} mínútur frá klukku netþjónsins – leiðrétt."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Klukka símans var {0} mínútur frá klukku netþjónsins – leiðrétt.",
+ "Alarm: das gesperrte Gerät blieb an": "Áminning: Læst tæki var áfram kveikt",
+ "Anonyme Chats": "Nafnlaus spjall",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Verkefni lokið (kóði innsettur): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Opinn verkefni – læsiskjár",
+ "Glücksspiel": "Spilavettvangur",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Tema opnað með kóða og síðan aftur læst: {0}",
+ "Online-Spiele im Browser": "Netleikar í vafra",
+ "Pornografie und Erwachseneninhalte": "Klám og efni fyrir fullorðna",
+ "Soziale Netzwerke": "Samfélagsmiðlar",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema opnað með kóða: {0} – restina af deginum",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema opnað með kóða: {0} – í {1} mínútur",
+ "Video-Plattformen (außer YouTube)": "Myndbandsvettvangar (nema YouTube)",
+ "YouTube komplett": "YouTube alveg"
 }

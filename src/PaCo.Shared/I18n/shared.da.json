@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "AI-chatbot brugt: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nye regler kunne ikke læses – de nuværende forbliver aktive, indtil PaCo er opdateret.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Uden for telefonbrug – låseskærm",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefonens ur afveg med {0} minutter fra servertiden – korrigeret."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefonens ur afveg med {0} minutter fra servertiden – korrigeret.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: Den blokerede enhed forblev tændt",
+ "Anonyme Chats": "Anonyme chats",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Opgave løst (kode indtastet): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Åben opgave – låseskærm",
+ "Glücksspiel": "Gambling",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Emne, der blev åbnet med kode, er igen blokeret: {0}",
+ "Online-Spiele im Browser": "Online-spil i browseren",
+ "Pornografie und Erwachseneninhalte": "Pornografi og voksenindhold",
+ "Soziale Netzwerke": "Sociale netværk",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Emne åbnet med kode: {0} – resten af dagen",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Emne åbnet med kode: {0} – i {1} minutter",
+ "Video-Plattformen (außer YouTube)": "Videoplatforme (undtagen YouTube)",
+ "YouTube komplett": "YouTube helt blokeret"
 }

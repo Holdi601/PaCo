@@ -258,6 +258,9 @@ namespace PaCo.Server.Data.Migrations
                     b.Property<Guid>("FamilyId")
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("IsAdult")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("Language")
                         .IsRequired()
                         .HasMaxLength(10)
@@ -270,6 +273,9 @@ namespace PaCo.Server.Data.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("LearningOutsideWindow")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("LockAlarm")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("LockedByParent")
@@ -298,6 +304,9 @@ namespace PaCo.Server.Data.Migrations
 
                     b.Property<string>("PracticeJson")
                         .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TaskJson")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("TimeGroupsJson")
@@ -331,6 +340,15 @@ namespace PaCo.Server.Data.Migrations
                     b.Property<string>("ActiveChildrenJson")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("BatteryCharging")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BatteryPercent")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long?>("BatteryUtc")
+                        .HasColumnType("INTEGER");
 
                     b.Property<string>("ClientVersion")
                         .HasMaxLength(40)
@@ -994,6 +1012,10 @@ namespace PaCo.Server.Data.Migrations
 
                     b.Property<long?>("RedeemedUtc")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Topic")
+                        .HasMaxLength(20)
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 

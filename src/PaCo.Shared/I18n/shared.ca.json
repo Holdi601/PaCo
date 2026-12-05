@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "S'ha utilitzat un xatbot d'IA: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "No s'han pogut llegir les noves regles. Les anteriors segueixen actives fins que PaCo s'actualitzi.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Fora de l’horari del telèfon – pantalla de bloqueig",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "El rellotge del telèfon es desviava {0} minuts de l’hora del servidor – s’ha corregit."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "El rellotge del telèfon es desviava {0} minuts de l’hora del servidor – s’ha corregit.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarma: el dispositiu bloquejat ha romàs encès",
+ "Anonyme Chats": "Xats anònims",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Tasca completada (codi introduït): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Tasca pendent – pantalla de bloqueig",
+ "Glücksspiel": "Jocs d'atzar",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Tema tornat a bloquejar després d'haver-lo obert amb codi: {0}",
+ "Online-Spiele im Browser": "Jocs en línia al navegador",
+ "Pornografie und Erwachseneninhalte": "Pornografia i contingut per a adults",
+ "Soziale Netzwerke": "Xarxes socials",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema obert amb codi: {0} – per a la resta del dia",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema obert amb codi: {0} – durant {1} minuts",
+ "Video-Plattformen (außer YouTube)": "Plataformes de vídeo (excepte YouTube)",
+ "YouTube komplett": "YouTube completament bloquejat"
 }

@@ -1,0 +1,32 @@
+@page "{id:guid}"
+@model PaCo.Server.Pages.Children.TaskModel
+@{ ViewData["Title"] = F("Aufgabe für {0}", Model.Child.Name); }
+
+<div class="page-head print-hide">
+    <div class="page-head-main">
+        <span class="page-icon" aria-hidden="true"><span class="ico ico-check-circle" aria-hidden="true"></span></span>
+        <div class="min-w-0">
+            <div class="stat-label">@T("Aufgabe")</div>
+            <h1 class="h3 mb-0 page-title">@Model.Child.Name</h1>
+        </div>
+    </div>
+    <a asp-page="/Dashboard" class="btn btn-outline-secondary btn-sm back-link"><span class="ico ico-back" aria-hidden="true"></span>@T("Übersicht")</a>
+</div>
+
+@if (Model.Task is not { } task)
+{
+    <div class="alert alert-info">@F("{0} hat gerade keine offene Aufgabe.", Model.Child.Name)</div>
+    return;
+}
+
+<p class="print-hide">@T("Drucke diesen Zettel aus oder schreib den Code ab und häng ihn dort auf, wo die Aufgabe erledigt wird. Wer den Code eingibt, entsperrt alle Geräte – der Code gilt nur ein einziges Mal.")</p>
+<div class="d-flex gap-2 mb-3 print-hide">
+    <button type="button" class="btn btn-primary" data-print>@T("Drucken")</button>
+</div>
+
+<div class="task-print">
+    <div class="stat-label mb-2">@F("Aufgabe für {0}", Model.Child.Name)</div>
+    <div class="task-title mb-3">@task.Title</div>
+    <div class="mb-2">@T("Erledigt? Dann gib diesen Code in PaCo ein:")</div>
+    <div class="code-box">@task.Code</div>
+</div>

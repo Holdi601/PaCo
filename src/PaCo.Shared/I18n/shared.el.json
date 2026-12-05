@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Χρησιμοποίησε AI chatbot: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Δεν ήταν δυνατή η ανάγνωση των νέων κανόνων – οι προηγούμενοι παραμένουν ενεργοί μέχρι να ενημερωθεί το PaCo.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Εκτός χρόνου χρήσης κινητού – Οθόνη κλειδώματος",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Το ρολόι του κινητού διέφερε κατά {0} λεπτά από την ώρα του διακομιστή – διορθώθηκε."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Το ρολόι του κινητού διέφερε κατά {0} λεπτά από την ώρα του διακομιστή – διορθώθηκε.",
+ "Alarm: das gesperrte Gerät blieb an": "Συναγερμός: η μπλοκαρισμένη συσκευή παρέμεινε ενεργή",
+ "Anonyme Chats": "Ανώνυμες συνομιλίες",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Εργασία ολοκληρώθηκε (κωδικός εισήχθη): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Εργασία σε εκκρεμότητα – Οθόνη κλειδώματος",
+ "Glücksspiel": "Τυχερά παιχνίδια",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Το θέμα που άνοιξε με κωδικό μπλοκαρίστηκε ξανά: {0}",
+ "Online-Spiele im Browser": "Διαδικτυακά παιχνίδια μέσω περιηγητή",
+ "Pornografie und Erwachseneninhalte": "Πορνογραφία και περιεχόμενο για ενήλικες",
+ "Soziale Netzwerke": "Κοινωνικά δίκτυα",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Θέμα άνοιξε με κωδικό: {0} – για το υπόλοιπο της ημέρας",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Θέμα άνοιξε με κωδικό: {0} – για {1} λεπτά",
+ "Video-Plattformen (außer YouTube)": "Πλατφόρμες βίντεο (εκτός από YouTube)",
+ "YouTube komplett": "YouTube πλήρως"
 }

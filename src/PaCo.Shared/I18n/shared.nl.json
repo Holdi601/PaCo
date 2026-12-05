@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "AI-chatbot gebruikt: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nieuwe regels konden niet worden gelezen – de huidige regels blijven actief totdat PaCo is bijgewerkt.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Buiten de schermtijd – vergrendelscherm",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "De klok van de telefoon week {0} minuten af van de servertijd – gecorrigeerd."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "De klok van de telefoon week {0} minuten af van de servertijd – gecorrigeerd.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: het vergrendelde apparaat is aan gebleven",
+ "Anonyme Chats": "Anonieme chats",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Taak voltooid (code ingevoerd): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Taak open – vergrendelscherm",
+ "Glücksspiel": "Gokken",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Thema met code geopend weer vergrendeld: {0}",
+ "Online-Spiele im Browser": "Online games in de browser",
+ "Pornografie und Erwachseneninhalte": "Pornografie en inhoud voor volwassenen",
+ "Soziale Netzwerke": "Sociale netwerken",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Thema met code geopend: {0} – voor de rest van de dag",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Thema met code geopend: {0} – voor {1} minuten",
+ "Video-Plattformen (außer YouTube)": "Videoplatforms (behalve YouTube)",
+ "YouTube komplett": "YouTube volledig"
 }

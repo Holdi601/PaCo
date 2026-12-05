@@ -78,6 +78,12 @@ internal static class BrowserPolicies
         if (web.BlockDevTools) key.SetValue("DeveloperToolsAvailability", 2, RegistryValueKind.DWord);
         // AI chatbots blocked: also the Copilot sidebar in Edge (it does not go through the address bar).
         if (edge && web.AiChatbots == AiChatbotMode.Block) key.SetValue("HubsSidebarEnabled", 0, RegistryValueKind.DWord);
+        // Adult content blocked: names are resolved only through the family filter (no fallback to other DNS).
+        if (web.FamilyDns)
+        {
+            key.SetValue("DnsOverHttpsMode", "secure", RegistryValueKind.String);
+            key.SetValue("DnsOverHttpsTemplates", WebTopics.FamilyDohTemplate, RegistryValueKind.String);
+        }
 
         // Learning mode: everything blocked except the learning sites (an allow entry wins over the block list).
         var only = OnlySites(web);
@@ -104,6 +110,15 @@ internal static class BrowserPolicies
         key.SetValue(Marker, 1, RegistryValueKind.DWord);
         if (web.BlockPrivateBrowsing) key.SetValue("DisablePrivateBrowsing", 1, RegistryValueKind.DWord);
         if (web.BlockDevTools) key.SetValue("DisableDeveloperTools", 1, RegistryValueKind.DWord);
+        if (web.FamilyDns)
+        {
+            // Firefox reads this at start – PaCo closes the browsers when a topic opened with a code is blocked again.
+            using var doh = CreateProtected(key, "DNSOverHTTPS", sid);
+            doh.SetValue("Enabled", 1, RegistryValueKind.DWord);
+            doh.SetValue("ProviderURL", WebTopics.FamilyDohTemplate, RegistryValueKind.String);
+            doh.SetValue("Fallback", 0, RegistryValueKind.DWord);
+            doh.SetValue("Locked", 1, RegistryValueKind.DWord);
+        }
         var only = OnlySites(web);
         if (only is not null)
         {

@@ -279,6 +279,12 @@ public static class DeviceApi
         }
         device.ClientVersion = Trim(req.ClientVersion, 40);
         device.OsVersion = Trim(req.OsVersion, 100);
+        if (req.Battery is { } battery)
+        {
+            device.BatteryPercent = Math.Clamp(battery.Percent, 0, 100);
+            device.BatteryCharging = battery.Charging;
+            device.BatteryUtc = now;
+        }
         device.ClockSkewSeconds = (long)(req.ClientUtcNow - now).TotalSeconds;
         device.ActiveChildrenJson = PaCoJson.Serialize(req.ActiveChildren.Take(20).ToArray());
         device.LockedChildrenJson = PaCoJson.Serialize(req.LockedChildren.Take(20).ToArray());
@@ -298,6 +304,7 @@ public static class DeviceApi
         {
             await UpsertAccountsAsync(db, device, req.Accounts, now, ct);
             await UpsertUsageAsync(db, device, req.Usage, now, ct);
+            await FinishTasksAsync(db, device, req.Usage, notifier, options.Value.PublicUrl?.TrimEnd('/'), ct);
             await StoreEventsAsync(db, device, req.Events, notifier, ct);
             await StoreAlertsAsync(db, device, req.Alerts, notifier, options.Value.PublicUrl?.TrimEnd('/'), ct);
             if (device.IsPhone && (req.InstalledApps is not null || !device.PhoneAppsBaselineDone))
@@ -470,6 +477,26 @@ public static class DeviceApi
             ? new PushMessage(topic, Ui.In(lang, "Neue App auf dem Handy von {0}", child.Name), Ui.In(lang, "{0} wurde installiert.", names), 3, url, "iphone")
             : new PushMessage(topic, Ui.In(lang, "{0} möchte eine neue App benutzen", child.Name),
                 Ui.In(lang, "{0} – bleibt pausiert, bis du sie auf der PaCo-Website erlaubst.", names), 4, url, "iphone"));
+    }
+
+    /// <summary>A task's code was typed in on this device: the task ends on all of the child's devices; the parents get a push.</summary>
+    private static async Task FinishTasksAsync(PaCoDb db, Device device, IReadOnlyList<UsageReport> usage, Notifier notifier, string? baseUrl, CancellationToken ct)
+    {
+        var done = usage.Where(u => u.TasksDone is { Count: > 0 }).SelectMany(u => u.TasksDone!.Select(t => (u.ChildId, Task: t))).ToList();
+        if (done.Count == 0) return;
+        var ids = done.Select(d => d.ChildId).Distinct().ToList();
+        var children = await db.Children.IgnoreQueryFilters().Where(c => c.FamilyId == device.FamilyId && ids.Contains(c.Id)).ToListAsync(ct);
+        foreach (var child in children)
+        {
+            if (child.GetTask() is not { } task || !done.Contains((child.Id, task.Id))) continue;
+            child.SetTask(null);
+            var family = await db.Families.SingleAsync(f => f.Id == device.FamilyId, ct);
+            if (family.NtfyTopic is not { } topic) continue;
+            var lang = await AlertTexts.PushLanguageAsync(db, device.FamilyId, ct);
+            notifier.Enqueue(new PushMessage(topic, Ui.In(lang, "Aufgabe erledigt: {0}", task.Title),
+                Ui.In(lang, "{0} hat den Code auf {1} eingegeben – die Geräte sind wieder frei.", child.Name, device.Name), 3,
+                baseUrl is null ? null : $"{baseUrl}/Dashboard", "white_check_mark"));
+        }
     }
 
     private static async Task UpsertUsageAsync(PaCoDb db, Device device, IReadOnlyList<UsageReport> usage, DateTimeOffset now, CancellationToken ct)

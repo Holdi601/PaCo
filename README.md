@@ -16,7 +16,21 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
 - Ein Tipp für **+15 / +30 / +60 Minuten** oder „heute unbegrenzt“. Ist der PC online, wirkt das nach wenigen Sekunden.
 - **Jetzt sperren** (einzeln oder alle Kinder)
 - **Freischaltcodes** (z. B. „30 Minuten“). Sie funktionieren auch, wenn der Kinder-PC **offline** ist, und gelten nur
-  für dieses Kind, nur heute und nur einmal.
+  für dieses Kind, nur heute und nur einmal. Eingeben lässt sich ein Code am Sperrbildschirm, über das PaCo-Symbol im
+  Infobereich („Code eingeben …“) oder in der PaCo-App am Handy.
+- **Aufgaben mit Code** (z. B. „Müll runterbringen“): Alle Geräte des Kindes bleiben gesperrt, bis der Code der Aufgabe
+  eingegeben wird. Den Code druckt man aus und hängt ihn dort auf, wo die Aufgabe erledigt wird; er gilt nur einmal.
+  Eltern sehen sofort, auf welchem Gerät die Aufgabe als erledigt gemeldet wurde.
+- **Alarm bei Sperre** (optional, pro Kind oder pro Aufgabe): Bleibt ein gesperrtes Gerät 30 Sekunden lang an und wird
+  benutzt, spielt PaCo einen unangenehmen Ton – PC und Handy werden dafür auf volle Lautstärke gestellt, Leiserdrehen
+  hilft nicht. Er hört auf, sobald der Code eingegeben, eine Übung gelöst oder Zeit gegeben wird, oder wenn das Gerät
+  ausgeschaltet bzw. sein Bildschirm gesperrt wird. Nie während eines Telefonats; danach kommt die alte Lautstärke zurück.
+- **Ganze Themen sperren** (Soziale Netzwerke, Videos, YouTube, Online-Spiele, Glücksspiel, anonyme Chats,
+  Pornografie) – am PC die passenden Seiten, am Handy die passenden Apps. Pornografie sperrt PaCo zusätzlich über einen
+  Familien-Filter (DNS von Cloudflare for Families) im Browser am PC und auf dem ganzen Handy. Mit einem **Themen-Code**
+  lässt sich ein gesperrtes Thema für eine Weile öffnen, z. B. als Belohnung nach einer erledigten Aufgabe (gedacht auch
+  für Therapien). Pornografie und Glücksspiel lassen sich nur für Profile öffnen, die als **volljährig** markiert sind.
+- **Akkustand** jedes Geräts (PC und Handy) mit Zeitpunkt der letzten Meldung auf der Übersicht und bei den Geräten
 - Wochenplan: Minuten pro Tag und erlaubter Zeitraum (z. B. 14:00–19:00), mit Kopieren auf andere Tage
 - Mehrere PCs: Tageszeit für alle PCs zusammen oder pro PC; einzelne PCs (z. B. Schul-Laptop) ohne Zeitlimit
 - **Zeitlimits für Apps, Webseiten und Kategorien** (z. B. „Spiele 60 Min“, „Videos 30 Min“) – gezählt wird nur, was im

@@ -734,6 +734,13 @@ details > summary:focus-visible { outline: none; box-shadow: var(--paco-ring); b
   background: var(--paco-surface); border: 1px solid var(--paco-info-line); box-shadow: var(--paco-shadow-sm);
 }
 .alert .code-box:not(.my-2) { font-size: 1.35rem; display: inline-block; letter-spacing: .1em; }
+/* Open task on the child's card, and its printable notice. */
+.task-box { border: 2px dashed var(--paco-warn-line); background: var(--paco-warn-soft); border-radius: var(--r-md); padding: .75rem 1rem; }
+.task-box .code-box { font-size: 1.5rem; letter-spacing: .1em; }
+.task-print { text-align: center; padding: 2rem 1rem; border: 3px dashed var(--paco-border); border-radius: var(--r-md); }
+.task-print .task-title { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); font-weight: 800; }
+.task-print .code-box { font-size: clamp(2.6rem, 1.8rem + 4vw, 4.6rem); }
+@media print { .task-print { border-color: #000; } .print-hide { display: none !important; } }
 
 .top-apps li { padding: .2rem 0; }
 .card-actions { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1rem; border-top: 1px solid var(--paco-border); }

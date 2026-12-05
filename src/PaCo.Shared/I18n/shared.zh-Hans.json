@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "使用了AI聊天机器人：{0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "无法加载新规则——在PaCo更新之前，现有规则仍然有效。",
  "Außerhalb der Handyzeit – Sperrbildschirm": "手机使用时间外 – 锁屏界面",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "手机时间比服务器时间偏差了 {0} 分钟，已自动校正。"
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "手机时间比服务器时间偏差了 {0} 分钟，已自动校正。",
+ "Alarm: das gesperrte Gerät blieb an": "警报：被禁用的设备仍处于开启状态",
+ "Anonyme Chats": "匿名聊天",
+ "Aufgabe erledigt (Code eingegeben): {0}": "任务已完成（已输入代码）：{0}",
+ "Aufgabe offen – Sperrbildschirm": "任务未完成 – 锁屏界面",
+ "Glücksspiel": "赌博",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "使用代码解锁的主题已重新锁定：{0}",
+ "Online-Spiele im Browser": "浏览器中的在线游戏",
+ "Pornografie und Erwachseneninhalte": "色情及成人内容",
+ "Soziale Netzwerke": "社交网络",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "使用代码解锁主题：{0} – 今日剩余时间",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "使用代码解锁主题：{0} – {1} 分钟",
+ "Video-Plattformen (außer YouTube)": "视频平台（YouTube 除外）",
+ "YouTube komplett": "完全屏蔽 YouTube"
 }

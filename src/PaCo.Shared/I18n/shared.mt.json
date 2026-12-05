@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Chatbot tal-IA użat: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Ma setgħux jiġu l-irregoli ġodda – dawk preċedenti jibqgħu attivi sakemm PaCo tiġi aġġornata.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Barra mill-ħin tal-mowbajl – Skrin ta’ blokk",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "L-arloġġ tal-mowbajl kien {0} minuti ’l bogħod mill-ħin tas-server – ikkoreġut."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "L-arloġġ tal-mowbajl kien {0} minuti ’l bogħod mill-ħin tas-server – ikkoreġut.",
+ "Alarm: das gesperrte Gerät blieb an": "Allarm: l-apparat imblukkat baqa’ mixgħul",
+ "Anonyme Chats": "Chats anonimi",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Kompitu lest (kodiċi daħħal): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Kompitu miftuħ – skrin tal-imblokk",
+ "Glücksspiel": "Logħob tal-azzard",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Suġġett imblukkat mill-ġdid wara li nfetaħ b’kodiċi: {0}",
+ "Online-Spiele im Browser": "Logħob online fil-browser",
+ "Pornografie und Erwachseneninhalte": "Pornografija u kontenut għall-adulti",
+ "Soziale Netzwerke": "Netwerks soċjali",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Suġġett miftuħ b’kodiċi: {0} – għall-bqija tal-ġurnata",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Suġġett miftuħ b’kodiċi: {0} – għal {1} minuti",
+ "Video-Plattformen (außer YouTube)": "Pjattaformi tal-video (minbarra YouTube)",
+ "YouTube komplett": "YouTube komplet"
 }

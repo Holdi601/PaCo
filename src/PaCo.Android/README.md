@@ -45,6 +45,19 @@ parents allow learning after the time is up, the lock screen lists the learning 
 else stays paused until the learning time is used up. Apps blocked on the website are paused if installed.
 Warnings come as notifications 5 and 1 minute before the end of the phone time, a group's time or the learning time.
 
+## Tasks, alarm, topics and battery
+
+- **Tasks**: while the parents' task is open, the phone shows the lock screen (reason "task open"). The task's code
+  (entered in the PaCo app) is reported as `TasksDone`; the server ends the task and frees every device.
+- **Alarm**: if the parents chose it, the phone plays a siren 30 seconds after the lock if the screen stays on – on
+  the alarm channel (`USAGE_ALARM`), with the alarm volume put back to the maximum every tick and restored afterwards.
+  Never during a call, while ringing or while a learning app is in use. A "total silence" Do Not Disturb mode may
+  still mute it.
+- **Topics**: the apps of blocked topics are paused. If "pornography" is blocked, the phone uses the family DNS
+  resolver as Private DNS (`family.cloudflare-dns.com`) and the child cannot change it (`DISALLOW_CONFIG_PRIVATE_DNS`).
+  A topic code opens the topic (apps and DNS) until its time is over. Blocking single sites comes with milestone 3.
+- **Battery**: level and charging state go to the server with every sync.
+
 ## Location
 
 Phones report their position **every minute** (mode "Dauerhaft", the default for phones; "Jetzt orten" and "Aus" as

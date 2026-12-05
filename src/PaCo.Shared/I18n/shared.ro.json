@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Chatbot AI utilizat: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Noile reguli nu au putut fi citite – cele actuale rămân active până la actualizarea PaCo.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "În afara timpului de utilizare a telefonului – ecran de blocare",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ceasul telefonului era cu {0} minute în urmă față de ora serverului – corectat."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ceasul telefonului era cu {0} minute în urmă față de ora serverului – corectat.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: dispozitivul blocat a rămas pornit",
+ "Anonyme Chats": "Chaturi anonime",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Sarcină finalizată (cod introdus): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Sarcină în așteptare – ecran de blocare",
+ "Glücksspiel": "Jocuri de noroc",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Subiect redeschis cu cod și reblocat: {0}",
+ "Online-Spiele im Browser": "Jocuri online în browser",
+ "Pornografie und Erwachseneninhalte": "Pornografie și conținut pentru adulți",
+ "Soziale Netzwerke": "Rețele sociale",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Subiect deschis cu cod: {0} – pentru restul zilei",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Subiect deschis cu cod: {0} – timp de {1} minute",
+ "Video-Plattformen (außer YouTube)": "Platforme video (cu excepția YouTube)",
+ "YouTube komplett": "YouTube complet"
 }

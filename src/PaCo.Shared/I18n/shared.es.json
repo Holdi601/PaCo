@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Se ha utilizado un chatbot de IA: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "No se han podido leer las nuevas reglas; las anteriores seguirán activas hasta que PaCo se actualice.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Fuera del horario del móvil – Pantalla de bloqueo",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "El reloj del móvil se desviaba {0} minutos de la hora del servidor: corregido."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "El reloj del móvil se desviaba {0} minutos de la hora del servidor: corregido.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarma: el dispositivo bloqueado permaneció encendido",
+ "Anonyme Chats": "Chats anónimos",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Tarea completada (código introducido): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Tarea pendiente – pantalla de bloqueo",
+ "Glücksspiel": "Juegos de azar",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Tema desbloqueado con código y vuelto a bloquear: {0}",
+ "Online-Spiele im Browser": "Juegos en línea en el navegador",
+ "Pornografie und Erwachseneninhalte": "Pornografía y contenido para adultos",
+ "Soziale Netzwerke": "Redes sociales",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema desbloqueado con código: {0} – por el resto del día",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema desbloqueado con código: {0} – durante {1} minutos",
+ "Video-Plattformen (außer YouTube)": "Plataformas de vídeo (excepto YouTube)",
+ "YouTube komplett": "YouTube completamente bloqueado"
 }

@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Використано чат-бота ШІ: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Не вдалося завантажити нові правила – попередні залишаються активними, доки PaCo не оновиться.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Поза межами часу використання телефону – екран блокування",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Час на телефоні відрізнявся від серверного на {0} хвилин – виправлено."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Час на телефоні відрізнявся від серверного на {0} хвилин – виправлено.",
+ "Alarm: das gesperrte Gerät blieb an": "Сигналізація: заблокований пристрій залишився увімкненим",
+ "Anonyme Chats": "Анонімні чати",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Завдання виконано (код введено): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Завдання невиконане – екран блокування",
+ "Glücksspiel": "Азартні ігри",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Тема, розблокована кодом, знову заблокована: {0}",
+ "Online-Spiele im Browser": "Онлайн-ігри у браузері",
+ "Pornografie und Erwachseneninhalte": "Порнографія та контент для дорослих",
+ "Soziale Netzwerke": "Соціальні мережі",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Тема розблоковано кодом: {0} – на решту дня",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Тема розблоковано кодом: {0} – на {1} хвилин",
+ "Video-Plattformen (außer YouTube)": "Відеоплатформи (крім YouTube)",
+ "YouTube komplett": "YouTube повністю"
 }

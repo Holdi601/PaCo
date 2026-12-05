@@ -92,12 +92,51 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         return RedirectToPage("/Children/Screenshot", new { id = shot.Id });
     }
 
-    public async Task<IActionResult> OnPostCodeAsync(Guid child, int minutes)
+    public async Task<IActionResult> OnPostCodeAsync(Guid child, int minutes, string? topic)
     {
         var c = await actions.FindChildAsync(child);
         if (c is null) return NotFound();
+        if (!string.IsNullOrEmpty(topic))
+        {
+            // A topic code: opens one blocked topic (e.g. after a task is done) – time stays as it is.
+            if (WebTopics.Find(topic) is not { } t) return BadRequest();
+            try
+            {
+                NewCode = await actions.CreateTopicCodeAsync(child, topic, minutes, User);
+                NewCodeInfo = minutes == 0
+                    ? Ui.F("Code für {0}: „{1}“ ist heute für den Rest des Tages offen", c.Name, Ui.S(t.Name))
+                    : Ui.F("Code für {0}: „{1}“ ist {2} Minuten lang offen", c.Name, Ui.S(t.Name), minutes);
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
+            return RedirectToPage();
+        }
         NewCode = await actions.CreateUnlockCodeAsync(child, minutes, User);
         NewCodeInfo = Ui.F("Freischaltcode für {0}: {1}", c.Name, Format.Grant(minutes));
+        return RedirectToPage();
+    }
+
+    /// <summary>Task with code: the child's devices stay locked until the code is typed in. Opens the page to print the code.</summary>
+    public async Task<IActionResult> OnPostTaskAsync(Guid child, string? title, bool alarm)
+    {
+        if (string.IsNullOrWhiteSpace(title) || title.Trim().Length > 80)
+        {
+            TempData["Error"] = Ui.T("Bitte die Aufgabe kurz beschreiben (höchstens 80 Zeichen).");
+            return RedirectToPage();
+        }
+        if (await actions.FindChildAsync(child) is null) return NotFound();
+        await actions.CreateTaskAsync(child, title, alarm);
+        return RedirectToPage("/Children/Task", new { id = child });
+    }
+
+    public async Task<IActionResult> OnPostEndTaskAsync(Guid child)
+    {
+        var c = await actions.FindChildAsync(child);
+        if (c is null) return NotFound();
+        await actions.EndTaskAsync(child);
+        TempData["Message"] = Ui.F("Aufgabe für {0} beendet – die Geräte sind wieder frei.", c.Name);
         return RedirectToPage();
     }
 

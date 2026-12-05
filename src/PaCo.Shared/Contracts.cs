@@ -160,6 +160,9 @@ public sealed record UsageReport
 
     /// <summary>Website host → seconds in front (only growing within a day).</summary>
     public IReadOnlyDictionary<string, long>? Sites { get; init; }
+
+    /// <summary>Tasks finished with their code on this device (the server then ends the task everywhere).</summary>
+    public IReadOnlyList<Guid>? TasksDone { get; init; }
 }
 
 public enum DeviceEventKind
@@ -258,6 +261,19 @@ public sealed record SyncRequest
 
     /// <summary>Exercise blocks solved since the last successful sync.</summary>
     public IReadOnlyList<Exercises.PracticeResult> PracticeResults { get; init; } = [];
+
+    /// <summary>Battery of a laptop or phone (null = no battery, e.g. a desktop PC).</summary>
+    public BatteryStatus? Battery { get; init; }
+}
+
+/// <summary>Charge level reported with every sync – shown to the parents on the device card.</summary>
+public sealed record BatteryStatus
+{
+    /// <summary>0–100.</summary>
+    public int Percent { get; init; }
+
+    /// <summary>Plugged in and charging (or full on the charger).</summary>
+    public bool Charging { get; init; }
 }
 
 /// <summary>A program from the PC's Start menu: process name (without .exe), shortcut name, program description.</summary>

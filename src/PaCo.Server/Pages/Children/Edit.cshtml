@@ -120,6 +120,11 @@
                 </div>
             </fieldset>
             <div class="form-check form-switch mb-1">
+                <input asp-for="LockAlarm" class="form-check-input" role="switch" aria-describedby="alarm-help" />
+                <label asp-for="LockAlarm" class="form-check-label">@T("Alarm: lauter Ton, wenn das gesperrte Gerät an bleibt und benutzt wird")</label>
+            </div>
+            <div class="form-text mb-3" id="alarm-help">@F("{0} Sekunden nach dem Sperren spielt PaCo einen unangenehmen Ton in voller Lautstärke – bis die Zeit wiederkommt (Freischaltcode, Übung, Zusatzzeit) oder das Gerät ausgeschaltet bzw. sein Bildschirm gesperrt wird. Nie während eines Telefonats. Für Aufgaben wählst du den Alarm beim Stellen der Aufgabe.", AlarmSound.GraceSeconds)</div>
+            <div class="form-check form-switch mb-1">
                 <input asp-for="LearningAfterExpiry" class="form-check-input" role="switch" />
                 <label asp-for="LearningAfterExpiry" class="form-check-label">@T("Lernmodus: Lern-Apps, Lern-Websites und Hilfsmittel bleiben nutzbar, wenn die Zeit aufgebraucht ist")</label>
             </div>
@@ -248,19 +253,19 @@
             </div>
 
             <fieldset class="mb-3">
-                <legend class="form-label fs-6 mb-1">@T("Ganze Gruppen sperren")</legend>
-                <div class="small text-muted mb-1">@T("Ankreuzen und speichern – die Webseiten erscheinen danach in der Liste darunter.")</div>
+                <legend class="form-label fs-6 mb-1">@T("Ganze Themen sperren")</legend>
+                <input type="hidden" name="TopicsForm" value="true" />
+                <div class="small text-muted mb-1">@T("Gesperrte Themen lassen sich mit einem Themen-Code auf der Übersicht für eine Weile öffnen – z. B. als Belohnung für eine erledigte Aufgabe. Auf dem Handy werden auch die passenden Apps pausiert.")</div>
                 <div class="d-flex flex-wrap column-gap-3">
-                    @{ var presetNo = 0; }
-                    @foreach (var p in PaCo.Server.Pages.Children.EditModel.SitePresets.Keys)
+                    @foreach (var t in WebTopics.All)
                     {
-                        presetNo++;
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="AddPresets" value="@p" id="preset-@presetNo" />
-                            <label class="form-check-label" for="preset-@presetNo">@T(p)</label>
+                            <input class="form-check-input" type="checkbox" name="Topics" value="@t.Id" id="topic-@t.Id" checked="@Model.Topics.Contains(t.Id)" />
+                            <label class="form-check-label" for="topic-@t.Id">@S(t.Name)</label>
                         </div>
                     }
                 </div>
+                <div class="form-text">@T("„Pornografie und Erwachseneninhalte“ sperrt über einen Familien-Filter (DNS) praktisch alle solchen Seiten – im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur für volljährige Personen mit einem Code öffnen.")</div>
             </fieldset>
 
             <label asp-for="BlockedSites" class="form-label">@T("Gesperrte Webseiten")</label>
@@ -468,6 +473,11 @@
                 <input asp-for="NotifyChildOnScreenshot" class="form-check-input" role="switch" />
                 <label asp-for="NotifyChildOnScreenshot" class="form-check-label">@T("Kind kurz informieren, wenn ein Bildschirmfoto gemacht wird (empfohlen – Vertrauen)")</label>
             </div>
+            <div class="form-check form-switch">
+                <input asp-for="IsAdult" class="form-check-input" role="switch" aria-describedby="adult-help" />
+                <label asp-for="IsAdult" class="form-check-label">@T("Diese Person ist volljährig")</label>
+            </div>
+            <div id="adult-help" class="form-text">@T("Z. B. Erwachsene, die PaCo mit einer Vertrauensperson oder in einer Therapie nutzen. Nur dann lassen sich Erwachseneninhalte und Glücksspiel mit einem Themen-Code öffnen.")</div>
         </div>
     </section>
 

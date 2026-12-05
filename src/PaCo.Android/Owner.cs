@@ -4,6 +4,7 @@ using Android.Content.PM;
 using Android.OS;
 using Android.Provider;
 using Android.Telecom;
+using PaCo.Shared;
 
 namespace PaCo.Android;
 
@@ -34,7 +35,12 @@ internal static class Owner
             // Location stays on, so the parents always see where the phone is (what PaCo records is their choice).
             UserManager.DisallowConfigLocation,
         };
-        if (Build.VERSION.SdkInt >= BuildVersionCodes.Q) restrictions.Add(UserManager.DisallowInstallUnknownSourcesGlobally);
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Q)
+        {
+            restrictions.Add(UserManager.DisallowInstallUnknownSourcesGlobally);
+            // "Private DNS" is set by PaCo (family filter when adult content is blocked).
+            restrictions.Add(UserManager.DisallowConfigPrivateDns);
+        }
 #if !DEBUG
         // USB debugging would allow removing PaCo from a PC. (Debug builds keep it for development.)
         restrictions.Add(UserManager.DisallowDebuggingFeatures);
@@ -75,12 +81,13 @@ internal static class Owner
                      UserManager.DisallowFactoryReset, UserManager.DisallowSafeBoot, UserManager.DisallowAddUser,
                      UserManager.DisallowRemoveUser, UserManager.DisallowConfigDateTime, UserManager.DisallowInstallUnknownSources,
                      UserManager.DisallowAppsControl, UserManager.DisallowConfigLocation, UserManager.DisallowDebuggingFeatures,
-                     UserManager.DisallowInstallUnknownSourcesGlobally,
+                     UserManager.DisallowInstallUnknownSourcesGlobally, UserManager.DisallowConfigPrivateDns,
                  })
         {
             try { Dpm.ClearUserRestriction(Admin, r); }
             catch (Exception ex) { Log.Warn($"Einschränkung {r} aufheben: {ex.Message}"); }
         }
+        SetFamilyDns(false);
         try
         {
             Dpm.SetAutoTimeRequired(Admin, false);
@@ -88,6 +95,38 @@ internal static class Owner
             Dpm.ClearDeviceOwnerApp(Ctx.PackageName);
         }
         catch (Exception ex) { Log.Error("Geräteverwaltung abgeben", ex); }
+    }
+
+    private static bool? _familyDns;
+
+    /// <summary>
+    /// Adult content blocked: the whole phone resolves names through the family filter ("Private DNS", DNS over TLS) –
+    /// every browser and app. Off = Android's default (automatic). Runs in the background (the call may take seconds).
+    /// </summary>
+    public static void SetFamilyDns(bool on)
+    {
+        if (!IsOwner || Build.VERSION.SdkInt < BuildVersionCodes.Q || _familyDns == on) return;
+        _familyDns = on;
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                var result = on
+                    ? Dpm.SetGlobalPrivateDnsModeSpecifiedHost(Admin, WebTopics.FamilyDotHost)
+                    : Dpm.SetGlobalPrivateDnsModeOpportunistic(Admin);
+                if ((int)result != 0)
+                {
+                    Log.Warn($"Privates DNS ({(on ? "Familienfilter" : "automatisch")}): Fehler {result}");
+                    _familyDns = null; // try again at the next tick
+                }
+                else Log.Info(on ? "Familienfilter (privates DNS) eingeschaltet" : "Privates DNS wieder automatisch");
+            }
+            catch (Exception ex)
+            {
+                Log.Warn($"Privates DNS: {ex.Message}");
+                _familyDns = null;
+            }
+        });
     }
 
     /// <summary>

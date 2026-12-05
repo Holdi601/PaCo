@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Përdor chatbot-i AI: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Rregullat e reja nuk mund të lexohen – ato ekzistuese mbeten aktive, derisa PaCo të përditësohet.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Jashtë kohës së telefonit – Ekrani i bllokuar",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ora e telefonit ishte {0} minuta larg nga koha e serverit – u korrigjua."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ora e telefonit ishte {0} minuta larg nga koha e serverit – u korrigjua.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: pajisja e bllokuar mbeti e ndezur",
+ "Anonyme Chats": "Biseda anonime",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Detyra u krye (kodi u fut): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Detyra është e hapur – ekran i bllokuar",
+ "Glücksspiel": "Lojërat me baste",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Tema që u hap me kod u bllokua përsëri: {0}",
+ "Online-Spiele im Browser": "Lojëra online në shfletues",
+ "Pornografie und Erwachseneninhalte": "Pornografi dhe përmbajtje për të rriturit",
+ "Soziale Netzwerke": "Rrjete sociale",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema u hap me kod: {0} – për pjesën e mbetur të ditës",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema u hap me kod: {0} – për {1} minuta",
+ "Video-Plattformen (außer YouTube)": "Platforma video (përveç YouTube)",
+ "YouTube komplett": "YouTube plotësisht"
 }

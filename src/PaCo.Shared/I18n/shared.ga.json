@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Bot comhrá AI in úsáid: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Níorbh fhéidir na rialacha nua a léamh – fanann na cinn reatha gníomhach go dtí go ndéanfar PaCo a nuashonrú.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Lasmuigh den am fón – scáileán glasála",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Bhí clog an fhóin {0} nóiméad as comhthreomhaireacht le ham an fhriothalaí – ceartaithe."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Bhí clog an fhóin {0} nóiméad as comhthreomhaireacht le ham an fhriothalaí – ceartaithe.",
+ "Alarm: das gesperrte Gerät blieb an": "Aláram: D’fhan an gléas faoi ghlas",
+ "Anonyme Chats": "Comhráite anaithnid",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Tasc críochnaithe (Cód iontráilte): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Tasc oscailte – Scáileán glasála",
+ "Glücksspiel": "Cluiche tionscanta",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Ábhar a osclaíodh le cód athghlasáilte: {0}",
+ "Online-Spiele im Browser": "Cluichí ar líne sa bhrabhsálaí",
+ "Pornografie und Erwachseneninhalte": "Pornagrafaíocht agus ábhar do dhaoine fásta",
+ "Soziale Netzwerke": "Líonraí sóisialta",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Ábhar a osclaíodh le cód: {0} – don chuid eile den lá",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Ábhar a osclaíodh le cód: {0} – ar feadh {1} nóiméad",
+ "Video-Plattformen (außer YouTube)": "Plataformí físeáin (seachas YouTube)",
+ "YouTube komplett": "YouTube go hiomlán"
 }

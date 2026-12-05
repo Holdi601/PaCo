@@ -1,5 +1,6 @@
 using Android.App;
 using Android.App.Usage;
+using Android.Media;
 using Android.Content;
 using Android.OS;
 using PaCo.Shared;
@@ -46,6 +47,10 @@ internal sealed class Guard
 
     /// <summary>Learning time left today (null = not limited).</summary>
     public long? LearningLeft { get; private set; }
+
+    /// <summary>Since when the parents want the alarm for the current lock (elapsed realtime, ms) – for its grace time,
+    /// so a task set while the phone is already locked still leaves time to put it away.</summary>
+    private long? _alarmWantedAt;
 
     private DateOnly _warnDay;
     private readonly HashSet<string> _warned = new(StringComparer.Ordinal);
@@ -147,6 +152,7 @@ internal sealed class Guard
         long? learningLeft;
         List<TimeGroup> exhausted;
         List<(TimeGroup Group, long Left)> limits;
+        IReadOnlyList<WebTopic> topics;
         lock (Gate)
         {
             var now = Now();
@@ -186,6 +192,7 @@ internal sealed class Guard
                 .Select(g => (Group: g, Left: TimeGroups.SecondsLeft(g, usage, child.GroupSecondsElsewhere, day)))
                 .Where(x => x.Left is not null).Select(x => (x.Group, x.Left!.Value)).ToList();
             exhausted = limits.Where(x => x.Left == 0).Select(x => x.Group).ToList();
+            topics = WebTopics.Blocked(child, usage, now);
             justBlocked = _wasAllowed && !eval.Allowed;
             if (justBlocked)
                 State.AddEvent(DeviceEventKind.Locked, EventText(eval.Reason), child.ChildId);
@@ -211,6 +218,10 @@ internal sealed class Guard
         // Blocked on the website (the same list as for the PCs – only installed apps of this phone count).
         if (child.BlockedApps.Count > 0 && !child.Paused)
             pause.UnionWith(_labels.Keys.Where(p => child.BlockedApps.Contains(p, StringComparer.OrdinalIgnoreCase)));
+        // Apps of blocked topics (e.g. social networks) – unless opened with a topic code; adult content via the family DNS filter.
+        foreach (var t in topics)
+            pause.UnionWith(_labels.Keys.Where(p => t.PhoneApps.Contains(p, StringComparer.OrdinalIgnoreCase)));
+        Owner.SetFamilyDns(topics.Any(t => t.FamilyDns));
         // Apps the parents have not allowed (new ones wait for their OK on the website, see AllowedPhoneApps).
         var waiting = new List<string>();
         if (child.AllowedPhoneApps is { } allowedApps)
@@ -227,6 +238,19 @@ internal sealed class Guard
             _paused.Clear();
             _paused.UnionWith(pause);
         }
+
+        // Lock alarm (if the parents want it): after a short grace, while the locked phone is on and unlocked – never
+        // during a call, never while a learning app is used. Locking the screen or switching off ends it.
+        var wanted = AlarmSound.Wanted(child, eval);
+        if (wanted) _alarmWantedAt ??= SystemClock.ElapsedRealtime(); else _alarmWantedAt = null;
+        var audio = (AudioManager?)ctx.GetSystemService(Context.AudioService);
+        var inCall = audio?.Mode is Mode.InCall or Mode.InCommunication or Mode.Ringtone || IsDialer(ctx, _foreground);
+        var alarm = wanted && pm.IsInteractive && !km.IsKeyguardLocked && !inCall
+            && !(canLearn && LearningApps.Any(a => a.Package == _foreground))
+            && _alarmWantedAt is { } wantedAt && SystemClock.ElapsedRealtime() - wantedAt >= AlarmSound.GraceSeconds * 1000L;
+        if (alarm && !AlarmPlayer.Playing)
+            lock (Gate) State.AddEvent(DeviceEventKind.Locked, LocText.Of("Alarm: das gesperrte Gerät blieb an"), child.ChildId);
+        AlarmPlayer.Set(ctx, alarm);
 
         if (justBlocked)
         {
@@ -278,28 +302,46 @@ internal sealed class Guard
             if (throttle.RemainingWait(now) is { } wait)
                 return (false, L.In(child.Language, "Zu viele falsche Versuche. Bitte warte {0} Minute(n).", Math.Ceiling(wait.TotalMinutes)));
             var day = FamilyClock.Day(now, FamilyClock.Resolve(Policy.TimeZoneId));
-            if (string.IsNullOrEmpty(child.UnlockKey) || !UnlockCodes.TryValidate(Convert.FromBase64String(child.UnlockKey), child.ChildId, day, code, out var decoded))
+            var lang = child.Language;
+            if (string.IsNullOrEmpty(child.UnlockKey)) return (false, L.In(lang, "Der Code stimmt nicht. Noch {0} Versuch(e).", UnlockThrottle.FreeAttempts - throttle.FailedAttempts));
+            var r = CodeRedeemer.Redeem(Convert.FromBase64String(child.UnlockKey), child, State.UsageFor(child.ChildId, day), day, now, code);
+            if (r.Outcome == RedeemOutcome.Wrong)
             {
                 throttle.RegisterFailure(now);
                 State.AddEvent(DeviceEventKind.UnlockFailed, LocText.Of("Falscher Freischaltcode eingegeben"), child.ChildId);
                 SaveIfNeeded(force: true);
                 var left = UnlockThrottle.FreeAttempts - throttle.FailedAttempts;
-                return (false, left > 0 ? L.In(child.Language, "Der Code stimmt nicht. Noch {0} Versuch(e).", left) : L.In(child.Language, "Der Code stimmt nicht. Eingabe vorübergehend gesperrt."));
+                return (false, left > 0 ? L.In(lang, "Der Code stimmt nicht. Noch {0} Versuch(e).", left) : L.In(lang, "Der Code stimmt nicht. Eingabe vorübergehend gesperrt."));
             }
-            var usage = State.UsageFor(child.ChildId, day);
-            if (usage.Codes.Any(c => c.Nonce == decoded.Nonce)) return (false, L.In(child.Language, "Dieser Code wurde schon benutzt."));
-            usage.Codes.Add(new RedeemedCode { Nonce = decoded.Nonce, Minutes = decoded.Minutes, RedeemedUtc = now });
+            if (r.Outcome == RedeemOutcome.AlreadyUsed) return (false, L.In(lang, "Dieser Code wurde schon benutzt."));
+            if (r.Outcome == RedeemOutcome.NotAllowed) return (false, L.In(lang, "Dieses Thema kann nicht mit einem Code geöffnet werden."));
             throttle.RegisterSuccess();
-            State.AddEvent(DeviceEventKind.Unlocked, decoded.Minutes == 0
-                ? LocText.Of("Freischaltcode eingelöst: für den Rest des Tages")
-                : LocText.Of("Freischaltcode eingelöst: für {0} Minuten", decoded.Minutes), child.ChildId);
+            State.AddEvent(DeviceEventKind.Unlocked, CodeEvent(r), child.ChildId);
             _dirty = true;
             SaveIfNeeded(force: true);
-            return (true, decoded.Minutes == 0
-                ? L.In(child.Language, "Freigeschaltet für den Rest des Tages!")
-                : L.In(child.Language, "Freigeschaltet für {0} Minuten!", decoded.Minutes));
+            if (r.Outcome == RedeemOutcome.Task) GuardService.SyncSoon(); // the other devices are freed right away too
+            return (true, CodeText(lang, r));
         }
     }
+
+    /// <summary>For the parents' log (the same texts as from the PCs, translated on the website).</summary>
+    private static LocText CodeEvent(Redeemed r) => r.Outcome switch
+    {
+        RedeemOutcome.Task => LocText.Of("Aufgabe erledigt (Code eingegeben): {0}", r.TaskTitle ?? ""),
+        RedeemOutcome.Topic when r.Minutes == 0 => LocText.Of("Thema mit Code geöffnet: {0} – für den Rest des Tages", r.Topic!.Name),
+        RedeemOutcome.Topic => LocText.Of("Thema mit Code geöffnet: {0} – für {1} Minuten", r.Topic!.Name, r.Minutes),
+        _ when r.Minutes == 0 => LocText.Of("Freischaltcode eingelöst: für den Rest des Tages"),
+        _ => LocText.Of("Freischaltcode eingelöst: für {0} Minuten", r.Minutes),
+    };
+
+    private static string CodeText(string lang, Redeemed r) => r.Outcome switch
+    {
+        RedeemOutcome.Task => L.In(lang, "Aufgabe erledigt – danke! Alles ist wieder frei."),
+        RedeemOutcome.Topic when r.Minutes == 0 => L.In(lang, "„{0}“ ist für den Rest des Tages offen.", SharedText.T(lang, r.Topic!.Name)),
+        RedeemOutcome.Topic => L.In(lang, "„{0}“ ist jetzt {1} Minuten lang offen.", SharedText.T(lang, r.Topic!.Name), r.Minutes),
+        _ when r.Minutes == 0 => L.In(lang, "Freigeschaltet für den Rest des Tages!"),
+        _ => L.In(lang, "Freigeschaltet für {0} Minuten!", r.Minutes),
+    };
 
     /// <summary>Title and explanation for the lock screen (like on the PC, with "Handy" wording).</summary>
     public static (string Title, string Text) BlockText(ChildPolicy child, Evaluation eval)
@@ -310,6 +352,8 @@ internal sealed class Guard
         return eval.Reason switch
         {
             BlockReason.LockedByParent => (L.In(l, "Das Handy ist gerade gesperrt"), L.In(l, "{0}, deine Eltern haben das Handy gesperrt.", child.Name)),
+            BlockReason.TaskOpen => (L.In(l, "Aufgabe: {0}", child.Task?.Title ?? ""),
+                L.In(l, "{0}, erledige zuerst deine Aufgabe. Danach gib den Code der Aufgabe hier ein.", child.Name)),
             BlockReason.PracticeFirst => (L.In(l, "Erst üben, dann geht's los"), L.In(l, "{0}, löse zuerst eine Übung – danach beginnt deine Handyzeit.", child.Name)),
             BlockReason.OutsideWindow => (L.In(l, "Jetzt ist keine Handyzeit"),
                 rule.WindowStart is { } a && rule.WindowEnd is { } b
@@ -375,6 +419,7 @@ internal sealed class Guard
     private static LocText EventText(BlockReason reason) => reason switch
     {
         BlockReason.LockedByParent => LocText.Of("Von den Eltern gesperrt – Sperrbildschirm"),
+        BlockReason.TaskOpen => LocText.Of("Aufgabe offen – Sperrbildschirm"),
         BlockReason.PracticeFirst => LocText.Of("Erst Übungen lösen – Sperrbildschirm"),
         BlockReason.OutsideWindow => LocText.Of("Außerhalb der Handyzeit – Sperrbildschirm"),
         _ => LocText.Of("Bildschirmzeit aufgebraucht – Sperrbildschirm"),

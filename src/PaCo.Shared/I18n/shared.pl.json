@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Użyto czatbota AI: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nie udało się wczytać nowych zasad – dotychczasowe pozostają aktywne do czasu aktualizacji PaCo.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Poza czasem korzystania z telefonu – ekran blokady",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Zegar telefonu różnił się od czasu serwera o {0} minut – poprawiono."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Zegar telefonu różnił się od czasu serwera o {0} minut – poprawiono.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: zablokowane urządzenie pozostało włączone",
+ "Anonyme Chats": "Anonimowe czaty",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Zadanie wykonane (wprowadzono kod): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Zadanie otwarte – ekran blokady",
+ "Glücksspiel": "Hazard",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Temat odblokowany kodem został ponownie zablokowany: {0}",
+ "Online-Spiele im Browser": "Gry online w przeglądarce",
+ "Pornografie und Erwachseneninhalte": "Pornografia i treści dla dorosłych",
+ "Soziale Netzwerke": "Sieci społecznościowe",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Temat odblokowany kodem: {0} – do końca dnia",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Temat odblokowany kodem: {0} – na {1} minut",
+ "Video-Plattformen (außer YouTube)": "Platformy wideo (poza YouTube)",
+ "YouTube komplett": "YouTube całkowicie"
 }

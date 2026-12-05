@@ -166,6 +166,7 @@ internal static class Syncer
                     Apps = u.Apps.ToDictionary(a => a.Key, a => new AppUsage { DisplayName = a.Value.DisplayName, Seconds = a.Value.Seconds }),
                     Groups = new Dictionary<Guid, long>(u.Groups),
                     Sites = new Dictionary<string, long>(u.Sites),
+                    TasksDone = u.TasksDone.Count == 0 ? null : u.TasksDone.ToList(),
                 });
             }
             var live = g.Live(ctx);
@@ -183,6 +184,7 @@ internal static class Syncer
                 Events = g.State.PendingEvents.Take(200).ToList(),
                 InstalledApps = sendApps ? apps : null,
                 Locations = g.State.PendingLocations.Take(200).ToList(),
+                Battery = Battery(ctx),
             };
         }
 
@@ -222,6 +224,15 @@ internal static class Syncer
             g.MarkDirty();
         }
         g.SaveIfNeeded();
+    }
+
+    /// <summary>Charge level for the parents' device card.</summary>
+    private static PaCo.Shared.BatteryStatus? Battery(Context ctx)
+    {
+        var bm = (BatteryManager?)ctx.GetSystemService(Context.BatteryService);
+        if (bm is null) return null;
+        var percent = bm.GetIntProperty((int)BatteryProperty.Capacity);
+        return percent is < 0 or > 100 ? null : new PaCo.Shared.BatteryStatus { Percent = percent, Charging = bm.IsCharging };
     }
 
     /// <summary>The phone's single "account" the parents map to a child on the website.</summary>

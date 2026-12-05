@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Коришћен АИ чет-бот: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Нова правила нису могла да се учитају – претходна остају активна док се PaCo не ажурира.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Ван времена за телефон – закључани екран",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Сат телефона је одступао {0} минута од серверског времена – исправљено."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Сат телефона је одступао {0} минута од серверског времена – исправљено.",
+ "Alarm: das gesperrte Gerät blieb an": "Аларм: блокиран уређај остао укључен",
+ "Anonyme Chats": "Анонимни ћаскања",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Задатак обављен (код унет): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Отворен задатак – закључан екран",
+ "Glücksspiel": "Коцкање",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Тема отворена кодом поново блокирана: {0}",
+ "Online-Spiele im Browser": "Онлајн игре у прегледачу",
+ "Pornografie und Erwachseneninhalte": "Порнографија и садржаји за одрасле",
+ "Soziale Netzwerke": "Друштвене мреже",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Тема отворена кодом: {0} – до краја дана",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Тема отворена кодом: {0} – на {1} минута",
+ "Video-Plattformen (außer YouTube)": "Видео платформе (осим YouTube-а)",
+ "YouTube komplett": "YouTube потпуно"
 }

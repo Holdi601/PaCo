@@ -1,5 +1,18 @@
 namespace PaCo.Shared;
 
+/// <summary>A blocked topic opened with a topic code from the parents.</summary>
+public sealed class TopicUnlock
+{
+    public string Topic { get; set; } = "";
+
+    public int Nonce { get; set; }
+
+    /// <summary>End of the unlock; null = rest of the day.</summary>
+    public DateTimeOffset? UntilUtc { get; set; }
+
+    public DateTimeOffset RedeemedUtc { get; set; }
+}
+
 /// <summary>An unlock code that was redeemed on this device.</summary>
 public sealed class RedeemedCode
 {
@@ -40,6 +53,12 @@ public sealed class DayUsage
     /// <summary>Website (host) → seconds the site was the active tab of the foreground browser while the child was active.</summary>
     public Dictionary<string, long> Sites { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    /// <summary>Tasks from the parents finished with their code on this device (see <see cref="ChildTask"/>).</summary>
+    public List<Guid> TasksDone { get; set; } = [];
+
+    /// <summary>Blocked topics opened with a topic code (see <see cref="WebTopics"/>).</summary>
+    public List<TopicUnlock> TopicUnlocks { get; set; } = [];
+
     public long TotalSeconds => RegularSeconds + GrantSeconds.Values.Sum() + Codes.Sum(c => c.ConsumedSeconds);
 }
 
@@ -51,6 +70,8 @@ public enum BlockReason
     LockedByParent,
     /// <summary>The parents want exercises first: the day's PC time starts after solving them.</summary>
     PracticeFirst,
+    /// <summary>The parents set a task (e.g. take out the rubbish): blocked until its code is typed in.</summary>
+    TaskOpen,
 }
 
 public enum TimeSource
@@ -95,6 +116,9 @@ public static class TimeRules
 
         if (policy.LockedByParent)
             return new Evaluation { Source = TimeSource.Blocked, Reason = BlockReason.LockedByParent, RemainingSeconds = 0, Day = day };
+
+        if (policy.Task is { } task && !usage.TasksDone.Contains(task.Id))
+            return new Evaluation { Source = TimeSource.Blocked, Reason = BlockReason.TaskOpen, RemainingSeconds = 0, Day = day };
 
         var rule = policy.RuleFor(local.DayOfWeek);
         var time = TimeOnly.FromDateTime(local);

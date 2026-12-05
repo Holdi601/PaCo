@@ -166,5 +166,16 @@
  "{0}, löse zuerst eine Übung – danach beginnt deine Handyzeit.": "{0}, complete an exercise first – then your phone time will begin.",
  "Diese Apps sind pausiert, bis deine Eltern sie erlauben: {0}": "These apps are paused until your parents allow them: {0}",
  "Warten auf Erlaubnis": "Waiting for permission",
- "Hinweise zur Zeit": "Time reminders"
+ "Hinweise zur Zeit": "Time reminders",
+ "Aufgabe erledigt – danke! Alles ist wieder frei.": "Task done – thank you! Everything is free again.",
+ "Aufgabe: {0}": "Task: {0}",
+ "Code eingeben …": "Enter code …",
+ "Code von deinen Eltern:": "Code from your parents:",
+ "Die Zeit vom Code ist vorbei. Der Browser wurde geschlossen – du kannst ihn wieder öffnen.": "The time from the code is over. The browser was closed – you can open it again.",
+ "Dieses Thema kann nicht mit einem Code geöffnet werden.": "This topic cannot be opened with a code.",
+ "Einlösen": "Redeem",
+ "{0}, erledige zuerst deine Aufgabe. Danach gib den Code der Aufgabe hier ein.": "{0}, do your task first. Then enter the task's code here.",
+ "„{0}“ ist für den Rest des Tages offen.": "“{0}” is open for the rest of the day.",
+ "„{0}“ ist jetzt {1} Minuten lang offen.": "“{0}” is now open for {1} minutes.",
+ "„{0}“ ist wieder gesperrt": "“{0}” is blocked again"
 }

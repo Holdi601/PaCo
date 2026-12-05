@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Byl použit AI chatbot: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nová pravidla se nepodařilo načíst – stávající zůstávají aktivní, dokud nebude aktualizována aplikace PaCo.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Mimo čas na mobil – uzamčená obrazovka",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Hodiny telefonu se lišily od serverového času o {0} minut – opraveno."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Hodiny telefonu se lišily od serverového času o {0} minut – opraveno.",
+ "Alarm: das gesperrte Gerät blieb an": "Výstraha: Uzamčené zařízení zůstalo zapnuté",
+ "Anonyme Chats": "Anonymní chaty",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Úkol dokončen (zadán kód): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Nesplněný úkol – uzamčená obrazovka",
+ "Glücksspiel": "Hazardní hry",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Téma odemčené kódem bylo znovu zamčeno: {0}",
+ "Online-Spiele im Browser": "Online hry v prohlížeči",
+ "Pornografie und Erwachseneninhalte": "Pornografie a obsah pro dospělé",
+ "Soziale Netzwerke": "Sociální sítě",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Téma odemčeno kódem: {0} – na zbytek dne",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Téma odemčeno kódem: {0} – na {1} minut",
+ "Video-Plattformen (außer YouTube)": "Video platformy (kromě YouTube)",
+ "YouTube komplett": "YouTube kompletně"
 }

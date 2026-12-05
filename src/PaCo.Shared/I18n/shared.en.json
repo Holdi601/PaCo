@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "AI chatbot used: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "New rules could not be read – the existing ones remain active until PaCo is updated.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Outside phone time – Lock screen",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "The phone's clock was {0} minutes out of sync with the server time – corrected."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "The phone's clock was {0} minutes out of sync with the server time – corrected.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: the locked device stayed on",
+ "Anonyme Chats": "Anonymous chats",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Task done (code entered): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Task open – lock screen",
+ "Glücksspiel": "Gambling",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Topic opened with a code blocked again: {0}",
+ "Online-Spiele im Browser": "Online games in the browser",
+ "Pornografie und Erwachseneninhalte": "Pornography and adult content",
+ "Soziale Netzwerke": "Social networks",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Topic opened with a code: {0} – for the rest of the day",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Topic opened with a code: {0} – for {1} minutes",
+ "Video-Plattformen (außer YouTube)": "Video platforms (except YouTube)",
+ "YouTube komplett": "All of YouTube"
 }

@@ -123,6 +123,19 @@ public sealed class Child : IFamilyScoped
 
     public bool LockedByParent { get; set; }
 
+    /// <summary>JSON of the open <see cref="OpenTask"/> (null = none) – the child's devices stay locked until its code is typed in.</summary>
+    public string? TaskJson { get; set; }
+
+    /// <summary>Loud alarm while a locked device stays on and in use, see <see cref="ChildPolicy.LockAlarm"/>.</summary>
+    public bool LockAlarm { get; set; }
+
+    /// <summary>The person is of age, see <see cref="ChildPolicy.Adult"/>.</summary>
+    public bool IsAdult { get; set; }
+
+    public OpenTask? GetTask() => string.IsNullOrEmpty(TaskJson) ? null : PaCoJson.Deserialize<OpenTask>(TaskJson);
+
+    public void SetTask(OpenTask? task) => TaskJson = task is null ? null : PaCoJson.Serialize(task);
+
     /// <summary>JSON array of 7 <see cref="DayRule"/> (index = DayOfWeek).</summary>
     public string DayRulesJson { get; set; } = "";
 
@@ -347,6 +360,14 @@ public sealed class Device : IFamilyScoped
     public IReadOnlyList<SecurityFinding> GetSecurity() =>
         PaCoJson.Deserialize<SecurityFinding[]>(string.IsNullOrEmpty(SecurityJson) ? "[]" : SecurityJson);
 
+    /// <summary>Last reported battery level (0–100); null = no battery or never reported.</summary>
+    public int? BatteryPercent { get; set; }
+
+    public bool BatteryCharging { get; set; }
+
+    /// <summary>When the battery level was last reported.</summary>
+    public DateTimeOffset? BatteryUtc { get; set; }
+
     /// <summary>Location recording for this device (default off – parents decide).</summary>
     public LocationMode LocationMode { get; set; } = LocationMode.Off;
 
@@ -448,6 +469,22 @@ public sealed class TimeGrantEntity : IFamilyScoped
     public DateTimeOffset CreatedUtc { get; set; } = DateTimeOffset.UtcNow;
 }
 
+/// <summary>A task from the parents with its code (kept so it can be printed again).</summary>
+public sealed record OpenTask
+{
+    public Guid Id { get; init; } = Guid.NewGuid();
+
+    public string Title { get; init; } = "";
+
+    public bool Alarm { get; init; }
+
+    public string Code { get; init; } = "";
+
+    public DateTimeOffset CreatedUtc { get; init; }
+
+    public ChildTask ToPolicy() => new() { Id = Id, Title = Title, Alarm = Alarm, CreatedUtc = CreatedUtc };
+}
+
 public sealed class UnlockCodeIssue : IFamilyScoped
 {
     public Guid Id { get; set; } = Guid.NewGuid();
@@ -461,6 +498,10 @@ public sealed class UnlockCodeIssue : IFamilyScoped
     public int Nonce { get; set; }
 
     public int Minutes { get; set; }
+
+    /// <summary>Topic code for this topic (<see cref="WebTopics"/>); null = time code.</summary>
+    [MaxLength(20)]
+    public string? Topic { get; set; }
 
     public Guid CreatedBy { get; set; }
 

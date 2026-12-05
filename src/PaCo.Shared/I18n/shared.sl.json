@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Uporabljen AI klepetalni bot: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Novih pravil ni bilo mogoče prebrati – obstoječa pravila ostajajo veljavna, dokler se aplikacija PaCo ne posodobi.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Zunfor ure za telefon – zaklenjen zaslon",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ura telefona je bila {0} minut napačna glede na strežniški čas – popravljeno."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ura telefona je bila {0} minut napačna glede na strežniški čas – popravljeno.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: zaklenjena naprava je bila vklopljena",
+ "Anonyme Chats": "Anonimni klepeti",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Naloga opravljena (vnesena koda): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Odprta naloga – zaklenjen zaslon",
+ "Glücksspiel": "Igre na srečo",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Tema, odklenjena s kodo, je bila ponovno zaklenjena: {0}",
+ "Online-Spiele im Browser": "Spletne igre v brskalniku",
+ "Pornografie und Erwachseneninhalte": "Pornografija in vsebine za odrasle",
+ "Soziale Netzwerke": "Družbena omrežja",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema odklenjena s kodo: {0} – za preostanek dneva",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema odklenjena s kodo: {0} – za {1} minut",
+ "Video-Plattformen (außer YouTube)": "Video platforme (razen YouTube)",
+ "YouTube komplett": "YouTube popolnoma"
 }

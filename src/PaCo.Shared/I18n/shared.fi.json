@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Tekoälykeskustelubotti käytössä: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Uusia sääntöjä ei voitu ladata – vanhat säännöt ovat edelleen voimassa, kunnes PaCo on päivitetty.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Puhelimen käyttöajan ulkopuolella – lukitusnäyttö",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Puhelimen kello poikkesi palvelinaikaa {0} minuuttia – korjattu."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Puhelimen kello poikkesi palvelinaikaa {0} minuuttia – korjattu.",
+ "Alarm: das gesperrte Gerät blieb an": "Hälytys: estetty laite pysyi päällä",
+ "Anonyme Chats": "Anonyymit keskustelut",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Tehtävä suoritettu (koodi syötetty): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Tehtävä avoin – lukitusnäyttö",
+ "Glücksspiel": "Uhkapelit",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Koodilla avattu aihe estetty uudelleen: {0}",
+ "Online-Spiele im Browser": "Selaimen online-pelit",
+ "Pornografie und Erwachseneninhalte": "Pornografia ja aikuisviihde",
+ "Soziale Netzwerke": "Sosiaaliset verkostot",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Aihe avattu koodilla: {0} – loppupäiväksi",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Aihe avattu koodilla: {0} – {1} minuutiksi",
+ "Video-Plattformen (außer YouTube)": "Videopalvelut (paitsi YouTube)",
+ "YouTube komplett": "YouTube kokonaan"
 }

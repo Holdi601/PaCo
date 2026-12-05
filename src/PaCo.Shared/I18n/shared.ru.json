@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Использован ИИ-чат-бот: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Не удалось загрузить новые правила — прежние остаются активными, пока приложение PaCo не будет обновлено.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Вне времени использования телефона – экран блокировки",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Часы телефона отличались от серверного времени на {0} минут(ы) – исправлено."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Часы телефона отличались от серверного времени на {0} минут(ы) – исправлено.",
+ "Alarm: das gesperrte Gerät blieb an": "Тревога: заблокированное устройство осталось включённым",
+ "Anonyme Chats": "Анонимные чаты",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Задание выполнено (код введён): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Задание не выполнено – экран блокировки",
+ "Glücksspiel": "Азартные игры",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Тема, открытая по коду, снова заблокирована: {0}",
+ "Online-Spiele im Browser": "Онлайн-игры в браузере",
+ "Pornografie und Erwachseneninhalte": "Порнография и контент для взрослых",
+ "Soziale Netzwerke": "Социальные сети",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Тема открыта по коду: {0} – на остаток дня",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Тема открыта по коду: {0} – на {1} минут",
+ "Video-Plattformen (außer YouTube)": "Видеоплатформы (кроме YouTube)",
+ "YouTube komplett": "YouTube полностью"
 }

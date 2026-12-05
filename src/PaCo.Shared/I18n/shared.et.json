@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "AI-vestlusroboti kasutamine: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Uusi reegleid ei õnnestunud lugeda – senised jäävad kehtima, kuni PaCo on uuendatud.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Väljaspool telefoniaega – lukustusekraan",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefoni kell erines serveri ajast {0} minutiga – parandatud."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefoni kell erines serveri ajast {0} minutiga – parandatud.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: blokeeritud seade jäi sisse lülitatuks",
+ "Anonyme Chats": "Anonüümsed vestlused",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Ülesanne täidetud (kood sisestatud): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Ülesanne pooleli – lukustusekraan",
+ "Glücksspiel": "Hasartmängud",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Koodiga avatud teema uuesti blokeeritud: {0}",
+ "Online-Spiele im Browser": "Veebis mängimine brauseris",
+ "Pornografie und Erwachseneninhalte": "Pornograafia ja täiskasvanutele mõeldud sisu",
+ "Soziale Netzwerke": "Sotsiaalmeedia",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Teema koodiga avatud: {0} – ülejäänud päevaks",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Teema koodiga avatud: {0} – {1} minutiks",
+ "Video-Plattformen (außer YouTube)": "Videoplatformid (välja arvatud YouTube)",
+ "YouTube komplett": "YouTube täielikult"
 }

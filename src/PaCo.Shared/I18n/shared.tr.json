@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Yapay zeka sohbet botu kullanıldı: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Yeni kurallar okunamadı – PaCo güncellenene kadar mevcut kurallar geçerli olmaya devam ediyor.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Telefon zamanı dışında – Kilit ekranı",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefon saati, sunucu saatinden {0} dakika farklıydı – düzeltildi."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefon saati, sunucu saatinden {0} dakika farklıydı – düzeltildi.",
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: Engellenen cihaz açık kaldı",
+ "Anonyme Chats": "Anonim sohbetler",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Görev tamamlandı (Kod girildi): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Görev bekliyor – Kilit ekranı",
+ "Glücksspiel": "Kumar",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Kodla açılan konu tekrar engellendi: {0}",
+ "Online-Spiele im Browser": "Tarayıcıda çevrimiçi oyunlar",
+ "Pornografie und Erwachseneninhalte": "Pornografi ve yetişkin içerikleri",
+ "Soziale Netzwerke": "Sosyal ağlar",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Konu kodla açıldı: {0} – günün geri kalanı için",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Konu kodla açıldı: {0} – {1} dakika boyunca",
+ "Video-Plattformen (außer YouTube)": "Video platformları (YouTube hariç)",
+ "YouTube komplett": "YouTube tamamen"
 }

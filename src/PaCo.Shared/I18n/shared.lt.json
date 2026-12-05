@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Naudotas DI pokalbių robotas: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nepavyko perskaityti naujų taisyklių – iki kol „PaCo“ bus atnaujinta, lieka galioti ankstesnės.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Už telefono laiko ribų – užrakto ekranas",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefono laikrodis skyrėsi {0} minutėmis nuo serverio laiko – ištaisyta."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefono laikrodis skyrėsi {0} minutėmis nuo serverio laiko – ištaisyta.",
+ "Alarm: das gesperrte Gerät blieb an": "Įspėjimas: užblokuotas įrenginys liko įjungtas",
+ "Anonyme Chats": "Anoniminiai pokalbiai",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Užduotis atlikta (įvestas kodas): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Neatlikta užduotis – užrakto ekranas",
+ "Glücksspiel": "Lošimai",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Kodu atidaryta tema vėl užblokuota: {0}",
+ "Online-Spiele im Browser": "Internetiniai žaidimai naršyklėje",
+ "Pornografie und Erwachseneninhalte": "Pornografija ir suaugusiems skirta turinys",
+ "Soziale Netzwerke": "Socialiniai tinklai",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema atidaryta kodu: {0} – likusiai dienos daliai",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema atidaryta kodu: {0} – {1} minutėms",
+ "Video-Plattformen (außer YouTube)": "Vaizdo įrašų platformos (išskyrus „YouTube“)",
+ "YouTube komplett": "Visas „YouTube“"
 }

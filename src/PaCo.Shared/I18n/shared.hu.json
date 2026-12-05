@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "AI-chatbot használva: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Az új szabályok nem olvashatók – a jelenlegiek addig maradnak érvényben, amíg a PaCo frissítve nincs.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Telefonidőn kívül – Zárképernyő",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "A telefon órája {0} perccel eltért a szerveridőtől – javítva."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "A telefon órája {0} perccel eltért a szerveridőtől – javítva.",
+ "Alarm: das gesperrte Gerät blieb an": "Riasztás: a letiltott eszköz bekapcsolva maradt",
+ "Anonyme Chats": "Névtelen csevegések",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Feladat elvégezve (kód megadva): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Nyitott feladat – zárolási képernyő",
+ "Glücksspiel": "Szerencsejáték",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Kóddal feloldott téma újra letiltva: {0}",
+ "Online-Spiele im Browser": "Online játékok böngészőben",
+ "Pornografie und Erwachseneninhalte": "Pornográfia és felnőtt tartalmak",
+ "Soziale Netzwerke": "Közösségi hálózatok",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Téma kóddal feloldva: {0} – a nap hátralévő részére",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Téma kóddal feloldva: {0} – {1} percre",
+ "Video-Plattformen (außer YouTube)": "Videóplatformok (kivéve YouTube)",
+ "YouTube komplett": "YouTube teljesen"
 }

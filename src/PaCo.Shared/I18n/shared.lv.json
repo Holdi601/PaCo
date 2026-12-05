@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "Izmantots AI čatbots: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Jaunos noteikumus nevarēja ielādēt – līdz brīdim, kad PaCo tiks atjaunināts, paliks aktīvi iepriekšējie.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Ārpus telefona lietošanas laika – bloķēšanas ekrāns",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefona pulkstenis atšķīrās no servera laika par {0} minūtēm – izlabots."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefona pulkstenis atšķīrās no servera laika par {0} minūtēm – izlabots.",
+ "Alarm: das gesperrte Gerät blieb an": "Brīdinājums: bloķētā ierīce palika ieslēgta",
+ "Anonyme Chats": "Anonīmi čati",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Uzdevums izpildīts (ievadīts kods): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Atvērts uzdevums – bloķēšanas ekrāns",
+ "Glücksspiel": "Azartspēles",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Tēma, kas atvērta ar kodu, atkal bloķēta: {0}",
+ "Online-Spiele im Browser": "Tiešsaistes spēles pārlūkprogrammā",
+ "Pornografie und Erwachseneninhalte": "Pornogrāfija un pieaugušajiem paredzēts saturs",
+ "Soziale Netzwerke": "Sociālie tīkli",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tēma atvērta ar kodu: {0} – līdz dienas beigām",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tēma atvērta ar kodu: {0} – uz {1} minūtēm",
+ "Video-Plattformen (außer YouTube)": "Video platformas (izņemot YouTube)",
+ "YouTube komplett": "YouTube pilnībā"
 }

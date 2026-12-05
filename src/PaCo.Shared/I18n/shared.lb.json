@@ -70,5 +70,17 @@
  "KI-Chatbot benutzt: {0}": "KI-Chatbot benotzt: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nei Regele konnten net gelies ginn – déi bis elo bleiwen aktiv, bis PaCo aktualiséiert ass.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "Ausserhalb vun der Handyzäit – Spärbildschierm",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "D'Auer vum Handy war {0} Minutten vun der Serverzäit ofwäichend – korrigéiert."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "D'Auer vum Handy war {0} Minutten vun der Serverzäit ofwäichend – korrigéiert.",
+ "Anonyme Chats": "Anonym Chatten",
+ "Aufgabe erledigt (Code eingegeben): {0}": "Aufgab erfëllt (Code ageginn): {0}",
+ "Aufgabe offen – Sperrbildschirm": "Aufgab nach onofgeschloss – Spär-Bildschierm",
+ "Glücksspiel": "Spill",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "Thema, dat mat engem Code opgepaart gouf, ass erëm gespaart: {0}",
+ "Online-Spiele im Browser": "Online-Spillen am Browser",
+ "Pornografie und Erwachseneninhalte": "Pornografie an Erwuesseneninhalter",
+ "Soziale Netzwerke": "Sozial Netzwierker",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Thema mat Code opgefaangen: {0} – fir de Rescht vum Dag",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "Thema mat Code opgefaangen: {0} – fir {1} Minutten",
+ "Video-Plattformen (außer YouTube)": "Video-Plattformen (ausser YouTube)",
+ "YouTube komplett": "YouTube komplett"
 }

@@ -70,5 +70,18 @@
  "KI-Chatbot benutzt: {0}": "AI 챗봇을 사용했습니다: {0}",
  "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "새 규칙을 불러올 수 없었습니다. PaCo가 업데이트될 때까지 기존 규칙이 계속 적용됩니다.",
  "Außerhalb der Handyzeit – Sperrbildschirm": "휴대폰 사용 시간 외 – 잠금 화면",
- "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "휴대폰 시계가 서버 시간과 {0}분 차이가 났습니다 – 수정되었습니다."
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "휴대폰 시계가 서버 시간과 {0}분 차이가 났습니다 – 수정되었습니다.",
+ "Alarm: das gesperrte Gerät blieb an": "알림: 차단된 기기가 켜진 상태로 남아 있습니다",
+ "Anonyme Chats": "익명 채팅",
+ "Aufgabe erledigt (Code eingegeben): {0}": "과제 완료 (코드 입력): {0}",
+ "Aufgabe offen – Sperrbildschirm": "미완료 과제 – 잠금 화면",
+ "Glücksspiel": "도박",
+ "Mit Code geöffnetes Thema wieder gesperrt: {0}": "코드로 열었던 주제를 다시 차단했습니다: {0}",
+ "Online-Spiele im Browser": "브라우저 내 온라인 게임",
+ "Pornografie und Erwachseneninhalte": "포르노그래피 및 성인 콘텐츠",
+ "Soziale Netzwerke": "소셜 네트워크",
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "코드로 연 주제: {0} – 오늘 하루 동안",
+ "Thema mit Code geöffnet: {0} – für {1} Minuten": "코드로 연 주제: {0} – {1}분 동안",
+ "Video-Plattformen (außer YouTube)": "비디오 플랫폼 (유튜브 제외)",
+ "YouTube komplett": "유튜브 전체"
 }
