@@ -20,3 +20,17 @@ jobs:
         run: dotnet build PaCo.slnx -c Release -p:EnableWindowsTargeting=true
       - name: Tests
         run: dotnet test tests/PaCo.Tests -c Release --no-build
+
+  android:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: Eltern-App bauen (Debug)
+        run: gradle -p android :parent:assembleDebug lintDebug --no-daemon

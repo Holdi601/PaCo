@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PaCo" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">#2F5D8A</item>
+        <item name="colorAccent">#7846BE</item>
+    </style>
+</resources>

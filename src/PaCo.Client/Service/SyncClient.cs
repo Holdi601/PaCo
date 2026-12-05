@@ -257,14 +257,26 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
     private string? _appsSent;
     private string? _appsPending;
     private readonly TimeSpan _started = Mono.Now;
+    private int _screenshotFailures;
 
     public async Task SyncOnceAsync(ServerApi api, CancellationToken ct)
     {
-        // Screenshots first – a parent is waiting for them.
+        // Screenshots first – a parent is waiting for them. A failed upload (slow connection) must not block the rest of
+        // the sync: it is tried again next time, at most three times.
         while (rt.ScreenshotUploads.TryPeek(out var shot))
         {
-            await api.UploadScreenshotAsync(shot.RequestId, shot.Jpeg, ct);
-            rt.ScreenshotUploads.TryDequeue(out _);
+            try
+            {
+                await api.UploadScreenshotAsync(shot.RequestId, shot.Jpeg, ct);
+                rt.ScreenshotUploads.TryDequeue(out _);
+                _screenshotFailures = 0;
+            }
+            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException && !ct.IsCancellationRequested)
+            {
+                Log.Warn($"Bildschirmfoto-Upload ({shot.Jpeg.Length / 1024} KB) fehlgeschlagen: {ex.Message}");
+                if (++_screenshotFailures >= 3) { rt.ScreenshotUploads.TryDequeue(out _); _screenshotFailures = 0; }
+                break;
+            }
         }
 
         if (Mono.Now - _accountsAt > TimeSpan.FromMinutes(10))
@@ -338,6 +350,7 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
                     Codes = u.Codes.Select(c => new RedeemedCode { Nonce = c.Nonce, Minutes = c.Minutes, ConsumedSeconds = c.ConsumedSeconds, RedeemedUtc = c.RedeemedUtc }).ToList(),
                     Apps = u.Apps.ToDictionary(a => a.Key, a => new AppUsage { DisplayName = a.Value.DisplayName, Seconds = a.Value.Seconds }),
                     Groups = new Dictionary<Guid, long>(u.Groups),
+                    Sites = new Dictionary<string, long>(u.Sites),
                 });
             }
 
@@ -396,6 +409,13 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
         {
             lock (rt.Gate) rt.State.AddEvent(DeviceEventKind.PolicyRejected, ex.Message);
             Log.Error("Regeln abgelehnt", ex);
+        }
+        catch (Exception ex) when (ex is System.Text.Json.JsonException or NotSupportedException)
+        {
+            // Rules from a newer server this version cannot read yet (e.g. a new kind of exercise): keep the last
+            // rules and go on – the update below brings the version that understands them.
+            lock (rt.Gate) rt.State.AddEvent(DeviceEventKind.PolicyRejected, LocText.Of("Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist."));
+            Log.Error("Regeln nicht lesbar", ex);
         }
 
         foreach (var s in resp.Screenshots.Take(10))

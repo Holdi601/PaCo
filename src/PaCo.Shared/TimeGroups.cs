@@ -51,6 +51,22 @@ public static class TimeGroups
     public static bool SiteMatches(string host, string site) =>
         host.Equals(site, StringComparison.OrdinalIgnoreCase) || host.EndsWith("." + site, StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>Whether a block-list entry (Chromium URLBlocklist style: "tiktok.com", "*.example.com", "example.com/path") covers the address.</summary>
+    public static bool BlockEntryMatches(string host, string? url, string pattern)
+    {
+        var p = pattern.Trim();
+        var scheme = p.IndexOf("://", StringComparison.Ordinal);
+        if (scheme >= 0) p = p[(scheme + 3)..];
+        var slash = p.IndexOf('/');
+        var path = slash >= 0 ? p[slash..].TrimEnd('*') : "";
+        p = (slash >= 0 ? p[..slash] : p).TrimStart('*', '.');
+        if (p.IndexOf(':') is var colon and >= 0) p = p[..colon];
+        if (p.Length == 0 || !SiteMatches(host, p)) return false;
+        if (path.Length <= 1) return true;
+        return url is not null && Uri.TryCreate(url.Contains("://", StringComparison.Ordinal) ? url : "https://" + url, UriKind.Absolute, out var u)
+            && u.PathAndQuery.StartsWith(path, StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>"https://www.YouTube.com/watch?v=1" / "youtube.com/watch" / "youtube.com" → "www.youtube.com" / "youtube.com".</summary>
     public static string? HostOf(string? urlOrText)
     {

@@ -22,10 +22,23 @@ public class ExerciseTests
                 {
                     Assert.False(string.IsNullOrWhiteSpace(q.Prompt), $"{id} L{level} S{seed}: empty prompt");
                     Assert.True(q.Check(q.Answer), $"{id} L{level} S{seed}: answer '{q.Answer}' fails its own check ({q.Prompt})");
-                    if (q.Kind == AnswerKind.Choice)
+                    if (q.Kind == AnswerKind.Choice && q.Multiple)
+                    {
+                        var right = Answers.SetOf(q.Answer);
+                        Assert.NotEmpty(right);
+                        Assert.All(right, a => Assert.Contains(a, q.Options));
+                        Assert.Contains(q.Options, o => !right.Contains(o));
+                        if (!q.Inline) Assert.Equal(q.Options.Count, q.Options.Distinct().Count());
+                        // Every single wrong option is wrong, and so is "all right ones plus one wrong one".
+                        Assert.All(q.Options.Where(o => !right.Contains(o)), o => Assert.False(q.Check(o)));
+                        Assert.False(q.Check(Answers.Lines(right.Append(q.Options.First(o => !right.Contains(o))))));
+                        if (right.Count > 1) Assert.False(q.Check(right.First()));
+                    }
+                    else if (q.Kind == AnswerKind.Choice)
                     {
                         Assert.True(q.Options.Count >= 2, $"{id} L{level} S{seed}: too few options ({q.Prompt})");
-                        Assert.Equal(q.Options.Count, q.Options.Distinct().Count());
+                        // Inline: the words of a sentence ("das … das") may repeat – but never the answer.
+                        if (!q.Inline) Assert.Equal(q.Options.Count, q.Options.Distinct().Count());
                         Assert.Single(q.Options, o => o == q.Answer);
                         Assert.All(q.Options.Where(o => o != q.Answer), o => Assert.False(q.Check(o)));
                     }
@@ -90,6 +103,15 @@ public class ExerciseTests
     [InlineData("3,50 €", "3,5", true)]
     [InlineData("1.000", "1000", true)]
     [InlineData("12", "13", false)]
+    [InlineData("0,125", "0,125", true)]
+    [InlineData("0.125", "0,125", true)]
+    [InlineData("0,125", "125", false)]
+    [InlineData("6/8", "3/4", true)]
+    [InlineData("0,75", "3/4", true)]
+    [InlineData("4/6", "2/3", true)]
+    [InlineData("-3/4", "-3/4", true)]
+    [InlineData("−5", "-5", true)]
+    [InlineData("1.234,5", "1234,5", false)]
     public void NumbersAreCheckedTolerantly(string input, string answer, bool ok) =>
         Assert.Equal(ok, new Question { Kind = AnswerKind.Number, Answer = answer }.Check(input));
 
@@ -121,5 +143,47 @@ public class ExerciseTests
         Assert.Same(de, ExerciseCatalog.CurriculumFor("AT", "de")); // no Austrian one yet → German of Germany
         Assert.Null(ExerciseCatalog.CurriculumFor("GB", "en"));     // no English exercises yet
         Assert.Contains(de.TopicsForGrade(2), t => t.GeneratorId == ReadingStories.TopicId);
+    }
+}
+
+public class SentenceExerciseTests
+{
+    [Fact]
+    public void StolperwortIsInsertedIntoAnOtherwiseUnchangedSentence()
+    {
+        for (var level = Levels.Min; level <= Levels.Max; level++)
+            for (var seed = 0; seed < 100; seed++)
+                foreach (var q in SentenceGenerators.Stolperwoerter(level, seed).Questions)
+                {
+                    Assert.True(q.Inline);
+                    var rest = q.Options.ToList();
+                    rest.RemoveAt(rest.IndexOf(q.Answer));
+                    // Without the odd word the sentence's own words remain, starting with a capital letter.
+                    Assert.True(char.IsUpper(rest[0][0]), string.Join(' ', q.Options));
+                    Assert.NotEqual(0, q.Options.ToList().IndexOf(q.Answer));
+                }
+    }
+
+    [Fact]
+    public void LetterGapsKeepTheWordRecognisable()
+    {
+        var r = new Random(1);
+        foreach (var w in new[] { "Fahrrad", "Schneemann", "Brücke", "Straße", "Bus", "Eichhörnchen" })
+        {
+            var m = SentenceGenerators.Mask(w, r, 1);
+            Assert.Equal(w.Length, m.Length);
+            Assert.Contains('_', m);
+            Assert.True(m.Count(c => c != '_') >= w.Length / 2, m);
+        }
+    }
+
+    [Fact]
+    public void MultipleChoiceNeedsExactlyTheRightOptions()
+    {
+        var q = new Question { Kind = AnswerKind.Choice, Multiple = true, Options = ["Hund", "läuft", "Garten"], Answer = "Hund\nGarten" };
+        Assert.True(q.Check("Garten\nHund"));
+        Assert.False(q.Check("Hund"));
+        Assert.False(q.Check("Hund\nGarten\nläuft"));
+        Assert.False(q.Check(""));
     }
 }

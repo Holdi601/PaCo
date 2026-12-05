@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Zäit fir „{0}“ opgebraucht – Browser nei gestart, fir datt näischt am Hannergrond weiderleeft",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Übung geléist ({0} vu {1} richteg) – {2} Minutte méi",
  "Übung nicht geschafft ({0} von {1} richtig)": "Übung net gepackt ({0} vu {1} richteg)",
- "Erst Übungen lösen – Sperrbildschirm": "Éischt Übungen – Spärbildschierm"
+ "Erst Übungen lösen – Sperrbildschirm": "Éischt Übungen – Spärbildschierm",
+ "Gesperrte Website aufgerufen: {0}": "Gesperrt Websäit opgeruff: {0}",
+ "KI-Chatbot benutzt: {0}": "KI-Chatbot benotzt: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nei Regele konnten net gelies ginn – déi bis elo bleiwen aktiv, bis PaCo aktualiséiert ass."
 }

@@ -53,3 +53,28 @@ public class TimeGroupTests
         Assert.Null(TimeGroups.SecondsLeft(Learning, usage, elsewhere, day)); // learning time has no limit
     }
 }
+
+public sealed class WebReportTests
+{
+    [Theory]
+    [InlineData("tiktok.com", null, "tiktok.com", true)]
+    [InlineData("www.tiktok.com", null, "tiktok.com", true)]
+    [InlineData("nottiktok.com", null, "tiktok.com", false)]
+    [InlineData("m.tiktok.com", null, "*.tiktok.com", true)]
+    [InlineData("tiktok.com", null, "https://tiktok.com/*", true)]
+    [InlineData("example.com", "https://example.com/games/1", "example.com/games", true)]
+    [InlineData("example.com", "https://example.com/school", "example.com/games", false)]
+    [InlineData("example.com", null, "*", false)]
+    public void BlockEntryMatchesLikeTheBrowser(string host, string? url, string pattern, bool expected) =>
+        Assert.Equal(expected, TimeGroups.BlockEntryMatches(host, url, pattern));
+
+    [Fact]
+    public void KnownChatbotsAreFoundBySite()
+    {
+        Assert.Equal("chatgpt.com", AiChatbots.MatchSite("chatgpt.com"));
+        Assert.Equal("gemini.google.com", AiChatbots.MatchSite("gemini.google.com"));
+        Assert.Null(AiChatbots.MatchSite("google.com"));
+        Assert.Null(AiChatbots.MatchSite("anton.app"));
+        Assert.True(AiChatbots.IsApp("ChatGPT"));
+    }
+}

@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "A(z) „{0}” ideje lejárt – a böngésző újraindult, hogy semmi ne szóljon a háttérben",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Feladat megoldva ({1}-ből {0} helyes) – {2} perc plusz",
  "Übung nicht geschafft ({0} von {1} richtig)": "Feladat nem sikerült ({1}-ből {0} helyes)",
- "Erst Übungen lösen – Sperrbildschirm": "Előbb feladatok – zárolási képernyő"
+ "Erst Übungen lösen – Sperrbildschirm": "Előbb feladatok – zárolási képernyő",
+ "Gesperrte Website aufgerufen: {0}": "Blokkolt weboldal megnyitva: {0}",
+ "KI-Chatbot benutzt: {0}": "AI-chatbot használva: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Az új szabályok nem olvashatók – a jelenlegiek addig maradnak érvényben, amíg a PaCo frissítve nincs."
 }

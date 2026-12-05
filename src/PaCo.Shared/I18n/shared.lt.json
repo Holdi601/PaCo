@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Laikas „{0}“ baigėsi – naršyklė paleista iš naujo, kad niekas nebegrotų fone",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Pratimas išspręstas ({0} iš {1} teisingai) – {2} min. daugiau",
  "Übung nicht geschafft ({0} von {1} richtig)": "Pratimas neįveiktas ({0} iš {1} teisingai)",
- "Erst Übungen lösen – Sperrbildschirm": "Pirmiausia pratimai – užrakinimo ekranas"
+ "Erst Übungen lösen – Sperrbildschirm": "Pirmiausia pratimai – užrakinimo ekranas",
+ "Gesperrte Website aufgerufen: {0}": "Pabandyta atidaryti užblokuotą svetainę: {0}",
+ "KI-Chatbot benutzt: {0}": "Naudotas DI pokalbių robotas: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nepavyko perskaityti naujų taisyklių – iki kol „PaCo“ bus atnaujinta, lieka galioti ankstesnės."
 }

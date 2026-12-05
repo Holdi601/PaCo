@@ -451,6 +451,12 @@ public sealed class UsageDay : IFamilyScoped
 
     public string AppsJson { get; set; } = "{}";
 
+    /// <summary>JSON object website host → seconds in front (see <see cref="DayUsage.Sites"/>).</summary>
+    public string SitesJson { get; set; } = "{}";
+
+    public Dictionary<string, long> GetSites() =>
+        new(PaCoJson.Deserialize<Dictionary<string, long>>(string.IsNullOrEmpty(SitesJson) ? "{}" : SitesJson), StringComparer.OrdinalIgnoreCase);
+
     /// <summary>JSON object group id → foreground seconds (per-app/site limits and learning time).</summary>
     public string GroupsJson { get; set; } = "{}";
 
@@ -637,3 +643,37 @@ public sealed class AuthSession
 
     public byte[] Value { get; set; } = [];
 }
+
+/// <summary>
+/// A parent's phone with the PaCo parent app: gets the family's alarms as real push notifications over its own
+/// connection to this server (no Google/Firebase). Paired with a one-time code from the website, revocable.
+/// </summary>
+public sealed class ParentApp : IFamilyScoped
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+
+    public Guid FamilyId { get; set; }
+
+    /// <summary>Parent who created the pairing code.</summary>
+    public Guid UserId { get; set; }
+
+    [MaxLength(80)]
+    public string Name { get; set; } = "";
+
+    /// <summary>SHA-256 of the one-time pairing code (null once paired).</summary>
+    [MaxLength(64)]
+    public string? PairCodeHash { get; set; }
+
+    public DateTimeOffset? PairExpiresUtc { get; set; }
+
+    /// <summary>SHA-256 of the app's token (null until paired).</summary>
+    [MaxLength(64)]
+    public string? TokenHash { get; set; }
+
+    public DateTimeOffset CreatedUtc { get; set; } = DateTimeOffset.UtcNow;
+
+    public DateTimeOffset? LastSeenUtc { get; set; }
+
+    public bool Revoked { get; set; }
+}
+

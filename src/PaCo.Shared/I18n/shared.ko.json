@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "‘{0}’ 시간이 끝남 – 백그라운드에서 아무것도 재생되지 않도록 브라우저를 다시 시작함",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "연습 문제 해결({1}문제 중 {0}문제 정답) – {2}분 추가",
  "Übung nicht geschafft ({0} von {1} richtig)": "연습 문제 통과 못 함({1}문제 중 {0}문제 정답)",
- "Erst Übungen lösen – Sperrbildschirm": "먼저 연습 문제 – 잠금 화면"
+ "Erst Übungen lösen – Sperrbildschirm": "먼저 연습 문제 – 잠금 화면",
+ "Gesperrte Website aufgerufen: {0}": "차단된 웹사이트에 접속했습니다: {0}",
+ "KI-Chatbot benutzt: {0}": "AI 챗봇을 사용했습니다: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "새 규칙을 불러올 수 없었습니다. PaCo가 업데이트될 때까지 기존 규칙이 계속 적용됩니다."
 }

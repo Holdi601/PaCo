@@ -129,6 +129,27 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         var events = await db.DeviceEvents.Where(e => e.TimeUtc > since && serious.Contains(e.Kind)).OrderByDescending(e => e.TimeUtc).Take(5).ToListAsync();
         foreach (var e in events)
             list.Add(new Warning("warning", $"{Format.Ago(e.TimeUtc, Now)}: {e.Text()}", "/Devices/Index"));
+
+        // Report: attempts to open blocked sites/programs (and AI chatbots, if the parents want to know) per child.
+        var attempts = await db.DeviceEvents
+            .Where(e => e.TimeUtc > since && e.ChildId != null && (e.Kind == DeviceEventKind.SiteBlocked || e.Kind == DeviceEventKind.AiChatbot
+                || (e.Kind == DeviceEventKind.AppBlocked && e.Template == "Gesperrtes Programm beendet: {0}")))
+            .GroupBy(e => new { e.ChildId, e.Kind }).Select(g => new { g.Key.ChildId, g.Key.Kind, Count = g.Count() }).ToListAsync();
+        if (attempts.Count > 0)
+        {
+            var names = await db.Children.ToDictionaryAsync(c => c.Id, c => c.Name);
+            foreach (var g in attempts.GroupBy(a => a.ChildId!.Value).Where(g => names.ContainsKey(g.Key)))
+            {
+                var blocked = g.Where(a => a.Kind != DeviceEventKind.AiChatbot).Sum(a => a.Count);
+                var ai = g.Where(a => a.Kind == DeviceEventKind.AiChatbot).Sum(a => a.Count);
+                var text = blocked > 0 && ai > 0
+                    ? Ui.F("{0}: {1}× Gesperrtes aufgerufen und {2}× KI-Chatbots benutzt in den letzten 3 Tagen – siehe Bericht.", names[g.Key], blocked, ai)
+                    : blocked > 0
+                        ? Ui.F("{0}: {1}× Gesperrtes aufgerufen in den letzten 3 Tagen – siehe Bericht.", names[g.Key], blocked)
+                        : Ui.F("{0}: {1}× KI-Chatbots benutzt in den letzten 3 Tagen – siehe Bericht.", names[g.Key], ai);
+                list.Add(new Warning("info", text, $"/Children/Stats/{g.Key}#report"));
+            }
+        }
         return list;
     }
 }

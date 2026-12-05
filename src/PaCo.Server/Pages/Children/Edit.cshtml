@@ -150,19 +150,28 @@
             }
             else
             {
-                <p class="form-text mt-0">@T("Ist die Zeit aufgebraucht, kann das Kind auf dem Sperrbildschirm eine Übung lösen. Jede Übung ist neu erzeugt. Mit mindestens 80 % richtig bekommt es die eingestellten Minuten dazu. Keine Auswahl = keine Übungen.")</p>
+                <p class="form-text mt-0">@T("Ist die Zeit aufgebraucht, kann das Kind auf dem Sperrbildschirm eine Übung lösen. Jede Übung ist neu erzeugt. Hat es genug richtig (siehe „Geschafft ab“), bekommt es die eingestellten Minuten dazu. Keine Auswahl = keine Übungen.")</p>
                 <fieldset class="mb-3">
                     <legend class="form-label">@T("Themen")</legend>
                     @foreach (var subject in Model.PracticeCurriculum.Subjects)
                     {
-                        <div class="fw-semibold small mt-2">@subject.Name</div>
-                        @foreach (var t in subject.Areas.SelectMany(a => a.Topics).Where(t => t.GeneratorId is not null))
-                        {
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="PracticeTopics" value="@t.GeneratorId" id="pt-@t.Id" checked="@Model.PracticeTopics.Contains(t.GeneratorId!)" />
-                                <label class="form-check-label" for="pt-@t.Id">@t.Title <span class="text-muted small">(@F("Klasse {0}–{1}", t.FromGrade, t.ToGrade))</span></label>
-                            </div>
-                        }
+                        var usable = subject.Areas.Select(a => (Area: a, Topics: a.Topics.Where(t => t.GeneratorId is not null).ToList())).Where(a => a.Topics.Count > 0).ToList();
+                        if (usable.Count == 0) { continue; }
+                        var chosen = usable.SelectMany(a => a.Topics).Count(t => Model.PracticeTopics.Contains(t.GeneratorId!));
+                        <details class="mt-2" open="@(chosen > 0)">
+                            <summary class="fw-semibold">@subject.Name @if (chosen > 0) { <span class="badge text-bg-secondary ms-1">@chosen</span> }</summary>
+                            @foreach (var (area, topics) in usable)
+                            {
+                                <div class="small text-muted mt-2">@area.Name</div>
+                                @foreach (var t in topics)
+                                {
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" name="PracticeTopics" value="@t.GeneratorId" id="pt-@t.Id" checked="@Model.PracticeTopics.Contains(t.GeneratorId!)" />
+                                        <label class="form-check-label" for="pt-@t.Id">@t.Title <span class="text-muted small">(@F("Klasse {0}–{1}", t.FromGrade, t.ToGrade))</span></label>
+                                    </div>
+                                }
+                            }
+                        </details>
                     }
                 </fieldset>
                 <div class="row g-3 align-items-end">
@@ -177,6 +186,10 @@
                     <div class="col-6 col-md-3">
                         <label asp-for="PracticeBlocks" class="form-label">@T("Übungen pro Tag höchstens")</label>
                         <input asp-for="PracticeBlocks" class="form-control" type="number" min="1" max="20" inputmode="numeric" />
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <label asp-for="PracticePass" class="form-label">@T("Geschafft ab (% richtig)")</label>
+                        <input asp-for="PracticePass" class="form-control" type="number" min="50" max="100" step="5" inputmode="numeric" />
                     </div>
                     <div class="col-6 col-md-3">
                         <label asp-for="PracticeFirst" class="form-label">@T("Erst üben: Übungen vor der PC-Zeit (0 = aus)")</label>
@@ -217,6 +230,15 @@
             <div class="form-check form-switch mb-3">
                 <input asp-for="BlockOtherBrowsers" class="form-check-input" role="switch" />
                 <label asp-for="BlockOtherBrowsers" class="form-check-label">@T("Andere Browser sperren (Opera, Brave, Tor, …) – sonst könnten die Regeln umgangen werden")</label>
+            </div>
+            <div class="mb-3">
+                <label asp-for="AiChatbots" class="form-label">@T("KI-Chatbots (ChatGPT, Gemini, Copilot, Claude, Character.AI, …)")</label>
+                <select asp-for="AiChatbots" class="form-select" style="max-width: 32rem">
+                    <option value="@AiChatbotMode.Report">@T("Erlaubt – im Bericht anzeigen, wann welcher benutzt wurde")</option>
+                    <option value="@AiChatbotMode.Allow">@T("Erlaubt – nicht berichten")</option>
+                    <option value="@AiChatbotMode.Block">@T("Gesperrt (Websites, Apps und Copilot in Edge)")</option>
+                </select>
+                <div class="form-text">@T("KI-Chatbots können beim Lernen helfen, aber auch Inhaltsfilter umgehen und Hausaufgaben erledigen. Die Übungen auf dem Sperrbildschirm sind sicher: Solange er angezeigt wird, lässt sich am PC nichts anderes bedienen.")</div>
             </div>
 
             <fieldset class="mb-3">

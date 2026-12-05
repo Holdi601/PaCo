@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tijd voor ‘{0}’ op – browser opnieuw gestart zodat niets op de achtergrond doorspeelt",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Oefening opgelost ({0} van de {1} goed) – {2} minuten erbij",
  "Übung nicht geschafft ({0} von {1} richtig)": "Oefening niet gehaald ({0} van de {1} goed)",
- "Erst Übungen lösen – Sperrbildschirm": "Eerst oefeningen – vergrendelscherm"
+ "Erst Übungen lösen – Sperrbildschirm": "Eerst oefeningen – vergrendelscherm",
+ "Gesperrte Website aufgerufen: {0}": "Geblokkeerde website bezocht: {0}",
+ "KI-Chatbot benutzt: {0}": "AI-chatbot gebruikt: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nieuwe regels konden niet worden gelezen – de huidige regels blijven actief totdat PaCo is bijgewerkt."
 }

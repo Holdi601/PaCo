@@ -17,6 +17,37 @@ internal sealed class Enforcer : BackgroundService
     private static readonly int[] WarnAt = [300, 60];
     private static readonly TimeSpan AgentGrace = TimeSpan.FromSeconds(25);
     private static readonly TimeSpan LogoffCountdownAfterLogin = TimeSpan.FromSeconds(60);
+    /// <summary>
+    /// For the parents' report: the child opened a site the parents blocked (the browser shows its block page, the address
+    /// bar still the address) – once per site and 10 minutes; or used an AI chatbot while the parents want to know –
+    /// once per chatbot and day.
+    /// </summary>
+    private void ReportWebUse(ChildPolicy child, Track track, IReadOnlyList<string> forbidden, bool learning, DateOnly day)
+    {
+        string? host, url, process;
+        lock (_tracksGate)
+        {
+            if (Mono.Since(track.FocusAt) > TimeSpan.FromSeconds(20)) return;
+            (host, url, process) = (track.FocusHost, track.FocusUrl, track.FocusProcess);
+        }
+        if (track.ReportedDay != day)
+        {
+            track.ReportedDay = day;
+            track.Reported.Clear();
+        }
+        if (host is not null && !learning && forbidden.Any(p => TimeGroups.BlockEntryMatches(host, url, p)))
+        {
+            if (track.Reported.TryGetValue("b:" + host, out var at) && Mono.Since(at) < TimeSpan.FromMinutes(10)) return;
+            track.Reported["b:" + host] = Mono.Now;
+            lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.SiteBlocked, LocText.Of("Gesperrte Website aufgerufen: {0}", host), child.ChildId);
+            return;
+        }
+        if (child.Web.AiChatbots != AiChatbotMode.Report) return;
+        var bot = host is not null ? AiChatbots.MatchSite(host) : process is not null && AiChatbots.IsApp(process) ? process : null;
+        if (bot is not null && track.Reported.TryAdd("a:" + bot, Mono.Now))
+            lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.AiChatbot, LocText.Of("KI-Chatbot benutzt: {0}", bot), child.ChildId);
+    }
+
     private static readonly TimeSpan LogoffDelayAfterExpiry = TimeSpan.FromSeconds(4);
 
     private sealed class Track
@@ -26,6 +57,7 @@ internal sealed class Enforcer : BackgroundService
         public bool ExpiredDuringUse;
         public bool LockRequested;
         public TimeSpan LockRequestedAt = Mono.Never;
+        public bool LockResent;
         public bool Muted;
         public DateTimeOffset? LogoffAt;
         public double Fraction;
@@ -47,6 +79,9 @@ internal sealed class Enforcer : BackgroundService
         public DateOnly GroupWarnDay;
         public TimeSpan LastTabClose = Mono.Never;
         public string? FocusUrl;
+        /// <summary>Blocked sites / AI chatbots already reported (key → when), cleared every day.</summary>
+        public Dictionary<string, TimeSpan> Reported = [];
+        public DateOnly ReportedDay;
         /// <summary>Learning mode: time used up, but learning apps/sites (and the parents' aids) stay usable.</summary>
         public bool Learning;
         public bool BrowsersRestarted;
@@ -253,13 +288,17 @@ internal sealed class Enforcer : BackgroundService
                 await GroupNoticesAsync(s, child, track, eval, inUse, exhausted);
             }
             if (exhausted.Any(g => g.Sites.Count > 0) && s.Active && !s.Locked) RestartBrowsersFor(s, child, track, exhausted, eval.Day);
-            var web = exhausted.Count == 0 ? child.Web
-                : child.Web with { BlockedSites = child.Web.BlockedSites.Concat(exhausted.SelectMany(g => g.Sites)).Distinct(StringComparer.OrdinalIgnoreCase).ToList() };
+            // Sites the parents blocked for good (reported when opened) – plus AI chatbots if the parents chose so.
+            var forbidden = child.Web.AiChatbots == AiChatbotMode.Block
+                ? child.Web.BlockedSites.Concat(AiChatbots.Sites).Distinct(StringComparer.OrdinalIgnoreCase).ToList() : child.Web.BlockedSites;
+            var web = child.Web with { BlockedSites = exhausted.Count == 0 ? forbidden
+                : forbidden.Concat(exhausted.SelectMany(g => g.Sites)).Distinct(StringComparer.OrdinalIgnoreCase).ToList() };
             // Learning mode: only learning sites and the single pages/videos the parents allowed open in the browser.
             if (track.Learning) web = web with { AllowOnlySites = TimeGroups.LearningAllowList(child) };
             if (forceBrowser) LearningLinks.Sync(s.SessionId, child);
-            var blockedApps = exhausted.Count == 0 ? child.BlockedApps
-                : child.BlockedApps.Concat(exhausted.SelectMany(g => g.Apps)).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            var blockedApps = child.BlockedApps.Concat(exhausted.SelectMany(g => g.Apps))
+                .Concat(child.Web.AiChatbots == AiChatbotMode.Block ? AiChatbots.Apps : []).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            if (!child.Paused) ReportWebUse(child, track, forbidden, web.AllowOnlySites is not null, eval.Day);
 
             try
             {
@@ -453,6 +492,7 @@ internal sealed class Enforcer : BackgroundService
                 await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice });
                 track.LockRequested = true;
                 track.LockRequestedAt = Mono.Now;
+                track.LockResent = false;
                 track.LockLearning = learning + "|" + practice;
                 lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.Locked, EventText(eval.Reason, logoff: false), child.ChildId);
             }
@@ -462,6 +502,14 @@ internal sealed class Enforcer : BackgroundService
                 Log.Info($"{child.Name}: Sperrbildschirm aktualisiert (Lernen: {learning ?? "-"})");
                 await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice });
                 track.LockLearning = learning + "|" + practice;
+            }
+            else if (connected && track.LockRequested && agent?.LockShown != true && !track.LockResent && Mono.Since(track.LockRequestedAt) > LockResendAfter)
+            {
+                // Slow PC (e.g. right after signing in): ask once more before giving up – the first request may have
+                // arrived while the session program was still starting.
+                Log.Warn($"{child.Name}: Sperrbildschirm nach {LockResendAfter.TotalSeconds:0} s noch nicht bestätigt – sende erneut");
+                await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice });
+                track.LockResent = true;
             }
             else if (connected && track.LockRequested && agent?.LockShown != true && Mono.Since(track.LockRequestedAt) > LockConfirmTimeout)
             {
@@ -510,6 +558,7 @@ internal sealed class Enforcer : BackgroundService
         lock (_rt.Gate) _rt.State.AddEvent(failure ? DeviceEventKind.AgentFailure : DeviceEventKind.ForcedLogoff, message, child.ChildId);
         if (_agents.Get(s.SessionId)?.Connected == true)
             await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.Mute });
+        _agents.ExpectExit(s.SessionId); // its session program ends with the sign-out – that is no crash
         if (!Sessions.Logoff(s.SessionId))
             Log.Error($"WTSLogoffSession fehlgeschlagen: {System.Runtime.InteropServices.Marshal.GetLastWin32Error()}");
         track.LogoffAt = null;
@@ -567,7 +616,9 @@ internal sealed class Enforcer : BackgroundService
     }
 
     /// <summary>The agent must confirm the lock screen within this time, otherwise the child is signed out.</summary>
-    private static readonly TimeSpan LockConfirmTimeout = TimeSpan.FromSeconds(20);
+    // Old, slow laptops need well over 20 s to show the lock screen right after signing in (field report: sign-out loop).
+    private static readonly TimeSpan LockResendAfter = TimeSpan.FromSeconds(25);
+    private static readonly TimeSpan LockConfirmTimeout = TimeSpan.FromSeconds(90);
 
     private async Task WarnAsync(UserSession s, ChildPolicy child, Evaluation eval, Track track)
     {
@@ -627,10 +678,18 @@ internal sealed class Enforcer : BackgroundService
                         tr.CurrentAppAt = Mono.Now;
                     }
                 }
+                // Websites: the active time of the foreground browser goes to the site of its active tab.
+                (string? Host, string? Process) site = (null, null);
+                lock (_tracksGate)
+                    if (_tracks.TryGetValue(sessionId, out var st) && st.FocusHost is { Length: > 0 } fh && Mono.Since(st.FocusAt) < TimeSpan.FromSeconds(20))
+                        site = (fh.StartsWith("www.", StringComparison.Ordinal) ? fh[4..] : fh, st.FocusProcess);
                 lock (_rt.Gate)
                 {
                     var now = _rt.Now();
                     var usage = _rt.State.UsageFor(child.ChildId, FamilyClock.Day(now, FamilyClock.Resolve(policy.TimeZoneId)));
+                    if (site.Host is { } host && samples.FirstOrDefault(x => string.Equals(x.Process, site.Process, StringComparison.OrdinalIgnoreCase)) is { } browser
+                        && (usage.Sites.ContainsKey(host) || usage.Sites.Count < 300))
+                        usage.Sites[host] = usage.Sites.GetValueOrDefault(host) + Math.Clamp(browser.Seconds, 0, 10);
                     foreach (var sm in samples.Take(50))
                     {
                         var key = sm.Process.Length > 80 ? sm.Process[..80] : sm.Process;
@@ -865,8 +924,19 @@ internal sealed class Enforcer : BackgroundService
                 ? LocText.Of("Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu", correct, total, minutes)
                 : LocText.Of("Übung nicht geschafft ({0} von {1} richtig)", correct, total), child.ChildId);
             _rt.SaveIfNeeded(force: true);
+            var stars = new string('★', correct) + new string('☆', total - correct);
+            var levelUp = s.Adaptive && PaCo.Shared.Exercises.Levels.Next(track.PracticeLevel, correct, total) > track.PracticeLevel
+                ? " " + L.In(child.Language, "Neue Stufe: {0}!", PaCo.Shared.Exercises.Levels.Next(track.PracticeLevel, correct, total)) : "";
+            var streak = 0;
+            if (passed)
+            {
+                if (!_rt.State.PracticeStreaks.TryGetValue(child.ChildId, out var st)) _rt.State.PracticeStreaks[child.ChildId] = st = new PracticeStreak();
+                streak = st.Passed(day);
+            }
+            var streakText = streak >= 2 ? "  🔥 " + L.In(child.Language, "{0} Tage in Folge geübt!", streak) : "";
             text = minutes > 0
-                ? L.In(child.Language, "Super! {0} von {1} richtig – du bekommst {2} Minuten dazu.", correct, total, minutes)
+                ? stars + "  " + L.In(child.Language, "Super! {0} von {1} richtig – du bekommst {2} Minuten dazu.", correct, total, minutes) + levelUp + streakText
+                : passed ? stars + "  " + L.In(child.Language, "Super! {0} von {1} richtig.", correct, total) + levelUp + streakText
                 : L.In(child.Language, "{0} von {1} richtig – das reicht leider noch nicht. In 2 Minuten kannst du eine neue Übung versuchen.", correct, total);
             if (minutes == 0) track.PracticeRetryAt = Mono.Now + PaCo.Shared.Exercises.Practice.RetryWait;
         }
@@ -1096,7 +1166,7 @@ internal sealed class Enforcer : BackgroundService
                 rule.WindowStart is { } a && rule.WindowEnd is { } b
                     ? L.In(l, "{0}, heute darfst du von {1} bis {2} Uhr an den PC.", child.Name, a.ToString("t", culture), b.ToString("t", culture))
                     : L.In(l, "{0}, jetzt ist keine PC-Zeit.", child.Name)),
-            _ => (L.In(l, "Deine Bildschirmzeit ist aufgebraucht"), L.In(l, "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!", child.Name)),
+            _ => (L.In(l, "Deine PC-Zeit für heute ist vorbei"), L.In(l, "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!", child.Name)),
         };
     }
 

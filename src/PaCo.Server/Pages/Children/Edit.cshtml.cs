@@ -71,6 +71,10 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
     [BindProperty]
     public int PracticeBlocks { get; set; } = 3;
 
+    /// <summary>Share of correct answers needed for the extra minutes (50–100 %).</summary>
+    [BindProperty]
+    public int PracticePass { get; set; } = 80;
+
     /// <summary>Exercises before the day's PC time (0 = off).</summary>
     [BindProperty]
     public int PracticeFirst { get; set; }
@@ -164,6 +168,10 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
 
     [BindProperty]
     public bool BlockDevTools { get; set; }
+
+    /// <summary>AI chatbots: report (default), allow, block.</summary>
+    [BindProperty]
+    public AiChatbotMode? AiChatbots { get; set; }
 
     [BindProperty]
     public bool AlertsEnabled { get; set; }
@@ -313,6 +321,7 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
             BlockPrivateBrowsing = BlockPrivateBrowsing,
             // Older forms without the switch keep the saved value.
             BlockDevTools = ToolsForm ? BlockDevTools : child.GetWeb().BlockDevTools,
+            AiChatbots = AiChatbots is { } ai && Enum.IsDefined(ai) ? ai : child.GetWeb().AiChatbots,
         });
 
         child.SetAlerts(new AlertSettings
@@ -342,6 +351,7 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
                 Topics = valid, Adaptive = PracticeAdaptive, Level = Math.Clamp(PracticeLevel, 1, 10),
                 MinutesPerBlock = Math.Clamp(PracticeMinutes, 1, 120), BlocksPerDay = Math.Clamp(PracticeBlocks, 1, 20),
                 FirstBlocks = Math.Clamp(PracticeFirst, 0, Math.Clamp(PracticeBlocks, 1, 20)),
+                PassPercent = Math.Clamp(PracticePass, 50, 100),
             });
         }
         if (GroupsForm)
@@ -412,6 +422,7 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         PracticeMinutes = practice.MinutesPerBlock;
         PracticeBlocks = practice.BlocksPerDay;
         PracticeFirst = practice.FirstBlocks;
+        PracticePass = practice.PassPercent;
         LearningAfterExpiry = c.LearningAfterExpiry;
         LearningOutsideWindow = c.LearningOutsideWindow;
         LearningMinutesPerDay = c.LearningMinutesPerDay;
@@ -435,6 +446,7 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         YouTubeRestricted = web.YouTubeRestricted;
         BlockPrivateBrowsing = web.BlockPrivateBrowsing;
         BlockDevTools = web.BlockDevTools;
+        AiChatbots = web.AiChatbots;
         var alerts = c.GetAlerts();
         AlertsEnabled = alerts.Enabled;
         ScanWindowText = alerts.ScanWindowText;

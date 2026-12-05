@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Време за „{0}“ је истекло – прегледач поново покренут да ништа не свира у позадини",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Вежба решена ({0} од {1} тачно) – {2} минута више",
  "Übung nicht geschafft ({0} von {1} richtig)": "Вежба није успела ({0} од {1} тачно)",
- "Erst Übungen lösen – Sperrbildschirm": "Прво вежбе – закључани екран"
+ "Erst Übungen lösen – Sperrbildschirm": "Прво вежбе – закључани екран",
+ "Gesperrte Website aufgerufen: {0}": "Позван блокиран сајт: {0}",
+ "KI-Chatbot benutzt: {0}": "Коришћен АИ чет-бот: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Нова правила нису могла да се учитају – претходна остају активна док се PaCo не ажурира."
 }

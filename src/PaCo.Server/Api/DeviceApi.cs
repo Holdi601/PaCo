@@ -454,6 +454,14 @@ public static class DeviceApi
                 .Select(g => (Key: g.Key, Display: Trim(g.First().Value.DisplayName ?? "", 120), Seconds: Clamp(g.Sum(a => Clamp(a.Value.Seconds)))))
                 .OrderByDescending(a => a.Seconds).Take(MaxAppsPerDay)
                 .ToDictionary(a => a.Key, a => new AppUsage { DisplayName = a.Display, Seconds = a.Seconds }));
+            // Websites: per host, only growing within a day; bounded.
+            var sites = row.GetSites();
+            foreach (var (host, sec) in (r.Sites ?? new Dictionary<string, long>()).Where(kv => !string.IsNullOrWhiteSpace(kv.Key)).Take(300))
+            {
+                var h = Trim(new string(host.ToLowerInvariant().Where(ch => char.IsLetterOrDigit(ch) || ch is '.' or '-' or ':').ToArray()), 120);
+                if (h.Length > 0) sites[h] = Math.Max(sites.GetValueOrDefault(h), Clamp(sec));
+            }
+            row.SitesJson = PaCoJson.Serialize(sites.OrderByDescending(kv => kv.Value).Take(300).ToDictionary());
             // Group seconds only ever grow within a day as well.
             var groups = row.GetGroups();
             foreach (var (gid, sec) in r.Groups.Take(50))

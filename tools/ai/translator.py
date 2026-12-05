@@ -16,6 +16,7 @@ Every result is checked: same number of strings, placeholders like {0} kept, all
 import json
 import os
 import re
+import time
 import urllib.error
 import urllib.request
 
@@ -108,9 +109,9 @@ class Translator:
                    # Thinking models (Qwen3 …) are about 5× faster without the thinking phase – translation needs none.
                    "chat_template_kwargs": {"enable_thinking": False}}
         for attempt in range(2):
-            req = urllib.request.Request(url, data=json.dumps(request).encode(), headers=headers)
+            data = json.dumps(request).encode()
             try:
-                with urllib.request.urlopen(req, timeout=900) as r:
+                with open_waiting(lambda: urllib.request.Request(url, data=data, headers=headers), 900, "LLM-Server") as r:
                     content = json.load(r)["choices"][0]["message"]["content"] or ""
                 return parse_array(content)
             except urllib.error.HTTPError as e:
@@ -140,13 +141,33 @@ class Translator:
         prompt = self._prompt(texts, lang, context)
         body = json.dumps({"model": self.model, "stream": False, "options": {"temperature": 0.2},
                            "messages": [{"role": "user", "content": prompt}]}).encode()
-        req = urllib.request.Request(f"{self.ollama_url}/api/chat", data=body, headers={"Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(req, timeout=600) as r:
+            with open_waiting(lambda: urllib.request.Request(f"{self.ollama_url}/api/chat", data=body, headers={"Content-Type": "application/json"}),
+                              600, "Ollama") as r:
                 content = json.load(r)["message"]["content"]
         except OSError as e:
             raise TranslationError(f"Ollama nicht erreichbar ({self.ollama_url}): {e}")
         return parse_array(content)
+
+
+def open_waiting(make_request, timeout, name):
+    """Sends the request. While the server cannot be reached (VPN renewal, PC asleep …) it waits and tries again every
+    minute instead of failing – the work just continues when the connection is back. HTTP errors and answers that take
+    longer than the timeout still fail (urllib only wraps connection problems in URLError)."""
+    since = None
+    while True:
+        try:
+            r = urllib.request.urlopen(make_request(), timeout=timeout)
+            if since is not None:
+                print(f"    {name} wieder erreichbar (nach {int((time.time() - since) / 60)} Minuten)", flush=True)
+            return r
+        except urllib.error.HTTPError:
+            raise
+        except urllib.error.URLError as e:
+            if since is None:
+                since = time.time()
+                print(f"    {name} nicht erreichbar ({e.reason}) – warte, bis die Verbindung wieder da ist …", flush=True)
+            time.sleep(60)
 
 
 def parse_array(content):

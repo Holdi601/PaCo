@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Am do “{0}” ídithe – atosaíodh an brabhsálaí ionas nach seinnfidh aon rud sa chúlra",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Cleachtadh réitithe ({0} as {1} ceart) – {2} nóiméad breise",
  "Übung nicht geschafft ({0} von {1} richtig)": "Níor éirigh leis an gcleachtadh ({0} as {1} ceart)",
- "Erst Übungen lösen – Sperrbildschirm": "Cleachtaí ar dtús – scáileán glasála"
+ "Erst Übungen lösen – Sperrbildschirm": "Cleachtaí ar dtús – scáileán glasála",
+ "Gesperrte Website aufgerufen: {0}": "Láithreán gréasáin bloicthe rochtanta: {0}",
+ "KI-Chatbot benutzt: {0}": "Bot comhrá AI in úsáid: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Níorbh fhéidir na rialacha nua a léamh – fanann na cinn reatha gníomhach go dtí go ndéanfar PaCo a nuashonrú."
 }

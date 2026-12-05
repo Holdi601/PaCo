@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tempo per «{0}» esaurito – browser riavviato perché niente continui in sottofondo",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Esercizio risolto ({0} su {1} giuste) – {2} minuti in più",
  "Übung nicht geschafft ({0} von {1} richtig)": "Esercizio non superato ({0} su {1} giuste)",
- "Erst Übungen lösen – Sperrbildschirm": "Prima gli esercizi – schermata di blocco"
+ "Erst Übungen lösen – Sperrbildschirm": "Prima gli esercizi – schermata di blocco",
+ "Gesperrte Website aufgerufen: {0}": "Sito web bloccato visitato: {0}",
+ "KI-Chatbot benutzt: {0}": "Chatbot IA utilizzato: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Impossibile leggere le nuove regole – quelle attuali restano attive finché PaCo non viene aggiornato."
 }

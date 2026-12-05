@@ -76,6 +76,8 @@ internal static class BrowserPolicies
         if (web.YouTubeRestricted) key.SetValue("ForceYouTubeRestrict", 2, RegistryValueKind.DWord); // 2 = strict
         // Settings that would otherwise allow escaping the rules.
         if (web.BlockDevTools) key.SetValue("DeveloperToolsAvailability", 2, RegistryValueKind.DWord);
+        // AI chatbots blocked: also the Copilot sidebar in Edge (it does not go through the address bar).
+        if (edge && web.AiChatbots == AiChatbotMode.Block) key.SetValue("HubsSidebarEnabled", 0, RegistryValueKind.DWord);
 
         // Learning mode: everything blocked except the learning sites (an allow entry wins over the block list).
         var only = OnlySites(web);

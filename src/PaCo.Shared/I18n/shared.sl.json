@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Čas za »{0}« je potekel – brskalnik znova zagnan, da nič ne igra v ozadju",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Vaja rešena ({0} od {1} pravilno) – {2} minut več",
  "Übung nicht geschafft ({0} von {1} richtig)": "Vaja ni uspela ({0} od {1} pravilno)",
- "Erst Übungen lösen – Sperrbildschirm": "Najprej vaje – zaklenjeni zaslon"
+ "Erst Übungen lösen – Sperrbildschirm": "Najprej vaje – zaklenjeni zaslon",
+ "Gesperrte Website aufgerufen: {0}": "Dostop do blokirane spletne strani: {0}",
+ "KI-Chatbot benutzt: {0}": "Uporabljen AI klepetalni bot: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Novih pravil ni bilo mogoče prebrati – obstoječa pravila ostajajo veljavna, dokler se aplikacija PaCo ne posodobi."
 }

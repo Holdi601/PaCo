@@ -8,7 +8,7 @@ public static class MathGenerators
 {
     private const int Tasks = 6;
 
-    private static Exercise Sheet(string topic, int level, int seed, string title, string instruction, Func<Random, Question> one, int count = Tasks)
+    internal static Exercise Sheet(string topic, int level, int seed, string title, string instruction, Func<Random, Question> one, int count = Tasks)
     {
         var r = new Random(seed);
         var qs = new List<Question>();
@@ -55,7 +55,7 @@ public static class MathGenerators
 
     private static bool HasBorrow(int a, int b) => a % 10 < b % 10 || a / 10 % 10 < b / 10 % 10;
 
-    private static string Fmt(long n) => n.ToString("#,0", System.Globalization.CultureInfo.GetCultureInfo("de-DE"));
+    internal static string Fmt(long n) => n.ToString("#,0", System.Globalization.CultureInfo.GetCultureInfo("de-DE"));
 
     // ---------- Mal und geteilt ----------
     public const string MulDiv = "de.mathe.malgeteilt";

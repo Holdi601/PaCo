@@ -56,6 +56,19 @@ public static class LanguageGenerators
                 continue;
             }
             var kind = r.Pick(kinds);
+            if (level >= 4 && i % 2 == 1)
+            {
+                // Tap all words of the kind in the sentence (several can be right: the noun in the place phrase too).
+                var words = SentenceGenerators.Words(sentence);
+                var right = kind switch { "Nomen" => [n.Word, words[^1]], "Verb" => [verb], _ => new[] { adj } };
+                var plural = kind switch { "Nomen" => "Nomen", "Verb" => "Verben", _ => "Adjektive" };
+                qs.Add(new Question
+                {
+                    Prompt = $"Tippe alle {plural} an.", Kind = AnswerKind.Choice, Multiple = true, Inline = true, Options = words,
+                    Answer = Answers.Lines(right.Distinct()), Skill = kind.ToLowerInvariant() + "-alle",
+                });
+                continue;
+            }
             var answer = kind switch { "Nomen" => n.Word, "Verb" => verb, _ => adj };
             // Options only from article/adjective/noun/verb – the noun in the place phrase would be a second right answer.
             var opts = new[] { art, adj, n.Word, verb }.Where(o => o != answer).ToList();
@@ -170,8 +183,32 @@ public static class LanguageGenerators
         var r = new Random(seed);
         var qs = new List<Question>();
         var pool = Nouns.DistinctBy(n => n.Word).Where(n => Misspell(n.Word).Count() >= 2).ToList();
-        foreach (var n in r.PickDistinct(pool, 6))
+        var picked = r.PickDistinct(pool, 6);
+        for (var i = 0; i < picked.Count; i++)
+        {
+            var n = picked[i];
+            if (level >= 6 && i % 2 == 1)
+            {
+                // Several words, some right, some wrong: pick all that are written correctly.
+                var others = r.PickDistinct(pool, 3, [n]);
+                var right = new List<string> { n.Word };
+                var options = new List<string> { n.Word };
+                foreach (var o in others)
+                {
+                    if (r.Next(2) == 0) { right.Add(o.Word); options.Add(o.Word); }
+                    else options.Add(r.Pick(Misspell(o.Word).ToList()));
+                }
+                if (right.Count == options.Count) options[^1] = r.Pick(Misspell(others[^1].Word).ToList()); // at least one wrong
+                right.RemoveAll(w => !options.Contains(w));
+                qs.Add(new Question
+                {
+                    Prompt = "Welche Wörter sind richtig geschrieben? Wähle alle richtigen.", Kind = AnswerKind.Choice, Multiple = true,
+                    Options = r.Shuffled(options), Answer = Answers.Lines(right), Skill = "schreibung-alle",
+                });
+                continue;
+            }
             qs.Add(Gen.Choice(r, "Welches Wort ist richtig geschrieben?", n.Word, Misspell(n.Word), level <= 3 ? 3 : 4, "schreibung"));
+        }
         return new Exercise { TopicId = Spelling, Level = level, Seed = seed, Title = "Richtig schreiben", Instruction = "Finde das richtig geschriebene Wort.", Questions = qs };
     }
 

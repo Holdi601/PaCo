@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Čas pro „{0}“ vypršel – prohlížeč restartován, aby nic nehrálo na pozadí",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Cvičení vyřešeno ({0} z {1} správně) – {2} minut navíc",
  "Übung nicht geschafft ({0} von {1} richtig)": "Cvičení nezvládnuto ({0} z {1} správně)",
- "Erst Übungen lösen – Sperrbildschirm": "Nejdřív cvičení – zamykací obrazovka"
+ "Erst Übungen lösen – Sperrbildschirm": "Nejdřív cvičení – zamykací obrazovka",
+ "Gesperrte Website aufgerufen: {0}": "Byla otevřena blokovaná webová stránka: {0}",
+ "KI-Chatbot benutzt: {0}": "Byl použit AI chatbot: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nová pravidla se nepodařilo načíst – stávající zůstávají aktivní, dokud nebude aktualizována aplikace PaCo."
 }

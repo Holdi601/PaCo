@@ -40,6 +40,44 @@ jobs:
             --title "PaCo $GITHUB_REF_NAME" \
             --notes "Windows-Client $GITHUB_REF_NAME. Installation/Update über die eigene PaCo-Weboberfläche (Verwaltung → Auf GitHub nach Updates suchen)."
 
+  # Android parent app: PaCo-Eltern.apk as release asset (the website links to releases/latest/download/PaCo-Eltern.apk).
+  # Needs the repository secrets PACO_APK_KEYSTORE_B64 (base64 of the .jks), PACO_APK_KEYSTORE_PASSWORD,
+  # PACO_APK_KEY_ALIAS and PACO_APK_KEY_PASSWORD – always the same key, otherwise Android refuses the update.
+  android:
+    needs: release
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+      - name: APK bauen und anhängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_B64: ${{ secrets.PACO_APK_KEYSTORE_B64 }}
+          PACO_APK_KEYSTORE_PASSWORD: ${{ secrets.PACO_APK_KEYSTORE_PASSWORD }}
+          PACO_APK_KEY_ALIAS: ${{ secrets.PACO_APK_KEY_ALIAS }}
+          PACO_APK_KEY_PASSWORD: ${{ secrets.PACO_APK_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::warning::Kein APK-Signaturschlüssel hinterlegt (Secret PACO_APK_KEYSTORE_B64) – PaCo-Eltern.apk wird übersprungen."
+            exit 0
+          fi
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/paco.jks"
+          export PACO_APK_KEYSTORE="$RUNNER_TEMP/paco.jks"
+          V="${GITHUB_REF_NAME#v}"
+          IFS=. read -r MA MI PA <<< "$V"
+          export PACO_VERSION="$V" PACO_VERSION_CODE=$((MA * 10000 + MI * 100 + PA))
+          gradle -p android :parent:assembleRelease --no-daemon
+          cp android/parent/build/outputs/apk/release/parent-release.apk PaCo-Eltern.apk
+          sha256sum PaCo-Eltern.apk > PaCo-Eltern.apk.sha256
+          rm -f "$RUNNER_TEMP/paco.jks"
+          gh release upload "$GITHUB_REF_NAME" PaCo-Eltern.apk PaCo-Eltern.apk.sha256 --clobber
+
   # Ready-made server image for amd64 and arm64: ghcr.io/<owner>/paco-server:<version> and :latest
   # (used by deploy/easy – no building on the parents' machine).
   image:

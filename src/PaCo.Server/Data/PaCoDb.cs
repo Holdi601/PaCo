@@ -49,6 +49,8 @@ public sealed class PaCoDb(DbContextOptions<PaCoDb> options, IFamilyContext? fam
 
     public DbSet<DiagnosticsEntity> Diagnostics => Set<DiagnosticsEntity>();
 
+    public DbSet<ParentApp> ParentApps => Set<ParentApp>();
+
     protected override void ConfigureConventions(ModelConfigurationBuilder builder)
     {
         // SQLite cannot compare/order DateTimeOffset; store as sortable binary (all values are UTC).
@@ -100,6 +102,9 @@ public sealed class PaCoDb(DbContextOptions<PaCoDb> options, IFamilyContext? fam
         b.Entity<DeviceIpEntity>().HasIndex(i => new { i.DeviceId, i.LastSeenUtc });
 
         b.Entity<DiagnosticsEntity>().HasOne<Device>().WithMany().HasForeignKey(d => d.DeviceId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<ParentApp>().HasOne<Family>().WithMany().HasForeignKey(p => p.FamilyId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<ParentApp>().HasIndex(p => p.TokenHash);
+        b.Entity<ParentApp>().HasIndex(p => p.PairCodeHash);
 
         // Tenant isolation for every family-scoped entity.
         foreach (var type in b.Model.GetEntityTypes().Where(t => typeof(IFamilyScoped).IsAssignableFrom(t.ClrType)))

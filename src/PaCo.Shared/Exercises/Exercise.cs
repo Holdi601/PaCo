@@ -23,8 +23,14 @@ public sealed record Question
     /// <summary>Answer options for <see cref="AnswerKind.Choice"/> (already shuffled).</summary>
     public IReadOnlyList<string> Options { get; init; } = [];
 
-    /// <summary>The correct answer (for a choice: the option text).</summary>
+    /// <summary>The correct answer (for a choice: the option text; with <see cref="Multiple"/> the right options, one per line).</summary>
     public string Answer { get; init; } = "";
+
+    /// <summary>Choice: several options can be right – all right ones have to be picked (and no wrong one).</summary>
+    public bool Multiple { get; init; }
+
+    /// <summary>Choice: the options are the words of a sentence in their order – shown in a row to tap, not as a list.</summary>
+    public bool Inline { get; init; }
 
     /// <summary>What the question checks (for the statistics: "wer", "farbe", "reihenfolge", "warum", …).</summary>
     public string Skill { get; init; } = "";
@@ -62,19 +68,42 @@ public static class Answers
         if (a.Length == 0) return false;
         return q.Kind switch
         {
+            AnswerKind.Choice when q.Multiple => SetOf(a).SetEquals(SetOf(q.Answer)),
             AnswerKind.Choice => string.Equals(a, q.Answer, StringComparison.Ordinal),
-            AnswerKind.Number => ParseNumber(a) is { } n && ParseNumber(q.Answer) is { } expected && n == expected,
+            AnswerKind.Number => ParseNumber(q.Answer) is { } expected && ParseNumbers(a).Contains(expected),
             AnswerKind.Time => ParseTime(a) is { } t && t == ParseTime(q.Answer),
             _ => string.Equals(Normalize(a), Normalize(q.Answer), StringComparison.Ordinal),
         };
     }
 
-    public static decimal? ParseNumber(string s)
+    /// <summary>Picked options of a <see cref="Question.Multiple"/> question: one per line, order does not matter.</summary>
+    public static HashSet<string> SetOf(string lines) =>
+        lines.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet(StringComparer.Ordinal);
+
+    public static string Lines(IEnumerable<string> options) => string.Join("\n", options);
+
+    /// <summary>The number as written in an answer (generated answers: German format, fractions as "3/4").</summary>
+    public static decimal? ParseNumber(string s) => ParseNumbers(s).Select(d => (decimal?)d).LastOrDefault();
+
+    /// <summary>
+    /// Every way the input can be read: "3,5" and "3.5" (decimal point), "1.000" = 1000 (German thousands) or 1.0,
+    /// "3/4" and "-3/4" (fractions), "−5" (typographic minus). A comma is always the decimal comma.
+    /// </summary>
+    public static IEnumerable<decimal> ParseNumbers(string s)
     {
-        var t = s.Replace("€", "").Replace("ct", "").Replace(" ", "").Replace(".", ",").Trim();
-        // "1.000" (thousands) would become "1,000" – a German number never has three decimals here, so treat it as 1000.
-        if (t.Count(c => c == ',') == 1 && t.Length - t.IndexOf(',') == 4 && !s.Contains('€')) t = t.Replace(",", "");
-        return decimal.TryParse(t, NumberStyles.Number, CultureInfo.GetCultureInfo("de-DE"), out var d) ? d : null;
+        var de = CultureInfo.GetCultureInfo("de-DE");
+        var t = s.Replace("€", "").Replace("ct", "").Replace(" ", "").Replace("−", "-").Trim();
+        var slash = t.IndexOf('/');
+        if (slash > 0)
+        {
+            if (ParseNumber(t[..slash]) is { } n && ParseNumber(t[(slash + 1)..]) is { } d && d != 0) yield return n / d;
+            yield break;
+        }
+        if (!t.Contains(',') && t.Count(c => c == '.') == 1 && t.Length - t.IndexOf('.') == 4 && !s.Contains('€')
+            && decimal.TryParse(t.Replace(".", ""), NumberStyles.Number, de, out var thousands))
+            yield return thousands;
+        if (t.Count(c => c == '.') + t.Count(c => c == ',') <= 1 && decimal.TryParse(t.Replace(".", ","), NumberStyles.Number, de, out var value))
+            yield return value;
     }
 
     public static int? ParseTime(string s)
@@ -85,7 +114,8 @@ public static class Answers
         return h is >= 0 and < 24 && m is >= 0 and < 60 ? h * 60 + m : null;
     }
 
-    private static string Normalize(string s) => string.Join(' ', s.Trim().ToLowerInvariant().Split(' ', StringSplitOptions.RemoveEmptyEntries));
+    private static string Normalize(string s) =>
+        string.Join(' ', s.Trim().ToLowerInvariant().Replace(" /", "/").Replace("/ ", "/").Replace('−', '-').Split(' ', StringSplitOptions.RemoveEmptyEntries));
 }
 
 /// <summary>Difficulty 1–10. Parents set a level, or it adapts: ≥ 80 % correct → one up, &lt; 50 % → one down.</summary>

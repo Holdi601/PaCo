@@ -34,6 +34,9 @@ internal sealed class ClientState
     /// <summary>Current level per child and exercise topic ("childId|topic"), when the level adapts.</summary>
     public Dictionary<string, int> PracticeLevels { get; set; } = [];
 
+    /// <summary>Practice streak per child: last day with a passed block and how many days in a row up to it.</summary>
+    public Dictionary<Guid, PracticeStreak> PracticeStreaks { get; set; } = [];
+
     /// <summary>Exercises from the translated exercise bank already tried here (ids) – the next block takes another one.</summary>
     public List<string> PracticeBankUsed { get; set; } = [];
 
@@ -143,5 +146,22 @@ internal sealed class PolicyStore(DeviceSecrets device)
         if (persist) SecureStore.WriteAtomic(Paths.PolicyFile, PaCoJson.SerializeToUtf8(env));
         if (changed) Changed?.Invoke();
         return changed;
+    }
+}
+
+/// <summary>Days in a row with at least one passed exercise block (shown to the child as a little reward).</summary>
+public sealed class PracticeStreak
+{
+    public DateOnly LastDay { get; set; }
+
+    public int Days { get; set; }
+
+    /// <summary>Counts a passed block on <paramref name="day"/>; returns the streak length.</summary>
+    public int Passed(DateOnly day)
+    {
+        if (LastDay == day) return Days;
+        Days = LastDay == day.AddDays(-1) ? Days + 1 : 1;
+        LastDay = day;
+        return Days;
     }
 }
