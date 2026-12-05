@@ -1,0 +1,60 @@
+# PaCo for the child's Android phone
+
+.NET for Android (`net10.0-android`), so time rules, unlock codes, signed policies, alarm keywords and all exercises
+come from `PaCo.Shared` – the same code as on the Windows PCs. The phone is just another device of the family on the
+same server API (`/api/device/*`): pairing code from the website, signed policy, usage reports, events.
+
+## Why device owner
+
+PaCo runs as **device owner** (Android Enterprise "fully managed device", without Google's management server). Only
+this mode lets an app reliably:
+
+- prevent its own uninstallation, factory reset, safe mode, new users and changes of date/time,
+- pause apps (`setPackagesSuspended`) when time is up or an app is blocked,
+- grant itself the permissions it needs (location, phone) and set an always-on VPN for the web filter,
+- configure browsers (Chrome managed configuration: SafeSearch, no incognito, no own secure DNS).
+
+Setup (once), both started on the PaCo website under "Geräte" → "Handy des Kindes hinzufügen":
+
+- **QR code** (recommended, after a factory reset): tap the welcome screen six times, scan the code. Android downloads
+  `PaCo-Kind.apk` from the family's own server (`/download/paco-kind.apk`, checked against the SHA-256 in the code),
+  asks PaCo for the mode (`ProvisioningModeActivity`: fully managed) and hands over server, one-time pairing code and
+  child (`PROVISIONING_ADMIN_EXTRAS_BUNDLE`). PaCo then connects and assigns itself without anyone typing.
+- **USB** (no reset): the website hands out `PaCo-Handy-USB.ps1` (= `tools/android/setup-child-phone.ps1` with server
+  and code filled in): installs PaCo, grants usage access, opens PaCo with server and code, then `dpm
+  set-device-owner`. Android requires that no account (Google …) is on the phone at that moment.
+
+Removing the phone on the website lifts every restriction and gives up the device-owner role (`Owner.Release`), so
+PaCo can then be uninstalled like any app.
+
+## Apps need the parents' approval
+
+The apps on the phone at setup are allowed. Every app installed later (Play Store or any other store) is paused at
+once (`PACKAGE_ADDED`) and the parents get a push message; they allow or block it on the website ("Handy-Apps" on
+the child's rules page). The signed rules carry the allowed packages (`AllowedPhoneApps`); everything else with an
+icon stays paused – except the always-reachable apps below. APK files from other sources cannot be installed at all
+(`DISALLOW_INSTALL_UNKNOWN_SOURCES`). Optional per child: allow new store apps automatically (notice only).
+
+## Location
+
+Phones report their position **every minute** (mode "Dauerhaft", the default for phones; "Jetzt orten" and "Aus" as
+on the PCs). Location stays switched on (`DISALLOW_CONFIG_LOCATION`); the website's map thins the points.
+
+## Always reachable in an emergency (non-negotiable)
+
+However limited the phone is, the child can **always** reach help:
+
+- the phone app (dialer) and the SMS app are never paused; emergency numbers work in every state,
+- the parents' **emergency contacts** (website: child → "Im Notfall immer erreichbar") are on the PaCo lock screen
+  as call and SMS buttons,
+- incoming calls are never blocked.
+
+## Milestones
+
+1. **Foundation** (done): device owner + protections, QR and USB setup, pairing and sync, time counting from app
+   usage, time rules, pausing all apps except the always-allowed ones when time is up, lock screen with time left,
+   unlock codes and emergency contacts, location every minute, new apps wait for the parents' approval.
+2. **Apps**: time groups (e.g. games 1 h), per-app limits.
+3. **Web filter**: local DNS filter as always-on VPN (blocked sites, adult content via a family DNS resolver,
+   SafeSearch), Chrome managed configuration.
+4. **Alarms and exercises**: keyword alarms from notifications (chats), exercises on the phone for extra time.

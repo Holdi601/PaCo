@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Ensin tehtävät – lukitusnäyttö",
  "Gesperrte Website aufgerufen: {0}": "Estetty verkkosivusto avattu: {0}",
  "KI-Chatbot benutzt: {0}": "Tekoälykeskustelubotti käytössä: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Uusia sääntöjä ei voitu ladata – vanhat säännöt ovat edelleen voimassa, kunnes PaCo on päivitetty."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Uusia sääntöjä ei voitu ladata – vanhat säännöt ovat edelleen voimassa, kunnes PaCo on päivitetty.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Puhelimen käyttöajan ulkopuolella – lukitusnäyttö",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Puhelimen kello poikkesi palvelinaikaa {0} minuuttia – korjattu."
 }

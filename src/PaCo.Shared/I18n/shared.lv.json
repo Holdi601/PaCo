@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Vispirms uzdevumi – bloķēšanas ekrāns",
  "Gesperrte Website aufgerufen: {0}": "Apmeklēta bloķētā vietne: {0}",
  "KI-Chatbot benutzt: {0}": "Izmantots AI čatbots: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Jaunos noteikumus nevarēja ielādēt – līdz brīdim, kad PaCo tiks atjaunināts, paliks aktīvi iepriekšējie."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Jaunos noteikumus nevarēja ielādēt – līdz brīdim, kad PaCo tiks atjaunināts, paliks aktīvi iepriekšējie.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Ārpus telefona lietošanas laika – bloķēšanas ekrāns",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefona pulkstenis atšķīrās no servera laika par {0} minūtēm – izlabots."
 }

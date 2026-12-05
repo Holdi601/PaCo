@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Elteren</string>
+    <string name="pair_title">Mat ärem PaCo-Server verbannen</string>
+    <string name="pair_hint">Op der PaCo-Websäit „Handy-Benotzerinformatiounen“ opmaachen, „Handy verbannen“ drécken an de QR-Code mat der Kamera scannen – oder hei d\'Server-Adress an de Code aginn.</string>
+    <string name="server_url">Server-Adress (https://…)</string>
+    <string name="pair_code">Code (z. B. K7QX-M2PA)</string>
+    <string name="pin_new">Nei App-PIN (mindestens 6 Ziffern)</string>
+    <string name="pin_repeat">App-PIN widderhuelen</string>
+    <string name="pin_explain">D’App-PIN schützt PaCo och virun engem, deen den Entsperrcode vum Handy kennt. Benotzt w.e.g. net d’Handy-PIN.</string>
+    <string name="connect">Verbannen</string>
+    <string name="connecting">Verbinden …</string>
+    <string name="pin_too_short">D\'PIN brauch mindestens 6 Zifferen.</string>
+    <string name="pin_mismatch">Déi zwee PIN-Code sinn net d\'selwecht.</string>
+    <string name="pin_trivial">Dës PIN ass ze liicht ze radde (z. B. 123456 oder 111111).</string>
+    <string name="pair_failed">Verbindung feelgeschloen: %1$s</string>
+    <string name="pair_code_invalid">De Code ass falsch, scho benotzt oder ofgelaf. Bitte generéiert op der Websäit en neien.</string>
+    <string name="locked_title">PaCo ass gespaart</string>
+    <string name="enter_pin">App-PIN</string>
+    <string name="unlock">Entspären</string>
+    <string name="use_fingerprint">Mat Fangerofdrock / Gesiicht</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Falsch PIN. Nach %1$d Versuche setzt sech d\'App zréck.</item>
+        <item quantity="one">Falsch PIN. Nach %1$d Versuch, da setzt sech d\'App zréck.</item>
+    </plurals>
+    <string name="wait_seconds">Ze vill falsch Versich – waart w.e.g. %1$d Sekonnen.</string>
+    <string name="wiped">D\'App gouf no ze ville falsche PINs zréckgesat. Bitte iwwer d\'PaCo-Websäit nei verbannen.</string>
+    <string name="biometric_title">PaCo entspären</string>
+    <string name="biometric_cancel">App-PIN benotzen</string>
+    <string name="biometric_changed">Op dësem Telefon gouf e Fangerofdrock oder e Gesiicht derbäigesat. Fir d\'Sécherheet gitt w.e.g. eng Kéier d\'App-PIN an.</string>
+    <string name="biometric_offer">Och mam Fangerofdrock oder Gesiicht entspären? (Nëmmen sécher Biometrie, ni d\'Handy-PIN.)</string>
+    <string name="yes">Jo</string>
+    <string name="no">Nee</string>
+    <string name="channel_alarm">Alarmen</string>
+    <string name="channel_info">Informatiounen</string>
+    <string name="channel_service">Verbindung</string>
+    <string name="service_text">Mat %1$s verbonnen – Alarme kommen direkt un.</string>
+    <string name="service_offline">Keng Verbindung zum Server – probéiert weider.</string>
+    <string name="public_alarm">PaCo: neie Alarm</string>
+    <string name="removed">Dëst Handy gouf op der PaCo-Websäit ewechgeholl. Bitte verbënnt et nei, fir Alarmen ze kréien.</string>
+    <string name="battery_hint">Fir datt Alarme ëmmer ukommen, erlaab PaCo, ouni Akkueeschränkung am Hannergrond ze lafen.</string>
+    <string name="open_settings">Astellungen opmaachen</string>
+</resources>

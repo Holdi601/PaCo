@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Fyrst æfingar – lásskjár",
  "Gesperrte Website aufgerufen: {0}": "Vefsíða í banni hefur verið opnuð: {0}",
  "KI-Chatbot benutzt: {0}": "AI-spjallbotur notaður: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nýjar reglurnar gátu ekki verið lesnar – núverandi reglur eru áfram virkar þar til PaCo er uppfært."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nýjar reglurnar gátu ekki verið lesnar – núverandi reglur eru áfram virkar þar til PaCo er uppfært.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Út fyrir tíma í síma – Lásaskjár",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Klukka símans var {0} mínútur frá klukku netþjónsins – leiðrétt."
 }

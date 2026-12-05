@@ -41,14 +41,16 @@ block other browsers
 searches, window titles and chats are detected **locally**. Only the hit with a short snippet is reported,
 **immediately as push to mobile** via the **PaCo parent app for Android** (straight from your own server, no Google services; its own app PIN so a child who knows the phone code cannot open it) or alternatively a self-hosted [ntfy](https://ntfy.sh). For suicide keywords, the
 child sees a help offer.
-- **Screenshot on demand**: encrypted storage, visible only to your own family, deleted after 7 days.
+- **Screenshot on demand**: encrypted storage, visible only to your own family, deleted after 7 days by default.
 The child is optionally informed.
 - **Family**: Parents invite additional parents into their family.
 - **Security check** of the child's PC (during setup and daily): standard account, admin password, UAC,
 virus protection, firewall, SmartScreen, guest account, auto-login. Where possible with automatic correction.
 - **Auto-update** of PCs on demand. Updates come only via your own server and are signed.
 - **Location** per device (on request / every 15 minutes) via Windows location service, with map
-(OpenStreetMap) and IP history. Works also at the login screen, e.g. in case of theft. Storage for 30 days.
+(OpenStreetMap) and IP history. Works also at the login screen, e.g. in case of theft. Storage for 30 days by default.
+- **Kept as long as the family wishes** (Family → Privacy): location history, screenshots, alarms, device log and
+  usage statistics are deleted automatically after any number of days – or kept forever.
 
 - **39 languages**: all EU official languages, further European languages (incl. Norwegian, Icelandic, Ukrainian,
 Turkish, Serbian) as well as Chinese (simplified and traditional/Taiwan), Japanese and Korean. Each

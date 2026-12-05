@@ -1,4 +1,5 @@
 [
+ "Außerhalb der Handyzeit – Sperrbildschirm",
  "Außerhalb der PC-Zeit – Sperrbildschirm",
  "Außerhalb der PC-Zeit – abgemeldet.",
  "Bildschirmzeit aufgebraucht – Sperrbildschirm",
@@ -51,6 +52,7 @@
  "Sperrbildschirm konnte nicht angezeigt werden – Kind wurde abgemeldet.",
  "Standardkonten bekommen keine Admin-Passwortabfrage (sicherste Einstellung).",
  "Suizid & Selbstverletzung",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.",
  "Update abgelehnt: {0}",
  "Update auf Version {0} wird installiert.",
  "Update {0} verworfen: Prüfsumme stimmt nicht.",

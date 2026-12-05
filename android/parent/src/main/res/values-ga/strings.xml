@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Tuismitheoirí</string>
+    <string name="pair_title">Nasc le do freastalaí PaCo</string>
+    <string name="pair_hint">Oscailt “Fógraí Gutháin” ar an suíomh Gréasáin PaCo, brúigh “Nascadh le Guthán”, agus scan an cód QR leis an gceamara – nó iontráil seoladh an fhreastalaí agus an cód anseo.</string>
+    <string name="server_url">Seoladh freastalaí (https://…)</string>
+    <string name="pair_code">Cód (m.sh. K7QX-M2PA)</string>
+    <string name="pin_new">Uaschordh nua (6 dhigit ar a laghad)</string>
+    <string name="pin_repeat">Athfhill an PIN na hAipe</string>
+    <string name="pin_explain">Cosnaíonn PIN an aip PaCo fiú ó dhuine a bhfuil cód díghlasála an ghutháin ar eolas aige. Ná húsáid PIN an ghutháin, le do thoil.</string>
+    <string name="connect">Nasc</string>
+    <string name="connecting">Ag nascadh …</string>
+    <string name="pin_too_short">Caithfidh an PIN 6 dhigit ar a laghad.</string>
+    <string name="pin_mismatch">Níl an dá PIN mar an gcéanna.</string>
+    <string name="pin_trivial">Tá an PIN seo ró-éasca a thuar (m.sh. 123456 nó 111111).</string>
+    <string name="pair_failed">Teanga theip: %1$s</string>
+    <string name="pair_code_invalid">Tá an cód mícheart, in úsáid cheana féin, nó éagtha. Cruthaigh ceann nua ar an suíomh gréasáin le do thoil.</string>
+    <string name="locked_title">Tá PaCo bloicithe</string>
+    <string name="enter_pin">PIN an Aip</string>
+    <string name="unlock">Díghlasáil</string>
+    <string name="use_fingerprint">Le méarloirg / aghaidh</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN mícheart. %1$d iarracht fágtha, ansin athshocraíonn an aip.</item>
+        <item quantity="two">PIN mícheart. %1$d iarracht eile fágtha, ansin athshocraíonn an aip.</item>
+        <item quantity="few">PIN mícheart. %1$d iarracht fágtha, ansin athshocraíonn an aip.</item>
+        <item quantity="many">PIN mícheart. %1$d iarracht fágtha, ansin athshocraíonn an aip.</item>
+        <item quantity="one">PIN mícheart. %1$d iarracht eile fágtha, ansin athshocraíonn an aip.</item>
+    </plurals>
+    <string name="wait_seconds">An iarracht mhícheart ró-gharbh – fan %1$d soicind, le do thoil.</string>
+    <string name="wiped">Athshocraíodh an aip tar éis rófhormhór PINní míchearta. Ceangail arís tríd an suíomh Gréasáin PaCo, le do thoil.</string>
+    <string name="biometric_title">Díghlasáil PaCo</string>
+    <string name="biometric_cancel">Úsáid PIN an aip</string>
+    <string name="biometric_changed">Cuireadh méarloirg nó aghaidh leis an bhfón seo. Chun sábháilteacht a chinntiú, cuir isteach PIN na feidhmechláire uair amháin.</string>
+    <string name="biometric_offer">An bhfuil tú ag iarraidh an gléas a dhíghlasáil le méarloirg nó aghaidh freisin? (Bitiméadracht shlán amháin, ní PIN an ghutháin riamh.)</string>
+    <string name="yes">Sea</string>
+    <string name="no">Ní hea</string>
+    <string name="channel_alarm">Aláraim</string>
+    <string name="channel_info">Eolas</string>
+    <string name="channel_service">Nasc</string>
+    <string name="service_text">Nascithe le %1$s – tagann aláraim láithreach.</string>
+    <string name="service_offline">Níl aon nasc leis an bhfreastalaí – déan iarracht arís.</string>
+    <string name="public_alarm">PaCo: Aláram nua</string>
+    <string name="removed">Bhí an ghuthán seo bainte de shuíomh Gréasáin PaCo. Ceangail arís le do thoil chun aláraim a fháil.</string>
+    <string name="battery_hint">Chun a chinntiú go sroicheann aláraim i gcónaí, cead do PaCo rith sa chúlra gan srian ceallraí.</string>
+    <string name="open_settings">Oscail na socruithe</string>
+</resources>

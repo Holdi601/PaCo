@@ -11,6 +11,12 @@
         </div>
     </div>
     <div class="d-flex gap-2">
+        @if (Model.PhoneAppsPending is { } pendingApps)
+        {
+            <a asp-page="./PhoneApps" asp-route-id="@Model.Id" class="btn btn-sm @(pendingApps > 0 ? "btn-warning" : "btn-outline-secondary")">
+                <span class="ico ico-phone" aria-hidden="true"></span>@T("Handy-Apps")@if (pendingApps > 0) { <span class="badge text-bg-light ms-1">@F("{0} neu", pendingApps)</span> }
+            </a>
+        }
         <a asp-page="./Stats" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-sm"><span class="ico ico-chart" aria-hidden="true"></span>@T("Statistik")</a>
         <a asp-page="/Dashboard" class="btn btn-outline-secondary btn-sm"><span class="ico ico-back" aria-hidden="true"></span>@T("Übersicht")</a>
     </div>
@@ -389,6 +395,17 @@
                     <button type="submit" class="btn btn-sm btn-outline-primary" name="AddGroupPreset" value="@p.Id"><span class="ico ico-plus" aria-hidden="true"></span>@T(p.Name)</button>
                 }
             </div>
+        </div>
+    </section>
+
+    <section class="card mb-3" aria-labelledby="sec-emergency">
+        <div class="card-header" id="sec-emergency"><span class="head-ico" aria-hidden="true"><span class="ico ico-phone" aria-hidden="true"></span></span>@T("Im Notfall immer erreichbar (Handy)")</div>
+        <div class="card-body">
+            <p class="small text-muted">@T("Diese Personen kann das Kind auf dem Handy immer anrufen und ihnen SMS schreiben – auch wenn die Zeit um ist oder das Handy gesperrt wurde. Notrufnummern wie 112 und 110 funktionieren immer, auch ohne Eintrag.")</p>
+            <label asp-for="EmergencyContacts" class="form-label">@T("Notfallkontakte")</label>
+            <textarea asp-for="EmergencyContacts" class="form-control" rows="4" placeholder="@T("Mama: 0170 1234567")" autocomplete="off" spellcheck="false" aria-describedby="emergency-help"></textarea>
+            <div id="emergency-help" class="form-text">@T("Eine Person pro Zeile: Name, Doppelpunkt, Telefonnummer. Zum Beispiel Eltern, Großeltern, Paten, Nachbarn.")</div>
+            <span asp-validation-for="EmergencyContacts" class="text-danger small"></span>
         </div>
     </section>
 

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo rodičovská kontrola</string>
+    <string name="pair_title">Pripojenie k vášmu serveru PaCo</string>
+    <string name="pair_hint">Otvorte na webovej stránke PaCo „Upozornenia telefónu“, stlačte „Pripojiť telefón“ a naskenujte QR kód fotoaparátom – alebo sem zadajte adresu servera a kód.</string>
+    <string name="server_url">Adresa servera (https://…)</string>
+    <string name="pair_code">Kód (napr. K7QX-M2PA)</string>
+    <string name="pin_new">Nový PIN aplikácie (minimálne 6 číslic)</string>
+    <string name="pin_repeat">Zadajte PIN aplikácie znova</string>
+    <string name="pin_explain">PIN aplikácie chráni PaCo aj pred osobou, ktorá pozná odomykací kód telefónu. Nepoužívajte prosím PIN telefónu.</string>
+    <string name="connect">Pripojiť</string>
+    <string name="connecting">Pripájam sa…</string>
+    <string name="pin_too_short">PIN musí mať aspoň 6 číslic.</string>
+    <string name="pin_mismatch">Oba PIN kódy nie sú rovnaké.</string>
+    <string name="pin_trivial">Tento PIN je príliš ľahko uhádnuteľný (napr. 123456 alebo 111111).</string>
+    <string name="pair_failed">Pripojenie zlyhalo: %1$s</string>
+    <string name="pair_code_invalid">Kód je nesprávny, už bol použitý alebo vypršal. Prosím, vygenerujte nový kód na webovej stránke.</string>
+    <string name="locked_title">PaCo je zablokovaný</string>
+    <string name="enter_pin">PIN aplikácie</string>
+    <string name="unlock">Odomknúť</string>
+    <string name="use_fingerprint">Odtlačok prsta / tvár</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Nesprávny PIN. Zostáva %1$d pokusov, potom sa aplikácia resetuje.</item>
+        <item quantity="few">Nesprávny PIN. Ešte %1$d pokusy, potom sa aplikácia resetuje.</item>
+        <item quantity="many">Nesprávny PIN. Zostáva %1$d pokusov, potom sa aplikácia resetuje.</item>
+        <item quantity="one">Nesprávny PIN. Ešte %1$d pokus, potom sa aplikácia resetuje.</item>
+    </plurals>
+    <string name="wait_seconds">Príliš veľa nesprávnych pokusov – prosím, počkajte %1$d sekúnd.</string>
+    <string name="wiped">Aplikácia bola resetovaná po príliš veľkom počte nesprávnych PIN-ov. Prosím, znova sa pripojte cez webovú stránku PaCo.</string>
+    <string name="biometric_title">Odomknúť PaCo</string>
+    <string name="biometric_cancel">Použiť PIN aplikácie</string>
+    <string name="biometric_changed">Na tomto telefóne bol pridaný odtlačok prsta alebo tvár. Z bezpečnostných dôvodov prosím zadajte PIN aplikácie.</string>
+    <string name="biometric_offer">Odomknúť aj pomocou odtlačku prsta alebo rozpoznávania tváre? (Len bezpečná biometria, nikdy PIN telefónu.)</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nie</string>
+    <string name="channel_alarm">Alarmy</string>
+    <string name="channel_info">Informácie</string>
+    <string name="channel_service">Pripojenie</string>
+    <string name="service_text">Pripojené k %1$s – poplachy prichádzajú okamžite.</string>
+    <string name="service_offline">Žiadne pripojenie k serveru – skúšajte to znova.</string>
+    <string name="public_alarm">PaCo: nový alarm</string>
+    <string name="removed">Tento telefón bol odstránený z webovej stránky PaCo. Prosím, znova sa pripojte, aby ste dostávali upozornenia.</string>
+    <string name="battery_hint">Aby sa upozornenia vždy doručili, povoľte aplikácii PaCo bežať na pozadí bez obmedzenia batérie.</string>
+    <string name="open_settings">Otvoriť nastavenia</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Prindër</string>
+    <string name="pair_title">Lidhuni me serverin tuaj PaCo</string>
+    <string name="pair_hint">Hapni faqen e PaCo-së „Njoftimet e telefonit“, shtypni „Lidhni telefonin“ dhe skanoni kodin QR me kamerën – ose shkruani këtu adresën e serverit dhe kodin.</string>
+    <string name="server_url">Adresa e serverit (https://…)</string>
+    <string name="pair_code">Kodi (p.sh. K7QX-M2PA)</string>
+    <string name="pin_new">PIN e re e aplikacionit (të paktën 6 shifra)</string>
+    <string name="pin_repeat">Përsërit PIN-in e aplikacionit</string>
+    <string name="pin_explain">PIN-ja e aplikacionit mbron PaCo edhe nga dikush që njeh kodin e hapjes së telefonit. Ju lutemi, mos përdorni PIN-in e telefonit.</string>
+    <string name="connect">Lidhu</string>
+    <string name="connecting">Duke u lidhur …</string>
+    <string name="pin_too_short">PIN duhet të ketë të paktën 6 shifra.</string>
+    <string name="pin_mismatch">PIN-at nuk janë të njëjtë.</string>
+    <string name="pin_trivial">Kjo PIN është shumë e lehtë për t’u parashikuar (p.sh. 123456 ose 111111).</string>
+    <string name="pair_failed">Lidhja dështoi: %1$s</string>
+    <string name="pair_code_invalid">Kodi është i pasaktë, tashmë është përdorur ose ka skaduar. Ju lutem, gjeneroni një të ri në faqen e internetit.</string>
+    <string name="locked_title">PaCo është bllokuar</string>
+    <string name="enter_pin">PIN-i i aplikacionit</string>
+    <string name="unlock">Hap</string>
+    <string name="use_fingerprint">Me gjurmën e gishtit / Ndryshimin e fytyrës</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN e pasaktë. Endej %1$d përpjekje, pastaj aplikacioni do të rivendoset.</item>
+        <item quantity="one">PIN e pasaktë. %1$d përpjekje tjetër, pastaj aplikacioni do të rivendoset.</item>
+    </plurals>
+    <string name="wait_seconds">Shumë përpiqje të pasakta – ju lutem prisni %1$d sekonda.</string>
+    <string name="wiped">Aplikacioni u rivendos pas shumë PIN-eve të gabuara. Ju lutemi rilidheni përmes faqes së internetit PaCo.</string>
+    <string name="biometric_title">Hap PaCo</string>
+    <string name="biometric_cancel">Përdor PIN-in e aplikacionit</string>
+    <string name="biometric_changed">Në këtë telefon është shtuar një gjurmë gishti ose fytyrë. Për siguri, ju lutem shkruani PIN-in e aplikacionit.</string>
+    <string name="biometric_offer">A të hapet edhe me gjurmë gishti ose me fytyrë? (Vetëm biometri e sigurt, kurrë PIN-i i telefonit.)</string>
+    <string name="yes">Po</string>
+    <string name="no">Jo</string>
+    <string name="channel_alarm">Alarme</string>
+    <string name="channel_info">Informacione</string>
+    <string name="channel_service">Lidhja</string>
+    <string name="service_text">E lidhur me %1$s – alarmet mbërrijnë menjëherë.</string>
+    <string name="service_offline">Nuk ka lidhje me serverin – provoni përsëri.</string>
+    <string name="public_alarm">PaCo: alarm i ri</string>
+    <string name="removed">Ky telefon është hequr nga faqja e PaCo. Ju lutemi rilidheni për të marrë alarmet.</string>
+    <string name="battery_hint">Për të siguruar që alarmet të mbërrijnë gjithmonë, lejoni PaCo-në të ekzekutohet në sfond pa kufizime baterie.</string>
+    <string name="open_settings">Hapni cilësimet</string>
+</resources>

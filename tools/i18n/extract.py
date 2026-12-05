@@ -25,7 +25,7 @@ PATTERNS = {
                rf'(?<![\w.])(?:T|F)\(\s*({CONCAT})', rf'\bErrorMessage\s*=\s*({CONCAT})'],
 }
 # Which projects each catalog is collected from.
-SOURCES = {"client": ["src/PaCo.Client"], "shared": ["src/PaCo.Shared", "src/PaCo.Client", "src/PaCo.Server"], "server": ["src/PaCo.Server"]}
+SOURCES = {"client": ["src/PaCo.Client", "src/PaCo.Android"], "shared": ["src/PaCo.Shared", "src/PaCo.Client", "src/PaCo.Server", "src/PaCo.Android"], "server": ["src/PaCo.Server"]}
 BLOCK = re.compile(r'//\s*i18n-keys:start\s+(\w+)(.*?)//\s*i18n-keys:end', re.S)
 
 

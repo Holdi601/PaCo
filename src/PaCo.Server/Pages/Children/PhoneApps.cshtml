@@ -1,0 +1,116 @@
+@page "{id:guid}"
+@model PaCo.Server.Pages.Children.PhoneAppsModel
+@{ ViewData["Title"] = F("Apps auf dem Handy von {0}", Model.Child.Name); }
+
+<div class="page-head">
+    <div class="page-head-main">
+        <span class="page-icon" aria-hidden="true"><span class="ico ico-phone" aria-hidden="true"></span></span>
+        <div class="min-w-0">
+            <div class="stat-label">@T("Apps auf dem Handy")</div>
+            <h1 class="h3 mb-0 page-title">@Model.Child.Name</h1>
+        </div>
+    </div>
+    <a asp-page="./Edit" asp-route-id="@Model.Child.Id" class="btn btn-outline-secondary btn-sm back-link"><span class="ico ico-back" aria-hidden="true"></span>@T("Regeln")</a>
+</div>
+
+@if (!Model.HasPhone)
+{
+    <div class="alert alert-info">@T("Noch kein Handy eingerichtet. Unter „Geräte“ → „Handy des Kindes hinzufügen“ geht es los.")</div>
+    return;
+}
+
+<section class="card mb-3" aria-labelledby="sec-pending">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2" id="sec-pending">
+        <span><span class="head-ico" aria-hidden="true"><span class="ico ico-hourglass" aria-hidden="true"></span></span>@T("Warten auf deine Erlaubnis")</span>
+        @if (Model.Pending.Count > 1)
+        {
+            <form method="post" asp-page-handler="AllowAll" asp-route-id="@Model.Child.Id">
+                <button class="btn btn-sm btn-outline-primary"><span class="ico ico-check" aria-hidden="true"></span>@T("Alle erlauben")</button>
+            </form>
+        }
+    </div>
+    <div class="card-body">
+        @if (Model.Pending.Count == 0)
+        {
+            <p class="text-muted mb-0">@T("Keine neuen Apps. Wenn auf dem Handy eine App installiert wird, bleibt sie pausiert, bis du sie hier erlaubst – du bekommst dazu eine Nachricht.")</p>
+        }
+        else
+        {
+            <ul class="list-unstyled mb-0">
+                @foreach (var (pkg, app) in Model.Pending)
+                {
+                    <li class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-2 border-bottom">
+                        <div class="min-w-0">
+                            <div class="fw-semibold">@app.Name</div>
+                            <div class="small text-muted text-break">@pkg · @F("installiert {0}", TimeZoneInfo.ConvertTime(app.SeenUtc, Model.Tz).ToString("g"))</div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <form method="post" asp-page-handler="Set" asp-route-id="@Model.Child.Id">
+                                <input type="hidden" name="package" value="@pkg" /><input type="hidden" name="state" value="@PhoneAppState.Allowed" />
+                                <button class="btn btn-sm btn-primary"><span class="ico ico-check" aria-hidden="true"></span>@T("Erlauben")<span class="visually-hidden"> @app.Name</span></button>
+                            </form>
+                            <form method="post" asp-page-handler="Set" asp-route-id="@Model.Child.Id">
+                                <input type="hidden" name="package" value="@pkg" /><input type="hidden" name="state" value="@PhoneAppState.Blocked" />
+                                <button class="btn btn-sm btn-outline-danger"><span class="ico ico-lock" aria-hidden="true"></span>@T("Sperren")<span class="visually-hidden"> @app.Name</span></button>
+                            </form>
+                        </div>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+</section>
+
+<section class="card mb-3" aria-labelledby="sec-allowed">
+    <div class="card-header" id="sec-allowed"><span class="head-ico" aria-hidden="true"><span class="ico ico-check-circle" aria-hidden="true"></span></span>@F("Erlaubt ({0})", Model.Allowed.Count)</div>
+    <div class="card-body">
+        <p class="form-text mt-0">@T("Telefon, SMS, Kontakte, Wecker und Einstellungen bleiben immer nutzbar – auch wenn du sie hier sperrst, damit dein Kind im Notfall Hilfe erreicht.")</p>
+        <ul class="list-unstyled mb-0">
+            @foreach (var (pkg, app) in Model.Allowed)
+            {
+                <li class="d-flex justify-content-between align-items-center gap-2 py-1 border-bottom">
+                    <span class="min-w-0 text-truncate" title="@pkg">@app.Name</span>
+                    <form method="post" asp-page-handler="Set" asp-route-id="@Model.Child.Id">
+                        <input type="hidden" name="package" value="@pkg" /><input type="hidden" name="state" value="@PhoneAppState.Blocked" />
+                        <button class="btn btn-sm btn-outline-secondary">@T("Sperren")<span class="visually-hidden"> @app.Name</span></button>
+                    </form>
+                </li>
+            }
+        </ul>
+    </div>
+</section>
+
+@if (Model.Blocked.Count > 0)
+{
+    <section class="card mb-3" aria-labelledby="sec-blocked">
+        <div class="card-header" id="sec-blocked"><span class="head-ico" aria-hidden="true"><span class="ico ico-lock" aria-hidden="true"></span></span>@F("Gesperrt ({0})", Model.Blocked.Count)</div>
+        <div class="card-body">
+            <ul class="list-unstyled mb-0">
+                @foreach (var (pkg, app) in Model.Blocked)
+                {
+                    <li class="d-flex justify-content-between align-items-center gap-2 py-1 border-bottom">
+                        <span class="min-w-0 text-truncate" title="@pkg">@app.Name</span>
+                        <form method="post" asp-page-handler="Set" asp-route-id="@Model.Child.Id">
+                            <input type="hidden" name="package" value="@pkg" /><input type="hidden" name="state" value="@PhoneAppState.Allowed" />
+                            <button class="btn btn-sm btn-outline-primary">@T("Erlauben")<span class="visually-hidden"> @app.Name</span></button>
+                        </form>
+                    </li>
+                }
+            </ul>
+        </div>
+    </section>
+}
+
+<section class="card mb-3" aria-labelledby="sec-auto">
+    <div class="card-header" id="sec-auto"><span class="head-ico" aria-hidden="true"><span class="ico ico-sliders" aria-hidden="true"></span></span>@T("Neue Apps")</div>
+    <div class="card-body">
+        <form method="post" asp-page-handler="AutoAllow" asp-route-id="@Model.Child.Id">
+            <div class="form-check form-switch mb-2">
+                <input class="form-check-input" type="checkbox" role="switch" name="autoAllow" value="true" id="auto-allow" checked="@Model.Child.PhoneAppsAutoAllow" />
+                <label class="form-check-label" for="auto-allow">@T("Neue Apps aus dem App-Store ohne Nachfrage erlauben (du bekommst nur eine Nachricht)")</label>
+            </div>
+            <p class="form-text">@T("Apps aus anderen Quellen (APK-Dateien) lassen sich auf dem Handy gar nicht installieren.")</p>
+            <button class="btn btn-sm btn-primary"><span class="ico ico-save" aria-hidden="true"></span>@T("Speichern")</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo 家長</string>
+    <string name="pair_title">連線至您的 PaCo 伺服器</string>
+    <string name="pair_hint">在 PaCo 網站上開啟「手機通知」，按下「連接手機」，並使用相機掃描 QR Code——或在此處輸入伺服器位址與代碼。</string>
+    <string name="server_url">伺服器位址（https://…）</string>
+    <string name="pair_code">代碼（例如 K7QX-M2PA）</string>
+    <string name="pin_new">新應用程式 PIN 碼（至少 6 位數字）</string>
+    <string name="pin_repeat">重複輸入應用程式 PIN 碼</string>
+    <string name="pin_explain">應用程式 PIN 碼可保護 PaCo，即使有人知道手機的解鎖密碼也無法存取。請勿使用手機 PIN 碼。</string>
+    <string name="connect">連線</string>
+    <string name="connecting">正在連線…</string>
+    <string name="pin_too_short">PIN 至少需要 6 位數字。</string>
+    <string name="pin_mismatch">兩個 PIN 碼不相同。</string>
+    <string name="pin_trivial">這組 PIN 碼太容易被猜出（例如：123456 或 111111）。</string>
+    <string name="pair_failed">連線失敗：%1$s</string>
+    <string name="pair_code_invalid">代碼錯誤、已使用或已過期。請在網站上產生新的代碼。</string>
+    <string name="locked_title">PaCo 已鎖定</string>
+    <string name="enter_pin">應用程式 PIN 碼</string>
+    <string name="unlock">解鎖</string>
+    <string name="use_fingerprint">使用指紋／臉部辨識</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN 錯誤。還有 %1$d 次嘗試機會，之後應用程式將重置。</item>
+        <item quantity="one">PIN 錯誤。還有 %1$d 次嘗試機會，之後應用程式將重置。</item>
+    </plurals>
+    <string name="wait_seconds">嘗試次數過多，請等待 %1$d 秒。</string>
+    <string name="wiped">應用程式因輸入過多錯誤 PIN 碼而重置。請透過 PaCo 網站重新連線。</string>
+    <string name="biometric_title">解鎖 PaCo</string>
+    <string name="biometric_cancel">使用應用程式 PIN 碼</string>
+    <string name="biometric_changed">此手機已新增指紋或臉部辨識。為確保安全，請輸入一次應用程式 PIN 碼。</string>
+    <string name="biometric_offer">即使使用指紋或臉部辨識也要解鎖？（僅限安全的生物識別技術，絕不使用手機 PIN 碼。）</string>
+    <string name="yes">是</string>
+    <string name="no">否</string>
+    <string name="channel_alarm">鬧鐘</string>
+    <string name="channel_info">資訊</string>
+    <string name="channel_service">連線</string>
+    <string name="service_text">已連線至 %1$s – 警報將立即送達。</string>
+    <string name="service_offline">無法連線至伺服器，正在持續嘗試。</string>
+    <string name="public_alarm">PaCo：新警報</string>
+    <string name="removed">此手機已在 PaCo 網站上移除。請重新連線以接收警報。</string>
+    <string name="battery_hint">為了確保鬧鐘通知能順利送達，請允許 PaCo 在背景執行時不受電池最佳化限制。</string>
+    <string name="open_settings">開啟設定</string>
+</resources>

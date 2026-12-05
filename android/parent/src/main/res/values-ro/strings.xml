@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Părinți</string>
+    <string name="pair_title">Conectați-vă la serverul PaCo</string>
+    <string name="pair_hint">Deschideți pagina „Notificări telefon” de pe site-ul PaCo, apăsați „Conectare telefon” și scanați codul QR cu camera foto – sau introduceți aici adresa serverului și codul.</string>
+    <string name="server_url">Adresa serverului (https://…)</string>
+    <string name="pair_code">Cod (de ex. K7QX-M2PA)</string>
+    <string name="pin_new">Cod PIN nou pentru aplicație (minim 6 cifre)</string>
+    <string name="pin_repeat">Reintroduceți codul PIN al aplicației</string>
+    <string name="pin_explain">Codul PIN al aplicației protejează PaCo și în fața unei persoane care cunoaște codul de deblocare al telefonului. Vă rugăm să nu folosiți codul PIN al telefonului.</string>
+    <string name="connect">Conectare</string>
+    <string name="connecting">Se conectează…</string>
+    <string name="pin_too_short">PIN-ul trebuie să conțină cel puțin 6 cifre.</string>
+    <string name="pin_mismatch">Cele două PIN-uri nu sunt identice.</string>
+    <string name="pin_trivial">Această PIN este prea ușor de ghicit (de exemplu, 123456 sau 111111).</string>
+    <string name="pair_failed">Conectarea a eșuat: %1$s</string>
+    <string name="pair_code_invalid">Codul este incorect, a fost deja utilizat sau a expirat. Vă rugăm să generați un cod nou pe site-ul web.</string>
+    <string name="locked_title">PaCo este blocat</string>
+    <string name="enter_pin">PIN-ul aplicației</string>
+    <string name="unlock">Deblochează</string>
+    <string name="use_fingerprint">Cu amprentă / recunoaștere facială</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN incorect. Mai aveți %1$d încercări, apoi aplicația se va reseta.</item>
+        <item quantity="few">PIN incorect. Mai ai %1$d încercări, apoi aplicația se va reseta.</item>
+        <item quantity="one">PIN incorect. Mai ai %1$d încercare, apoi aplicația se va reseta.</item>
+    </plurals>
+    <string name="wait_seconds">Prea multe încercări incorecte – vă rugăm să așteptați %1$d secunde.</string>
+    <string name="wiped">Aplicația a fost resetată după prea multe PIN-uri incorecte. Vă rugăm să vă reconectați prin site-ul web PaCo.</string>
+    <string name="biometric_title">Dezblochează PaCo</string>
+    <string name="biometric_cancel">Utilizați codul PIN al aplicației</string>
+    <string name="biometric_changed">Pe acest telefon a fost adăugat o amprentă sau o recunoaștere facială. Pentru siguranță, introduceți o dată codul PIN al aplicației.</string>
+    <string name="biometric_offer">Deblocare și cu amprentă sau recunoaștere facială? (Doar biometrie sigură, niciodată codul PIN al telefonului.)</string>
+    <string name="yes">Da</string>
+    <string name="no">Nu</string>
+    <string name="channel_alarm">Alarme</string>
+    <string name="channel_info">Informații</string>
+    <string name="channel_service">Conexiune</string>
+    <string name="service_text">Conectat cu %1$s – alarmele sunt primite imediat.</string>
+    <string name="service_offline">Fără conexiune la server – încercați din nou.</string>
+    <string name="public_alarm">PaCo: alarmă nouă</string>
+    <string name="removed">Acest telefon a fost eliminat de pe site-ul PaCo. Vă rugăm să vă reconectați pentru a primi alerte.</string>
+    <string name="battery_hint">Pentru ca alarmele să ajungă întotdeauna, permiteți aplicației PaCo să ruleze în fundal fără restricții de baterie.</string>
+    <string name="open_settings">Deschideți setările</string>
+</resources>

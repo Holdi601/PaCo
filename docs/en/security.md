@@ -25,7 +25,7 @@ PaCo assumes two adversaries: **attackers from the internet** (the server is pub
 | Topic | Implementation |
 |---|---|
 | Data minimisation | Keywords are checked **on the PC**. Only matches with a maximum 300-character excerpt go to the server, never entire chats. There is no keylogger. |
-| Screenshots | Only upon explicit click by parents. They are stored **encrypted** outside of `wwwroot` using ASP.NET Data Protection and deleted after 7 days. Retrieval only works via a logged-in page with family filter: A foreign or guessed ID results in “not found”. |
+| Screenshots | Only upon explicit click by parents. They are stored **encrypted** outside of `wwwroot` using ASP.NET Data Protection and deleted after the time the family chose (default 7 days, see “Family → Privacy”). Retrieval only works via a logged-in page with family filter: A foreign or guessed ID results in “not found”. |
 | IDs | Random GUIDs (122 bits). Even a known ID grants no access (family filter, tested). |
 | Upload | Devices can only upload to open requests from their own family for their own child, JPEG only, max. 6 MB. |
 | Push | Own ntfy server: anonymous read-only, sending only with PaCo's token. The topic per family is secret (128 bits) and can be rotated. iPhone wake-up calls via ntfy.sh contain no content. |

@@ -833,6 +833,7 @@ details.card > summary.card-header::after { margin-left: auto; }
 /* QR codes & recovery codes */
 .qr { display: inline-block; padding: .6rem; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--paco-border); box-shadow: var(--paco-shadow); }
 .qr img { display: block; width: 220px; max-width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: var(--r-sm); background: #fff; padding: 0; }
+.qr.qr-lg img { width: 340px; } /* Android setup code: much more data than a link */
 .recovery-codes {
   font-family: var(--paco-mono); font-size: 1rem; font-weight: 600; letter-spacing: .04em;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.25rem;

@@ -7,6 +7,8 @@ FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 COPY global.json Directory.Build.props PaCo.slnx ./
 COPY src/ src/
+# Embedded in the server: the USB setup script for the child's phone.
+COPY tools/android/ tools/android/
 RUN dotnet publish src/PaCo.Server -c Release -o /out/server \
  && dotnet publish src/PaCo.Client -c Release -o /out/client -p:EnableWindowsTargeting=true \
  && mkdir -p /out/dist /out/empty \
@@ -20,6 +22,8 @@ WORKDIR /app
 COPY --from=build --chown=1000:1000 /out/empty /data
 COPY --from=build /out/server ./
 COPY --from=build /out/dist/ ./client/
+# PaCo for the child's Android phone (PaCo-Kind.apk), built by the release workflow; empty in local builds.
+COPY deploy/android/ ./client/
 ENV PaCo__DataDir=/data \
     PaCo__ClientPath=/app/client/PaCo-Setup.exe \
     PaCo__HttpsPort=8790 \

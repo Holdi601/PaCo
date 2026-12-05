@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Eerst oefeningen – vergrendelscherm",
  "Gesperrte Website aufgerufen: {0}": "Geblokkeerde website bezocht: {0}",
  "KI-Chatbot benutzt: {0}": "AI-chatbot gebruikt: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nieuwe regels konden niet worden gelezen – de huidige regels blijven actief totdat PaCo is bijgewerkt."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nieuwe regels konden niet worden gelezen – de huidige regels blijven actief totdat PaCo is bijgewerkt.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Buiten de schermtijd – vergrendelscherm",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "De klok van de telefoon week {0} minuten af van de servertijd – gecorrigeerd."
 }

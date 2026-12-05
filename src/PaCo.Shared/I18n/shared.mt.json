@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "L-ewwel eżerċizzji – skrin tal-qfil",
  "Gesperrte Website aufgerufen: {0}": "Sit web imblukkat aċċessat: {0}",
  "KI-Chatbot benutzt: {0}": "Chatbot tal-IA użat: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Ma setgħux jiġu l-irregoli ġodda – dawk preċedenti jibqgħu attivi sakemm PaCo tiġi aġġornata."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Ma setgħux jiġu l-irregoli ġodda – dawk preċedenti jibqgħu attivi sakemm PaCo tiġi aġġornata.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Barra mill-ħin tal-mowbajl – Skrin ta’ blokk",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "L-arloġġ tal-mowbajl kien {0} minuti ’l bogħod mill-ħin tas-server – ikkoreġut."
 }

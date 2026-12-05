@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Родители</string>
+    <string name="pair_title">Подключиться к вашему серверу PaCo</string>
+    <string name="pair_hint">Откройте раздел «Уведомления на телефоне» на сайте PaCo, нажмите «Подключить телефон» и отсканируйте QR-код с помощью камеры — или введите адрес сервера и код здесь.</string>
+    <string name="server_url">Адрес сервера (https://…)</string>
+    <string name="pair_code">Код (например, K7QX-M2PA)</string>
+    <string name="pin_new">Новый PIN-код приложения (минимум 6 цифр)</string>
+    <string name="pin_repeat">Повторите PIN-код приложения</string>
+    <string name="pin_explain">ПИН-код приложения защищает PaCo даже от тех, кто знает код разблокировки телефона. Пожалуйста, не используйте ПИН-код телефона.</string>
+    <string name="connect">Подключить</string>
+    <string name="connecting">Подключение…</string>
+    <string name="pin_too_short">ПИН-код должен содержать не менее 6 цифр.</string>
+    <string name="pin_mismatch">Введённые PIN-коды не совпадают.</string>
+    <string name="pin_trivial">Этот ПИН-код слишком легко угадать (например, 123456 или 111111).</string>
+    <string name="pair_failed">Не удалось установить соединение: %1$s</string>
+    <string name="pair_code_invalid">Код неверен, уже использован или истёк. Пожалуйста, создайте новый код на сайте.</string>
+    <string name="locked_title">PaCo заблокирован</string>
+    <string name="enter_pin">ПИН-код приложения</string>
+    <string name="unlock">Разблокировать</string>
+    <string name="use_fingerprint">По отпечатку пальца / лицу</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Неверный PIN-код. Осталось попыток: %1$d, после чего приложение будет сброшено.</item>
+        <item quantity="few">Неверный PIN-код. Осталось %1$d попытки, после чего приложение сбросится.</item>
+        <item quantity="many">Неверный PIN-код. Осталось %1$d попыток, после чего приложение сбросится.</item>
+        <item quantity="one">Неверный PIN-код. Осталась %1$d попытка, после чего приложение сбросится.</item>
+    </plurals>
+    <string name="wait_seconds">Слишком много неверных попыток – подождите %1$d секунд.</string>
+    <string name="wiped">Приложение было сброшено после слишком большого количества неверных PIN-кодов. Пожалуйста, подключитесь заново через веб-сайт PaCo.</string>
+    <string name="biometric_title">Разблокировать PaCo</string>
+    <string name="biometric_cancel">Использовать PIN-код приложения</string>
+    <string name="biometric_changed">На этом телефоне был добавлен отпечаток пальца или распознавание лица. Для безопасности, пожалуйста, введите PIN-код приложения.</string>
+    <string name="biometric_offer">Разблокировать также с помощью отпечатка пальца или распознавания лица? (Только безопасная биометрия, никогда не PIN-код телефона.)</string>
+    <string name="yes">Да</string>
+    <string name="no">Нет</string>
+    <string name="channel_alarm">Будильники</string>
+    <string name="channel_info">Информация</string>
+    <string name="channel_service">Соединение</string>
+    <string name="service_text">Подключено к %1$s — оповещения приходят мгновенно.</string>
+    <string name="service_offline">Нет соединения с сервером – продолжаем попытки.</string>
+    <string name="public_alarm">PaCo: новая тревога</string>
+    <string name="removed">Это устройство было удалено на сайте PaCo. Пожалуйста, подключите его заново, чтобы получать оповещения.</string>
+    <string name="battery_hint">Чтобы оповещения всегда доставлялись, разрешите PaCo работать в фоновом режиме без ограничений по расходу батареи.</string>
+    <string name="open_settings">Открыть настройки</string>
+</resources>

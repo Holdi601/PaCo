@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Прво вежбе – закључани екран",
  "Gesperrte Website aufgerufen: {0}": "Позван блокиран сајт: {0}",
  "KI-Chatbot benutzt: {0}": "Коришћен АИ чет-бот: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Нова правила нису могла да се учитају – претходна остају активна док се PaCo не ажурира."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Нова правила нису могла да се учитају – претходна остају активна док се PaCo не ажурира.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Ван времена за телефон – закључани екран",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Сат телефона је одступао {0} минута од серверског времена – исправљено."
 }

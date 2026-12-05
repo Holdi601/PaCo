@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo 保護者</string>
+    <string name="pair_title">PaCoサーバーに接続</string>
+    <string name="pair_hint">PaCoのWebサイト「携帯電話通知」を開き、「携帯電話を接続」を押して、カメラでQRコードをスキャンするか、ここでサーバーアドレスとコードを入力してください。</string>
+    <string name="server_url">サーバーアドレス（https://…）</string>
+    <string name="pair_code">コード（例：K7QX-M2PA）</string>
+    <string name="pin_new">新しいアプリPIN（最低6桁）</string>
+    <string name="pin_repeat">アプリPINを再入力</string>
+    <string name="pin_explain">アプリのPINは、スマートフォンのロック解除コードを知っている人からもPaCoを保護します。スマートフォンのPINを使用しないでください。</string>
+    <string name="connect">接続</string>
+    <string name="connecting">接続中…</string>
+    <string name="pin_too_short">PINには少なくとも6桁の数字が必要です。</string>
+    <string name="pin_mismatch">PINが一致していません。</string>
+    <string name="pin_trivial">このPINは推測されやすすぎます（例：123456や111111）。</string>
+    <string name="pair_failed">接続に失敗しました: %1$s</string>
+    <string name="pair_code_invalid">コードが正しくないか、すでに使用済みまたは期限切れです。Webサイトで新しいコードを作成してください。</string>
+    <string name="locked_title">PaCoはブロックされています</string>
+    <string name="enter_pin">アプリPIN</string>
+    <string name="unlock">ロック解除</string>
+    <string name="use_fingerprint">指紋または顔認証</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PINが正しくありません。残り%1$d回でアプリがリセットされます。</item>
+        <item quantity="one">PINが正しくありません。残り%1$d回で、アプリはリセットされます。</item>
+    </plurals>
+    <string name="wait_seconds">試行回数が多すぎます。%1$d秒後に再試行してください。</string>
+    <string name="wiped">アプリが誤ったPINの連続入力によりリセットされました。PaCoウェブサイトを通じて再度接続してください。</string>
+    <string name="biometric_title">PaCoのロックを解除</string>
+    <string name="biometric_cancel">アプリPINを使用</string>
+    <string name="biometric_changed">このスマートフォンに指紋または顔が追加されました。セキュリティのため、アプリのPINを入力してください。</string>
+    <string name="biometric_offer">指紋や顔認証でもロック解除しますか？（安全な生体認証のみ、携帯電話のPINは使用しません。）</string>
+    <string name="yes">はい</string>
+    <string name="no">いいえ</string>
+    <string name="channel_alarm">アラーム</string>
+    <string name="channel_info">情報</string>
+    <string name="channel_service">接続</string>
+    <string name="service_text">%1$sに接続済み – アラームはすぐに届きます。</string>
+    <string name="service_offline">サーバーに接続できません。再試行しています。</string>
+    <string name="public_alarm">PaCo: 新しいアラート</string>
+    <string name="removed">このスマートフォンはPaCoウェブサイトから削除されました。アラートを受信するには、再度接続してください。</string>
+    <string name="battery_hint">アラームを確実に届けるために、PaCoがバッテリー制限を受けずにバックグラウンドで実行されることを許可してください。</string>
+    <string name="open_settings">設定を開く</string>
+</resources>

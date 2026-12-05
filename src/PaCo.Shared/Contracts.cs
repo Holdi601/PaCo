@@ -19,7 +19,7 @@ public enum LocationMode
     Off,
     /// <summary>Only when a parent presses "Jetzt orten".</summary>
     OnRequest,
-    /// <summary>Every 15 minutes, plus on request.</summary>
+    /// <summary>Every 15 minutes on PCs, every minute on phones, plus on request.</summary>
     Continuous,
 }
 

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Ouders</string>
+    <string name="pair_title">Verbinden met jullie PaCo-server</string>
+    <string name="pair_hint">Open op de PaCo-website \'Handymeldingen\', druk op \'Telefoon verbinden\' en scan de QR-code met de camera – of voer hier het serveradres en de code in.</string>
+    <string name="server_url">Serveradres (https://…)</string>
+    <string name="pair_code">Code (bijv. K7QX-M2PA)</string>
+    <string name="pin_new">Nieuwe app-pincode (minimaal 6 cijfers)</string>
+    <string name="pin_repeat">App-pin herhalen</string>
+    <string name="pin_explain">De app-pin beschermt PaCo ook tegen iemand die de ontgrendelcode van de telefoon kent. Gebruik niet de pincode van de telefoon.</string>
+    <string name="connect">Verbinden</string>
+    <string name="connecting">Verbinden…</string>
+    <string name="pin_too_short">De pincode moet minimaal 6 cijfers bevatten.</string>
+    <string name="pin_mismatch">De twee pin codes zijn niet gelijk.</string>
+    <string name="pin_trivial">Deze pincode is te makkelijk te raden (bijv. 123456 of 111111).</string>
+    <string name="pair_failed">Verbinding mislukt: %1$s</string>
+    <string name="pair_code_invalid">De code is onjuist, al gebruikt of verlopen. Genereer op de website een nieuwe.</string>
+    <string name="locked_title">PaCo is geblokkeerd</string>
+    <string name="enter_pin">App-pin</string>
+    <string name="unlock">Ontgrendelen</string>
+    <string name="use_fingerprint">Met vingerafdruk / gezicht</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Onjuiste pincode. Nog %1$d pogingen, daarna wordt de app opnieuw ingesteld.</item>
+        <item quantity="one">Onjuiste pincode. Nog %1$d poging, daarna wordt de app opnieuw ingesteld.</item>
+    </plurals>
+    <string name="wait_seconds">Te veel onjuiste pogingen – wacht alstublieft %1$d seconden.</string>
+    <string name="wiped">De app is gereset na te veel onjuiste PIN-codes. Maak opnieuw verbinding via de PaCo-website.</string>
+    <string name="biometric_title">PaCo ontgrendelen</string>
+    <string name="biometric_cancel">App-pincode gebruiken</string>
+    <string name="biometric_changed">Op dit telefoon is een vingerafdruk of gezicht toegevoegd. Voer voor de zekerheid één keer de app-pin in.</string>
+    <string name="biometric_offer">Ook ontgrendelen met vingerafdruk of gezicht? (Alleen veilige biometrie, nooit de telefoonpin.)</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nee</string>
+    <string name="channel_alarm">Alarmen</string>
+    <string name="channel_info">Informatie</string>
+    <string name="channel_service">Verbinding</string>
+    <string name="service_text">Verbonden met %1$s – alarmen worden direct ontvangen.</string>
+    <string name="service_offline">Geen verbinding met de server – probeer het opnieuw.</string>
+    <string name="public_alarm">PaCo: nieuw alarm</string>
+    <string name="removed">Deze telefoon is verwijderd van de PaCo-website. Verbind opnieuw om meldingen te ontvangen.</string>
+    <string name="battery_hint">Om ervoor te zorgen dat alarmen altijd aankomen, sta PaCo toe om op de achtergrond te werken zonder batterijbeperking.</string>
+    <string name="open_settings">Instellingen openen</string>
+</resources>

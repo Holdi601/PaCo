@@ -93,6 +93,8 @@ public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider 
                 Practice = c.GetPractice(),
                 PracticeBank = banks.GetValueOrDefault(c.Id) ?? [],
                 Days = timeLimitHere ? c.GetDays() : Enumerable.Repeat(DayRule.Unrestricted, 7).ToArray(),
+                EmergencyContacts = c.GetEmergencyContacts(),
+                AllowedPhoneApps = c.AllowedPhoneApps(),
                 BlockedApps = c.GetBlockedApps()
                     .Concat(c.BlockedToolProcesses())
                     .Concat(c.BlockStore ? [Child.StoreApp] : [])

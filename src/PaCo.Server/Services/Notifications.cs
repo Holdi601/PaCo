@@ -118,12 +118,14 @@ public sealed class ScreenshotStore(IOptions<ServerOptions> options, IDataProtec
 }
 
 /// <summary>
-/// Housekeeping (every minute): expire screenshot requests, delete old screenshots (7 days) and alerts (90 days),
-/// warn the parents about PCs that stopped contacting the server.
+/// Housekeeping (every minute): expire screenshot requests, delete the children's data after each family's
+/// retention time (<see cref="Retention"/>), warn the parents about PCs that stopped contacting the server.
 /// </summary>
 public sealed class Housekeeping(IServiceScopeFactory scopes, TimeProvider clock, Notifier notifier, IOptions<ServerOptions> options, ILogger<Housekeeping> log) : BackgroundService
 {
     public static readonly TimeSpan ScreenshotRequestTimeout = TimeSpan.FromMinutes(2);
+
+    private DateTimeOffset _lastRetention;
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
@@ -140,25 +142,16 @@ public sealed class Housekeeping(IServiceScopeFactory scopes, TimeProvider clock
                 foreach (var s in await db.Screenshots.IgnoreQueryFilters().Where(s => s.Status == ScreenshotStatus.Pending && s.RequestedUtc < stale).ToListAsync(ct))
                     s.Status = ScreenshotStatus.Expired;
 
-                var old = now.AddDays(-7);
-                var oldShots = await db.Screenshots.IgnoreQueryFilters().Where(s => s.RequestedUtc < old).ToListAsync(ct);
-                foreach (var s in oldShots) store.Delete(s.FamilyId, s.Id);
-                db.Screenshots.RemoveRange(oldShots);
-
-                var oldAlerts = now.AddDays(-90);
-                db.Alerts.RemoveRange(await db.Alerts.IgnoreQueryFilters().Where(a => a.TimeUtc < oldAlerts).ToListAsync(ct));
-
-                var oldLocations = now.AddDays(-30);
-                db.Locations.RemoveRange(await db.Locations.IgnoreQueryFilters().Where(l => l.TimeUtc < oldLocations).ToListAsync(ct));
-                db.DeviceIps.RemoveRange(await db.DeviceIps.IgnoreQueryFilters().Where(i => i.LastSeenUtc < oldAlerts).ToListAsync(ct));
+                // The children's data: deleted after the time each family chose (every 10 minutes is plenty).
+                var oldShots = 0;
+                if (now - _lastRetention >= TimeSpan.FromMinutes(10))
+                {
+                    _lastRetention = now;
+                    oldShots = await Retention.ApplyAsync(db, store, now, ct);
+                }
                 await db.AuthSessions.Where(a => a.ExpiresUtc < now).ExecuteDeleteAsync(ct);
-                // Device log: 90 days; usage statistics: 400 days.
-                await db.DeviceEvents.IgnoreQueryFilters().Where(e => e.TimeUtc < oldAlerts).ExecuteDeleteAsync(ct);
-                await db.PracticeResults.IgnoreQueryFilters().Where(e => e.TimeUtc < now.AddDays(-400)).ExecuteDeleteAsync(ct);
-                var oldUsage = DateOnly.FromDateTime(now.UtcDateTime).AddDays(-400);
-                await db.UsageDays.IgnoreQueryFilters().Where(u => u.Day < oldUsage).ExecuteDeleteAsync(ct);
                 await db.SaveChangesAsync(ct);
-                if (oldShots.Count > 0) log.LogInformation("{Count} alte Bildschirmfotos gelöscht", oldShots.Count);
+                if (oldShots > 0) log.LogInformation("{Count} alte Bildschirmfotos gelöscht", oldShots);
 
                 var silent = await SilentDevices.CheckAsync(db, notifier, options.Value.PublicUrl?.TrimEnd('/'), now, ct);
                 if (silent > 0) log.LogWarning("{Count} Gerät(e) ohne Kontakt – Eltern benachrichtigt", silent);

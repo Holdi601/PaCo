@@ -5,7 +5,8 @@
 //                                                                 to src/PaCo.Server/release-signing.pub
 //   dotnet run tools/release/sign.cs -- sign <exe> <version>     writes <exe>.sig
 //   dotnet run tools/release/sign.cs -- release <version>        downloads PaCo-Setup.exe of GitHub release v<version>,
-//                                                                 signs it and uploads PaCo-Setup.exe.sig (needs gh)
+//                                                                 signs it and uploads PaCo-Setup.exe.sig (needs gh);
+//                                                                 the same for PaCo-Kind.apk (child's phone) if present
 // The private key is stored DPAPI-encrypted for the current Windows user in %APPDATA%\PaCo-Release\signing-key.dat
 // and never leaves this PC. Keep a copy (e.g. "export") in a password manager.
 using System.Diagnostics;
@@ -24,6 +25,9 @@ ECDsa LoadKey()
     k.ImportFromPem(pem);
     return k;
 }
+
+// Own "version" for the phone app, so a signature of the APK can never be passed off as one of PaCo-Setup.exe.
+string AndroidVersion(string version) => "android-" + version;
 
 string Sha256(string path)
 {
@@ -76,6 +80,19 @@ switch (args.FirstOrDefault())
             using (var key = LoadKey()) File.WriteAllText(exe + ".sig", PaCo.ReleaseSig.Sign(key, version, Sha256(exe)) + "\n");
             Run("gh", $"release upload v{version} \"{exe}.sig\" --clobber");
             Console.WriteLine($"Release v{version} signiert und PaCo-Setup.exe.sig hochgeladen.");
+            // The child's phone app (if the release has one): servers only hand out APKs signed with this key.
+            try
+            {
+                Run("gh", $"release download v{version} --pattern PaCo-Kind.apk --dir \"{dir}\" --clobber");
+                var apk = Path.Combine(dir, "PaCo-Kind.apk");
+                using (var key = LoadKey()) File.WriteAllText(apk + ".sig", PaCo.ReleaseSig.Sign(key, AndroidVersion(version), Sha256(apk)) + "\n");
+                Run("gh", $"release upload v{version} \"{apk}.sig\" --clobber");
+                Console.WriteLine("PaCo-Kind.apk signiert und PaCo-Kind.apk.sig hochgeladen.");
+            }
+            catch (InvalidOperationException)
+            {
+                Console.WriteLine("Kein PaCo-Kind.apk im Release – übersprungen.");
+            }
             break;
         }
 

@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "先做练习——锁屏",
  "Gesperrte Website aufgerufen: {0}": "已访问被屏蔽的网站：{0}",
  "KI-Chatbot benutzt: {0}": "使用了AI聊天机器人：{0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "无法加载新规则——在PaCo更新之前，现有规则仍然有效。"
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "无法加载新规则——在PaCo更新之前，现有规则仍然有效。",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "手机使用时间外 – 锁屏界面",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "手机时间比服务器时间偏差了 {0} 分钟，已自动校正。"
 }

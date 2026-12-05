@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Родители</string>
+    <string name="pair_title">Свързване с вашия PaCo сървър</string>
+    <string name="pair_hint">Отворете страницата „Известия на телефона“ в уебсайта на PaCo, натиснете „Свързване с телефона“ и сканирайте QR кода с камерата – или въведете адреса на сървъра и кода тук.</string>
+    <string name="server_url">Адрес на сървъра (https://…)</string>
+    <string name="pair_code">Код (напр. K7QX-M2PA)</string>
+    <string name="pin_new">Нов PIN код за приложението (минимум 6 цифри)</string>
+    <string name="pin_repeat">Повторете PIN кода на приложението</string>
+    <string name="pin_explain">PIN-ът на приложението защитава PaCo и от хора, които знаят кода за отключване на телефона. Моля, не използвайте PIN-а на телефона.</string>
+    <string name="connect">Свързване</string>
+    <string name="connecting">Свързване…</string>
+    <string name="pin_too_short">ПИН кодът трябва да съдържа поне 6 цифри.</string>
+    <string name="pin_mismatch">Двете PIN-кодове не съвпадат.</string>
+    <string name="pin_trivial">Тази PIN е твърде лесна за отгатване (напр. 123456 или 111111).</string>
+    <string name="pair_failed">Неуспешно свързване: %1$s</string>
+    <string name="pair_code_invalid">Кодът е неправилен, вече използван или изтекъл. Моля, генерирайте нов на уебсайта.</string>
+    <string name="locked_title">PaCo е блокиран</string>
+    <string name="enter_pin">ПИН код на приложението</string>
+    <string name="unlock">Отключване</string>
+    <string name="use_fingerprint">С пръстов отпечатък / лице</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Невалиден ПИН. Остават %1$d опита, след което приложението ще се нулира.</item>
+        <item quantity="one">Невалиден ПИН. Още %1$d опит, след което приложението ще се нулира.</item>
+    </plurals>
+    <string name="wait_seconds">Твърде много неправилни опити – моля, изчакайте %1$d секунди.</string>
+    <string name="wiped">Приложението беше нулирано след твърде много неправилни PIN кодове. Моля, свържете го отново през уебсайта на PaCo.</string>
+    <string name="biometric_title">Отключване на PaCo</string>
+    <string name="biometric_cancel">Използване на PIN код за приложението</string>
+    <string name="biometric_changed">На това устройство е добавен пръстов отпечатък или лице. За сигурност, моля, въведете веднъж PIN кода на приложението.</string>
+    <string name="biometric_offer">Отключване и с пръстов отпечатък или лице? (Само сигурна биометрия, никога PIN-а на телефона.)</string>
+    <string name="yes">Да</string>
+    <string name="no">Не</string>
+    <string name="channel_alarm">Аларми</string>
+    <string name="channel_info">Информация</string>
+    <string name="channel_service">Връзка</string>
+    <string name="service_text">Свързано с %1$s – алармите пристигат незабавно.</string>
+    <string name="service_offline">Няма връзка със сървъра – опитайте отново.</string>
+    <string name="public_alarm">PaCo: нова аларма</string>
+    <string name="removed">Това устройство беше премахнато от уебсайта на PaCo. Моля, свържете го отново, за да получавате известия.</string>
+    <string name="battery_hint">За да получавате винаги известията, разрешете на PaCo да работи във фонов режим без ограничения за батерията.</string>
+    <string name="open_settings">Отваряне на настройките</string>
+</resources>

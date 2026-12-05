@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Först övningar – låsskärm",
  "Gesperrte Website aufgerufen: {0}": "Försökte öppna blockerad webbplats: {0}",
  "KI-Chatbot benutzt: {0}": "AI-chattbot användes: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "De nya reglerna kunde inte läsas – de tidigare gäller kvar tills PaCo har uppdaterats."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "De nya reglerna kunde inte läsas – de tidigare gäller kvar tills PaCo har uppdaterats.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Utanför skärmtiden – låsskärm",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Telefonens klocka avviker med {0} minuter från servertiden – har korrigerats."
 }

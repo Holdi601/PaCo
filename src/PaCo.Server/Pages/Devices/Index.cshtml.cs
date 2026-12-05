@@ -8,7 +8,7 @@ using PaCo.Shared;
 
 namespace PaCo.Server.Pages.Devices;
 
-public sealed class IndexModel(PaCoDb db, IFamilyContext family, ClientPackage client, IOptions<ServerOptions> options, TimeProvider clock) : PageModel
+public sealed class IndexModel(PaCoDb db, IFamilyContext family, ClientPackage client, PhoneApp phoneApp, IOptions<ServerOptions> options, TimeProvider clock) : PageModel
 {
     public static readonly TimeSpan PairingCodeLifetime = TimeSpan.FromHours(24);
 
@@ -27,11 +27,59 @@ public sealed class IndexModel(PaCoDb db, IFamilyContext family, ClientPackage c
     [TempData]
     public string? ManualCode { get; set; }
 
+    /// <summary>One-time code for the phone being set up (QR code and manual entry are built from it).</summary>
+    [TempData]
+    public string? PhoneCode { get; set; }
+
+    [TempData]
+    public Guid? PhoneChild { get; set; }
+
+    public bool PhoneAppAvailable => phoneApp.Available;
+
+    public string PhoneAppUrl => PublicUrl() + PhoneApp.DownloadRoute;
+
+    public string? PhoneQr { get; private set; }
+
+    public string? PhoneChildName { get; private set; }
+
     public async Task OnGetAsync()
     {
         Now = clock.GetUtcNow();
         Devices = await db.Devices.Include(d => d.Accounts).OrderBy(d => d.Revoked).ThenBy(d => d.Name).ToListAsync();
         Children = await db.Children.OrderBy(c => c.Name).ToListAsync();
+        if (PhoneCode is not null && phoneApp.Available)
+        {
+            var childId = PhoneChild is { } g && Children.Any(c => c.Id == g) ? g : (Guid?)null;
+            PhoneChildName = Children.FirstOrDefault(c => c.Id == childId)?.Name;
+            using var gen = new QRCoder.QRCodeGenerator();
+            using var data = gen.CreateQrCode(phoneApp.ProvisioningJson(PublicUrl(), PhoneCode, childId), QRCoder.QRCodeGenerator.ECCLevel.L);
+            PhoneQr = "data:image/png;base64," + Convert.ToBase64String(new QRCoder.PngByteQRCode(data).GetGraphic(6));
+        }
+    }
+
+    /// <summary>
+    /// Sets up the child's Android phone: a fresh one-time pairing code, shown as Android setup QR code (after a
+    /// factory reset) and for manual entry (USB setup).
+    /// </summary>
+    /// <summary>The USB setup script with this server and the current phone pairing code built in.</summary>
+    public IActionResult OnPostPhoneScript(string code)
+    {
+        if (string.IsNullOrWhiteSpace(code)) return RedirectToPage();
+        Response.Headers.CacheControl = "no-store";
+        return File(PhoneApp.UsbScript(PublicUrl(), code), "application/octet-stream", "PaCo-Handy-USB.ps1");
+    }
+
+    public async Task<IActionResult> OnPostPhoneAsync(Guid? childId)
+    {
+        if (!phoneApp.Available)
+        {
+            TempData["Error"] = Ui.T("Die Handy-App ist auf dem Server noch nicht vorhanden. Bitte den Server-Betreiber fragen.");
+            return RedirectToPage();
+        }
+        if (childId is { } cid && !await db.Children.AnyAsync(c => c.Id == cid)) return NotFound();
+        PhoneCode = await CreatePairingCodeAsync();
+        PhoneChild = childId;
+        return RedirectToPage(null, null, "add-phone");
     }
 
     /// <summary>Downloads PaCo-Setup.exe with server address and a fresh one-time pairing code built in.</summary>
@@ -132,6 +180,11 @@ public sealed class IndexModel(PaCoDb db, IFamilyContext family, ClientPackage c
         if (d is null) return NotFound();
         d.Revoked = true;
         await db.SaveChangesAsync();
+        if (d.IsPhone)
+        {
+            TempData["Message"] = Ui.F("{0} wurde entfernt. Das Handy hebt beim nächsten Kontakt alle Sperren auf und gibt die Geräteverwaltung ab; danach kann PaCo wie jede App deinstalliert werden.", d.Name);
+            return RedirectToPage();
+        }
         TempData["Message"] = Ui.F("{0} wurde entfernt. Der PC hebt beim nächsten Kontakt alle Sperren auf; PaCo kann dann über „Apps & Features“ deinstalliert werden.", d.Name);
         return RedirectToPage();
     }

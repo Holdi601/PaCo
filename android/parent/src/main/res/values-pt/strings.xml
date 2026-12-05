@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Pais</string>
+    <string name="pair_title">Ligar ao vosso servidor PaCo</string>
+    <string name="pair_hint">Abra a página «Notificações do telemóvel» no site da PaCo, toque em «Ligar ao telemóvel» e digitalize o código QR com a câmara – ou introduza aqui o endereço do servidor e o código.</string>
+    <string name="server_url">Endereço do servidor (https://…)</string>
+    <string name="pair_code">Código (por exemplo, K7QX-M2PA)</string>
+    <string name="pin_new">Nova PIN da aplicação (mínimo 6 dígitos)</string>
+    <string name="pin_repeat">Repetir PIN da app</string>
+    <string name="pin_explain">O PIN da aplicação protege o PaCo mesmo de alguém que conheça o código de desbloqueio do telemóvel. Por favor, não utilize o PIN do telemóvel.</string>
+    <string name="connect">Ligar</string>
+    <string name="connecting">A ligar…</string>
+    <string name="pin_too_short">O PIN deve ter pelo menos 6 dígitos.</string>
+    <string name="pin_mismatch">Os dois PINs não são iguais.</string>
+    <string name="pin_trivial">Esta PIN é demasiado fácil de adivinhar (por exemplo, 123456 ou 111111).</string>
+    <string name="pair_failed">Falha ao ligar: %1$s</string>
+    <string name="pair_code_invalid">O código está incorreto, já foi utilizado ou expirou. Por favor, gere um novo no site.</string>
+    <string name="locked_title">PaCo está bloqueado</string>
+    <string name="enter_pin">PIN da aplicação</string>
+    <string name="unlock">Desbloquear</string>
+    <string name="use_fingerprint">Com impressão digital / rosto</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN incorreta. Restam %1$d tentativas, após as quais a aplicação será reiniciada.</item>
+        <item quantity="one">PIN incorreta. Restam %1$d tentativa, depois a aplicação é reiniciada.</item>
+        <item quantity="many">PIN incorreta. Restam %1$d tentativas, após as quais a aplicação será reiniciada.</item>
+    </plurals>
+    <string name="wait_seconds">Demasiadas tentativas incorretas – aguarde %1$d segundos.</string>
+    <string name="wiped">A aplicação foi redefinida após demasiadas PINs incorretos. Por favor, volte a ligar através do site da PaCo.</string>
+    <string name="biometric_title">Desbloquear o PaCo</string>
+    <string name="biometric_cancel">Utilizar PIN da aplicação</string>
+    <string name="biometric_changed">Foi adicionada uma impressão digital ou um rosto neste telemóvel. Por segurança, introduza o PIN da aplicação.</string>
+    <string name="biometric_offer">Desbloquear também com impressão digital ou reconhecimento facial? (Apenas biometria segura, nunca o PIN do telemóvel.)</string>
+    <string name="yes">Sim</string>
+    <string name="no">Não</string>
+    <string name="channel_alarm">Alarme</string>
+    <string name="channel_info">Informações</string>
+    <string name="channel_service">Ligação</string>
+    <string name="service_text">Ligado a %1$s – os alarmes chegam imediatamente.</string>
+    <string name="service_offline">Sem ligação ao servidor – a tentar novamente.</string>
+    <string name="public_alarm">PaCo: novo alarme</string>
+    <string name="removed">Este telemóvel foi removido no site da PaCo. Por favor, volte a ligar-se para receber alertas.</string>
+    <string name="battery_hint">Para que os alarmes sejam sempre recebidos, permita que o PaCo funcione em segundo plano sem restrições de bateria.</string>
+    <string name="open_settings">Abrir definições</string>
+</resources>

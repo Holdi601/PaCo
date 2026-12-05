@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Cleachtaí ar dtús – scáileán glasála",
  "Gesperrte Website aufgerufen: {0}": "Láithreán gréasáin bloicthe rochtanta: {0}",
  "KI-Chatbot benutzt: {0}": "Bot comhrá AI in úsáid: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Níorbh fhéidir na rialacha nua a léamh – fanann na cinn reatha gníomhach go dtí go ndéanfar PaCo a nuashonrú."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Níorbh fhéidir na rialacha nua a léamh – fanann na cinn reatha gníomhach go dtí go ndéanfar PaCo a nuashonrú.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Lasmuigh den am fón – scáileán glasála",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Bhí clog an fhóin {0} nóiméad as comhthreomhaireacht le ham an fhriothalaí – ceartaithe."
 }

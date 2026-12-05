@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Primeiro exercícios – ecrã de bloqueio",
  "Gesperrte Website aufgerufen: {0}": "Website bloqueada acedida: {0}",
  "KI-Chatbot benutzt: {0}": "Chatbot de IA utilizado: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Não foi possível ler as novas regras – as anteriores continuam ativas até o PaCo ser atualizado."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Não foi possível ler as novas regras – as anteriores continuam ativas até o PaCo ser atualizado.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Fora do horário de utilização – Ecrã de bloqueio",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "O relógio do telemóvel estava {0} minutos desfasado da hora do servidor – corrigido."
 }

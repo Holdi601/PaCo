@@ -248,6 +248,10 @@ namespace PaCo.Server.Data.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("EmergencyContactsJson")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<int>("ExpiryAction")
                         .HasColumnType("INTEGER");
 
@@ -285,6 +289,12 @@ namespace PaCo.Server.Data.Migrations
 
                     b.Property<bool>("Paused")
                         .HasColumnType("INTEGER");
+
+                    b.Property<bool>("PhoneAppsAutoAllow")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("PhoneAppsJson")
+                        .HasColumnType("TEXT");
 
                     b.Property<string>("PracticeJson")
                         .IsRequired()
@@ -391,6 +401,9 @@ namespace PaCo.Server.Data.Migrations
                         .HasColumnType("TEXT");
 
                     b.Property<long>("PairedUtc")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("PhoneAppsBaselineDone")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("Revoked")
@@ -644,6 +657,9 @@ namespace PaCo.Server.Data.Migrations
 
                     b.Property<string>("NtfyTopic")
                         .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("RetentionJson")
                         .HasColumnType("TEXT");
 
                     b.Property<string>("TimeZoneId")

@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Exercises first – lock screen",
  "Gesperrte Website aufgerufen: {0}": "Blocked website accessed: {0}",
  "KI-Chatbot benutzt: {0}": "AI chatbot used: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "New rules could not be read – the existing ones remain active until PaCo is updated."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "New rules could not be read – the existing ones remain active until PaCo is updated.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Outside phone time – Lock screen",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "The phone's clock was {0} minutes out of sync with the server time – corrected."
 }

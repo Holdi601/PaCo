@@ -19,6 +19,9 @@ public sealed class ServerOptions
     /// <summary>Path of the client installer (PaCo-Setup.exe) offered for download.</summary>
     public string ClientPath { get; set; } = "client/PaCo-Setup.exe";
 
+    /// <summary>PaCo for the child's Android phone (PaCo-Kind.apk) – downloaded by the phone during setup.</summary>
+    public string PhoneAppPath { get; set; } = "client/PaCo-Kind.apk";
+
     /// <summary>PEM certificate (full chain) for HTTPS. Empty = use ASP.NET Core defaults (development).</summary>
     public string? TlsCertPath { get; set; }
 

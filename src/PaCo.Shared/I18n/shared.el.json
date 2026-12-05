@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Πρώτα ασκήσεις – οθόνη κλειδώματος",
  "Gesperrte Website aufgerufen: {0}": "Άνοιξε μπλοκαρισμένη ιστοσελίδα: {0}",
  "KI-Chatbot benutzt: {0}": "Χρησιμοποίησε AI chatbot: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Δεν ήταν δυνατή η ανάγνωση των νέων κανόνων – οι προηγούμενοι παραμένουν ενεργοί μέχρι να ενημερωθεί το PaCo."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Δεν ήταν δυνατή η ανάγνωση των νέων κανόνων – οι προηγούμενοι παραμένουν ενεργοί μέχρι να ενημερωθεί το PaCo.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Εκτός χρόνου χρήσης κινητού – Οθόνη κλειδώματος",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Το ρολόι του κινητού διέφερε κατά {0} λεπτά από την ώρα του διακομιστή – διορθώθηκε."
 }

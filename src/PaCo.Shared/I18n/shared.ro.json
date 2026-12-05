@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Întâi exerciții – ecran de blocare",
  "Gesperrte Website aufgerufen: {0}": "Accesat site blocat: {0}",
  "KI-Chatbot benutzt: {0}": "Chatbot AI utilizat: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Noile reguli nu au putut fi citite – cele actuale rămân active până la actualizarea PaCo."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Noile reguli nu au putut fi citite – cele actuale rămân active până la actualizarea PaCo.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "În afara timpului de utilizare a telefonului – ecran de blocare",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ceasul telefonului era cu {0} minute în urmă față de ora serverului – corectat."
 }

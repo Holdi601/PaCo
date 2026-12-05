@@ -581,7 +581,7 @@ public partial class WebFlowTests : IClassFixture<PaCoFactory>
         }
 
         string[] pages = ["/Dashboard", "/Children", $"/Children/Edit/{child}", $"/Children/Stats/{child}", "/Devices",
-            $"/Devices/Log/{device}", $"/Devices/Location/{device}", "/Alerts", "/Family", "/Notifications", "/Account/Manage"];
+            $"/Devices/Log/{device}", $"/Devices/Location/{device}", $"/Children/PhoneApps/{child}", "/Alerts", "/Family", "/Notifications", "/Account/Manage"];
         foreach (var lang in PaCo.Shared.I18n.Languages.All)
         {
             var page = await b.GetStringAsync("/Account/Manage");

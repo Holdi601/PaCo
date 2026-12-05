@@ -33,12 +33,43 @@ public sealed class FamilyModel(PaCoDb db, UserManager<ParentUser> users, Accoun
     [BindProperty, Required(ErrorMessage = "Bitte E-Mail eingeben."), EmailAddress(ErrorMessage = "Ungültige E-Mail-Adresse.")]
     public string InviteEmail { get; set; } = "";
 
+    /// <summary>How long the children's data is kept (Datenschutz section).</summary>
+    public DataRetention Retention { get; private set; } = new();
+
     public async Task OnGetAsync()
     {
         Now = clock.GetUtcNow();
         MyId = ParentActions.UserId(User);
         var fid = family.FamilyId!.Value;
         Parents = await users.Users.Where(u => u.FamilyId == fid).OrderBy(u => u.DisplayName).ToListAsync();
+        Retention = (await db.Families.SingleAsync(f => f.Id == fid)).GetRetention();
+    }
+
+    /// <summary>
+    /// Saves how long each kind of data is kept – any number of days, or "für immer" (until the parents delete it).
+    /// Shorter times take effect within 10 minutes: older data is then deleted for good. Every parent of the family
+    /// may change it (they all see the same data anyway).
+    /// </summary>
+    public async Task<IActionResult> OnPostRetentionAsync(int? locationDays, bool locationForever, int? screenshotDays, bool screenshotForever,
+        int? alertDays, bool alertForever, int? logDays, bool logForever, int? statsDays, bool statsForever)
+    {
+        var fid = family.FamilyId!.Value;
+        var fam = await db.Families.SingleAsync(f => f.Id == fid);
+        var old = fam.GetRetention();
+        // An empty field keeps the previous time (unless "für immer" is ticked).
+        static int? Pick(bool forever, int? days, int? previous) => forever ? null : days ?? previous;
+        fam.SetRetention(new DataRetention
+        {
+            LocationDays = Pick(locationForever, locationDays, old.LocationDays),
+            ScreenshotDays = Pick(screenshotForever, screenshotDays, old.ScreenshotDays),
+            AlertDays = Pick(alertForever, alertDays, old.AlertDays),
+            LogDays = Pick(logForever, logDays, old.LogDays),
+            StatsDays = Pick(statsForever, statsDays, old.StatsDays),
+        });
+        await db.SaveChangesAsync();
+        log.LogInformation("Elternteil {User} ändert Aufbewahrungsfristen der Familie {Family}: {Retention}", ParentActions.UserId(User), fid, fam.RetentionJson);
+        TempData["Message"] = Ui.T("Gespeichert. Ältere Daten werden innerhalb von 10 Minuten endgültig gelöscht.");
+        return RedirectToPage(null, null, "retention");
     }
 
     public async Task<IActionResult> OnPostInviteAsync()

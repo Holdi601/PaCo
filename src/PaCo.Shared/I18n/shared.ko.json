@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "먼저 연습 문제 – 잠금 화면",
  "Gesperrte Website aufgerufen: {0}": "차단된 웹사이트에 접속했습니다: {0}",
  "KI-Chatbot benutzt: {0}": "AI 챗봇을 사용했습니다: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "새 규칙을 불러올 수 없었습니다. PaCo가 업데이트될 때까지 기존 규칙이 계속 적용됩니다."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "새 규칙을 불러올 수 없었습니다. PaCo가 업데이트될 때까지 기존 규칙이 계속 적용됩니다.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "휴대폰 사용 시간 외 – 잠금 화면",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "휴대폰 시계가 서버 시간과 {0}분 차이가 났습니다 – 수정되었습니다."
 }

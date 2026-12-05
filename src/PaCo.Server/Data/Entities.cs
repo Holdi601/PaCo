@@ -28,6 +28,47 @@ public sealed class Family
     public string? NtfyTopic { get; set; }
 
     public DateTimeOffset CreatedUtc { get; set; } = DateTimeOffset.UtcNow;
+
+    /// <summary>JSON <see cref="DataRetention"/>: how long the children's data is kept (empty = defaults).</summary>
+    public string? RetentionJson { get; set; }
+
+    public DataRetention GetRetention() =>
+        (string.IsNullOrEmpty(RetentionJson) ? new DataRetention() : PaCoJson.Deserialize<DataRetention>(RetentionJson)).Normalized();
+
+    public void SetRetention(DataRetention r) => RetentionJson = PaCoJson.Serialize(r.Normalized());
+}
+
+/// <summary>
+/// How long the server keeps the children's data – as long as the family wishes (Familie → Datenschutz): any number
+/// of days, or null = keep until the parents delete it. Defaults: location 30, screenshots 7, alarms and log 90,
+/// statistics 400 days.
+/// </summary>
+public sealed record DataRetention
+{
+    public const int MaxDays = 36500;
+
+    /// <summary>Location history (points and Wi-Fi scans).</summary>
+    public int? LocationDays { get; init; } = 30;
+
+    public int? ScreenshotDays { get; init; } = 7;
+
+    /// <summary>Alarm hits (keyword, app, text snippet).</summary>
+    public int? AlertDays { get; init; } = 90;
+
+    /// <summary>Device log (events, error logs) and public IP history.</summary>
+    public int? LogDays { get; init; } = 90;
+
+    /// <summary>Usage per day (apps, sites, time), exercise results, extra time and codes given.</summary>
+    public int? StatsDays { get; init; } = 400;
+
+    /// <summary>At least 1 day (today's data is always needed), at most 100 years.</summary>
+    public DataRetention Normalized() => new()
+    {
+        LocationDays = Clamp(LocationDays), ScreenshotDays = Clamp(ScreenshotDays), AlertDays = Clamp(AlertDays),
+        LogDays = Clamp(LogDays), StatsDays = Clamp(StatsDays),
+    };
+
+    private static int? Clamp(int? days) => days is { } d ? Math.Clamp(d, 1, MaxDays) : null;
 }
 
 public sealed class ParentUser : IdentityUser<Guid>
@@ -87,6 +128,18 @@ public sealed class Child : IFamilyScoped
 
     /// <summary>JSON array of process names.</summary>
     public string BlockedAppsJson { get; set; } = "[]";
+
+    /// <summary>JSON list of <see cref="EmergencyContact"/> – always reachable from the child's phone.</summary>
+    public string EmergencyContactsJson { get; set; } = "[]";
+
+    /// <summary>
+    /// JSON object package → <see cref="PhoneAppDecision"/>: the parents' decision for every app seen on the child's
+    /// phones. Null = no phone set up yet.
+    /// </summary>
+    public string? PhoneAppsJson { get; set; }
+
+    /// <summary>New phone apps are allowed without asking (the parents only get a notice). Default: they ask first.</summary>
+    public bool PhoneAppsAutoAllow { get; set; }
 
     /// <summary>JSON <see cref="WebFilterPolicy"/>.</summary>
     public string WebJson { get; set; } = "";
@@ -191,6 +244,20 @@ public sealed class Child : IFamilyScoped
 
     public void SetBlockedApps(IEnumerable<string> apps) => BlockedAppsJson = PaCoJson.Serialize(apps.ToArray());
 
+    public IReadOnlyList<EmergencyContact> GetEmergencyContacts() =>
+        PaCoJson.Deserialize<EmergencyContact[]>(string.IsNullOrEmpty(EmergencyContactsJson) ? "[]" : EmergencyContactsJson);
+
+    public void SetEmergencyContacts(IEnumerable<EmergencyContact> contacts) => EmergencyContactsJson = PaCoJson.Serialize(contacts.ToArray());
+
+    public Dictionary<string, PhoneAppDecision>? GetPhoneApps() =>
+        string.IsNullOrEmpty(PhoneAppsJson) ? null : PaCoJson.Deserialize<Dictionary<string, PhoneAppDecision>>(PhoneAppsJson);
+
+    public void SetPhoneApps(Dictionary<string, PhoneAppDecision> apps) => PhoneAppsJson = PaCoJson.Serialize(apps);
+
+    /// <summary>What goes into the signed rules: null until a phone was set up, then the allowed packages.</summary>
+    public IReadOnlyList<string>? AllowedPhoneApps() =>
+        GetPhoneApps()?.Where(a => a.Value.State == PhoneAppState.Allowed).Select(a => a.Key).Order(StringComparer.Ordinal).ToArray();
+
     public WebFilterPolicy GetWeb() => string.IsNullOrEmpty(WebJson) ? new WebFilterPolicy() : PaCoJson.Deserialize<WebFilterPolicy>(WebJson);
 
     public void SetWeb(WebFilterPolicy web) => WebJson = PaCoJson.Serialize(web);
@@ -248,6 +315,12 @@ public sealed class Device : IFamilyScoped
     /// <summary>JSON array of <see cref="InstalledApp"/> – the PC's Start menu programs (parents pick learning apps/aids).</summary>
     public string InstalledAppsJson { get; set; } = "[]";
 
+    /// <summary>
+    /// Phones: the apps reported at setup were allowed for the child (later apps wait for the parents). Set once, at
+    /// the first app list after a child was assigned.
+    /// </summary>
+    public bool PhoneAppsBaselineDone { get; set; }
+
     public IReadOnlyList<InstalledApp> GetInstalledApps() =>
         PaCoJson.Deserialize<InstalledApp[]>(string.IsNullOrEmpty(InstalledAppsJson) ? "[]" : InstalledAppsJson);
 
@@ -276,6 +349,9 @@ public sealed class Device : IFamilyScoped
 
     /// <summary>Location recording for this device (default off – parents decide).</summary>
     public LocationMode LocationMode { get; set; } = LocationMode.Off;
+
+    /// <summary>The child's Android phone (PaCo for Android) instead of a Windows PC.</summary>
+    public bool IsPhone => OsVersion?.StartsWith("Android", StringComparison.Ordinal) == true;
 
     /// <summary>"Jetzt orten" pressed at this time (pending until a newer fix arrives).</summary>
     public DateTimeOffset? LocateRequestedUtc { get; set; }
@@ -677,3 +753,23 @@ public sealed class ParentApp : IFamilyScoped
     public bool Revoked { get; set; }
 }
 
+public enum PhoneAppState
+{
+    /// <summary>New on the phone, paused until a parent decides.</summary>
+    Pending,
+    Allowed,
+    Blocked,
+}
+
+/// <summary>The parents' decision for one phone app (name as shown on the phone).</summary>
+public sealed record PhoneAppDecision
+{
+    public string Name { get; init; } = "";
+
+    public PhoneAppState State { get; init; }
+
+    /// <summary>First reported by a phone of the child.</summary>
+    public DateTimeOffset SeenUtc { get; init; }
+
+    public DateTimeOffset? DecidedUtc { get; init; }
+}

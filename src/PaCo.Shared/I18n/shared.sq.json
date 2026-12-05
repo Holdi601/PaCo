@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Fillimisht ushtrime – ekrani i kyçjes",
  "Gesperrte Website aufgerufen: {0}": "U hap një faqe interneti e bllokuar: {0}",
  "KI-Chatbot benutzt: {0}": "Përdor chatbot-i AI: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Rregullat e reja nuk mund të lexohen – ato ekzistuese mbeten aktive, derisa PaCo të përditësohet."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Rregullat e reja nuk mund të lexohen – ato ekzistuese mbeten aktive, derisa PaCo të përditësohet.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Jashtë kohës së telefonit – Ekrani i bllokuar",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Ora e telefonit ishte {0} minuta larg nga koha e serverit – u korrigjua."
 }

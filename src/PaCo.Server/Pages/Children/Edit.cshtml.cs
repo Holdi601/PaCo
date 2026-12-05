@@ -148,6 +148,10 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
     [BindProperty]
     public string? BlockedApps { get; set; }
 
+    /// <summary>"Name: number" per line, see <see cref="PaCo.Shared.EmergencyContacts.Parse"/>.</summary>
+    [BindProperty]
+    public string? EmergencyContacts { get; set; }
+
     [BindProperty]
     public bool BlockOtherBrowsers { get; set; }
 
@@ -220,6 +224,9 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
     /// <summary>Programs the child used in the last 30 days (process, display name) – blocked or allowed with a switch.</summary>
     public IReadOnlyList<(string Process, string Name)> KnownApps { get; private set; } = [];
 
+    /// <summary>Null = the child has no phone; otherwise the number of phone apps waiting for approval.</summary>
+    public int? PhoneAppsPending { get; private set; }
+
     /// <summary>Programs installed on the child's PCs (Start menu) – pick list for learning apps and aids.</summary>
     public IReadOnlyList<InstalledApp> InstalledApps { get; private set; } = [];
 
@@ -283,6 +290,9 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         if (!string.IsNullOrEmpty(ChildLanguage) && !Languages.IsSupported(ChildLanguage))
             ModelState.AddModelError(nameof(ChildLanguage), Ui.T("Bitte eine Sprache aus der Liste wählen."));
         await LoadKnownAppsAsync(id);
+        var (contacts, invalidContacts) = PaCo.Shared.EmergencyContacts.Parse(EmergencyContacts);
+        if (invalidContacts.Count > 0)
+            ModelState.AddModelError(nameof(EmergencyContacts), Ui.F("Diese Zeilen sind keine Telefonnummer: {0}", string.Join(" · ", invalidContacts)));
         if (!ModelState.IsValid) return Page();
 
         child.Name = Name.Trim();
@@ -310,6 +320,7 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         if (BlockOtherBrowsers) apps.AddRange(OtherBrowsers);
         else apps.RemoveAll(a => OtherBrowsers.Contains(a));
         child.SetBlockedApps(apps.Distinct(StringComparer.OrdinalIgnoreCase).Take(200));
+        child.SetEmergencyContacts(contacts);
 
         var sites = SplitLines(BlockedSites).Select(NormalizeSite).Where(s => s.Length > 0).ToList();
         foreach (var p in AddPresets.Where(SitePresets.ContainsKey)) sites.AddRange(SitePresets[p]);
@@ -435,6 +446,8 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
             From = d.WindowStart ?? new TimeOnly(7, 0),
             To = d.WindowEnd ?? new TimeOnly(20, 0),
         }).ToList();
+        EmergencyContacts = PaCo.Shared.EmergencyContacts.Format(c.GetEmergencyContacts());
+        PhoneAppsPending = c.GetPhoneApps()?.Count(a => a.Value.State == PhoneAppState.Pending);
         var apps = c.GetBlockedApps();
         BlockOtherBrowsers = OtherBrowsers.All(b => apps.Contains(b, StringComparer.OrdinalIgnoreCase));
         var knownSet = KnownApps.Select(k => k.Process).ToHashSet(StringComparer.OrdinalIgnoreCase);

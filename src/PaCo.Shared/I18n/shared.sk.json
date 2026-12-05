@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Najprv cvičenia – uzamknutá obrazovka",
  "Gesperrte Website aufgerufen: {0}": "Bolo otvorené zablokované webové sídlo: {0}",
  "KI-Chatbot benutzt: {0}": "Bol použitý AI chatbot: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nové pravidlá sa nepodarilo načítať – doterajšie zostávajú aktívne, kým sa aplikácia PaCo neaktualizuje."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nové pravidlá sa nepodarilo načítať – doterajšie zostávajú aktívne, kým sa aplikácia PaCo neaktualizuje.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Mimo času na telefón – uzamknutá obrazovka",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Hodiny v telefóne sa líšili od serverového času o {0} minút – opravené."
 }

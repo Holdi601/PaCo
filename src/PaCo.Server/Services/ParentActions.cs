@@ -161,6 +161,15 @@ public sealed class ParentActions(PaCoDb db, IFamilyContext family, TimeProvider
 
 public static class Format
 {
+    /// <summary>A number of days for texts: "1 Tag", "30 Tage", "1 Jahr", "2 Jahre".</summary>
+    public static string Days(int days) => days switch
+    {
+        1 => Ui.T("1 Tag"),
+        365 => Ui.T("1 Jahr"),
+        _ when days % 365 == 0 => Ui.F("{0} Jahre", days / 365),
+        _ => Ui.F("{0} Tage", days),
+    };
+
     public static string Duration(long seconds)
     {
         if (seconds < 60) return seconds <= 0 ? Ui.T("0 Min") : Ui.T("< 1 Min");

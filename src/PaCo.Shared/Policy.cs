@@ -123,6 +123,15 @@ public sealed record ChildPolicy
 
     public WebFilterPolicy Web { get; init; } = new();
 
+    /// <summary>People the child can always call and text on the phone, even when locked (see <see cref="EmergencyContact"/>).</summary>
+    public IReadOnlyList<EmergencyContact> EmergencyContacts { get; init; } = [];
+
+    /// <summary>
+    /// Phone apps (package names) the parents allowed. Every other app with an icon is paused on the phone – new apps
+    /// wait for the parents' approval. Null = no list yet (the phone's apps at setup are allowed by the server).
+    /// </summary>
+    public IReadOnlyList<string>? AllowedPhoneApps { get; init; }
+
     public AlertSettings Alerts { get; init; } = new();
 
     /// <summary>Tell the child (small notification) when the parents take a screenshot.</summary>

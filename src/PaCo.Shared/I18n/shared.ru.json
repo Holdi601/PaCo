@@ -68,5 +68,7 @@
  "Erst Übungen lösen – Sperrbildschirm": "Сначала упражнения – экран блокировки",
  "Gesperrte Website aufgerufen: {0}": "Попытка открыть заблокированный сайт: {0}",
  "KI-Chatbot benutzt: {0}": "Использован ИИ-чат-бот: {0}",
- "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Не удалось загрузить новые правила — прежние остаются активными, пока приложение PaCo не будет обновлено."
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Не удалось загрузить новые правила — прежние остаются активными, пока приложение PaCo не будет обновлено.",
+ "Außerhalb der Handyzeit – Sperrbildschirm": "Вне времени использования телефона – экран блокировки",
+ "Uhr des Handys wich {0} Minuten von der Serverzeit ab – korrigiert.": "Часы телефона отличались от серверного времени на {0} минут(ы) – исправлено."
 }

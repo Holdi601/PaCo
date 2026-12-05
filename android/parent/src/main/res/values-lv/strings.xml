@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo vecāku</string>
+    <string name="pair_title">Pieslēgties jūsu PaCo serverim</string>
+    <string name="pair_hint">Atveriet PaCo vietnē „Tālruņa paziņojumi“, nospiediet „Savienot tālruni“ un ar kameru nolasiet QR kodu – vai ievadiet servera adresi un kodu šeit.</string>
+    <string name="server_url">Servera adrese (https://…)</string>
+    <string name="pair_code">Kods (piemēram, K7QX-M2PA)</string>
+    <string name="pin_new">Jauns lietotnes PIN kods (vismaz 6 cipari)</string>
+    <string name="pin_repeat">Atkārtot lietotnes PIN kodu</string>
+    <string name="pin_explain">Lietotnes PIN kods aizsargā PaCo arī pret personām, kas zina telefona atbloķēšanas kodu. Lūdzu, neizmantojiet telefona PIN kodu.</string>
+    <string name="connect">Pievienoties</string>
+    <string name="connecting">Pieslēdzas…</string>
+    <string name="pin_too_short">PIN kodam ir jābūt vismaz 6 ciparu garumā.</string>
+    <string name="pin_mismatch">Abi PIN kodi nesakrīt.</string>
+    <string name="pin_trivial">Šī PIN kods ir pārāk viegli uzminams (piemēram, 123456 vai 111111).</string>
+    <string name="pair_failed">Savienojums neizdevās: %1$s</string>
+    <string name="pair_code_invalid">Kods ir nepareizs, jau izmantots vai beidzis derīguma termiņu. Lūdzu, izveidojiet jaunu kodu vietnē.</string>
+    <string name="locked_title">PaCo ir bloķēts</string>
+    <string name="enter_pin">Lietotnes PIN kods</string>
+    <string name="unlock">Atbloķēt</string>
+    <string name="use_fingerprint">Ar pirkstu nospiedumu / seju</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Nepareizs PIN. Atlikuši %1$d mēģinājumi, pēc tam lietotne atiestatīsies.</item>
+        <item quantity="zero">Nepareizs PIN. Atlikuši %1$d mēģinājumi, pēc tam lietotne atiestatīsies.</item>
+        <item quantity="one">Nepareizs PIN. Vēl %1$d mēģinājums, pēc tam lietotne atiestatīsies.</item>
+    </plurals>
+    <string name="wait_seconds">Pārāk daudz nepareizu mēģinājumu – lūdzu, pagaidiet %1$d sekundes.</string>
+    <string name="wiped">Lietotne tika atiestatīta pēc pārāk daudziem nepareiziem PIN kodiem. Lūdzu, no jauna izveidojiet savienojumu, izmantojot PaCo vietni.</string>
+    <string name="biometric_title">Atbloķēt PaCo</string>
+    <string name="biometric_cancel">Izmantot lietotnes PIN kodu</string>
+    <string name="biometric_changed">Šajā tālrunī ir pievienots pirkstu nospiedums vai seja. Drošības nolūkā, lūdzu, ievadiet lietotnes PIN kodu.</string>
+    <string name="biometric_offer">Atbloķēt arī ar pirkstu nospiedumu vai seju? (Tikai droša biometrika, nekad telefona PIN kods.)</string>
+    <string name="yes">Jā</string>
+    <string name="no">Nē</string>
+    <string name="channel_alarm">Trēks</string>
+    <string name="channel_info">Informācija</string>
+    <string name="channel_service">Savienojums</string>
+    <string name="service_text">Savienots ar %1$s – trauksmes signāli saņemti nekavējoties.</string>
+    <string name="service_offline">Nav savienojuma ar serveri – mēģiniet vēlreiz.</string>
+    <string name="public_alarm">PaCo: jauns brīdinājums</string>
+    <string name="removed">Šis tālrunis ir noņemts no PaCo vietnes. Lūdzu, izveidojiet savienojumu vēlreiz, lai saņemtu brīdinājumus.</string>
+    <string name="battery_hint">Lai trauksmes vienmēr tiktu saņemtas, ļaujiet lietotnei PaCo darboties fonā bez akumulatora ierobežojumiem.</string>
+    <string name="open_settings">Atvērt iestatījumus</string>
+</resources>

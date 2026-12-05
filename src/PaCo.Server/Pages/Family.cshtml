@@ -87,3 +87,41 @@
         </div>
     </div>
 </div>
+
+@{
+    var r = Model.Retention;
+}
+<section class="card mt-4" id="retention" aria-labelledby="retention-head">
+    <div class="card-header" id="retention-head"><span class="head-ico" aria-hidden="true"><span class="ico ico-shield" aria-hidden="true"></span></span>@T("Datenschutz: Wie lange Daten gespeichert werden")</div>
+    <div class="card-body">
+        <p class="small text-muted">@T("Ihr entscheidet, wie lange PaCo die Daten eurer Kinder aufbewahrt – beliebig viele Tage oder für immer. Was älter ist, löscht der Server automatisch und endgültig, auch aus der Statistik. Eine kürzere Zeit gilt sofort: ältere Daten sind dann innerhalb von 10 Minuten weg.")</p>
+        <form method="post" asp-page-handler="Retention">
+            <div class="row g-3">
+                @foreach (var (name, label, help, value) in new (string, string, string, int?)[]
+                {
+                    ("location", T("Standortverlauf"), T("Positionen der PCs und Handys (Handys melden sich jede Minute)."), r.LocationDays),
+                    ("screenshot", T("Bildschirmfotos"), T("Fotos, die ihr vom Bildschirm des Kindes angefordert habt."), r.ScreenshotDays),
+                    ("alert", T("Alarme"), T("Gefundene Warnwörter mit App und Textausschnitt."), r.AlertDays),
+                    ("log", T("Geräteprotokoll und IP-Verlauf"), T("Ereignisse der Geräte (Sperren, Codes, Warnungen), Internet-Adressen, Fehlerprotokolle."), r.LogDays),
+                    ("stats", T("Nutzungsstatistik"), T("Tägliche Bildschirmzeit, benutzte Apps und Websites, Übungsergebnisse, vergebene Zusatzzeit. Unter 30 Tagen fehlen dem Regel-Bereich die zuletzt benutzten Programme."), r.StatsDays),
+                })
+                {
+                    <fieldset class="col-md-6 col-xl-4">
+                        <legend class="form-label fw-semibold fs-6 mb-1">@label</legend>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <input id="ret-@name" name="@(name)Days" type="number" min="1" max="@DataRetention.MaxDays" step="1" inputmode="numeric"
+                                   value="@(value ?? 365)" class="form-control w-auto" aria-label="@F("{0}: Tage", label)" aria-describedby="ret-@name-help" />
+                            <span>@T("Tage")</span>
+                            <div class="form-check ms-2">
+                                <input class="form-check-input" type="checkbox" name="@(name)Forever" value="true" id="ret-@name-forever" checked="@(value is null)" />
+                                <label class="form-check-label" for="ret-@name-forever">@T("für immer")</label>
+                            </div>
+                        </div>
+                        <div id="ret-@name-help" class="form-text">@help</div>
+                    </fieldset>
+                }
+            </div>
+            <button class="btn btn-primary mt-3" data-confirm="@T("Speichern? Daten, die älter als die neuen Zeiten sind, werden endgültig gelöscht.")"><span class="ico ico-save" aria-hidden="true"></span>@T("Speichern")</button>
+        </form>
+    </div>
+</section>

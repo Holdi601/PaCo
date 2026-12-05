@@ -40,14 +40,16 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
   Suchen, Fenstertiteln und Chats werden **lokal** erkannt. Gemeldet wird nur der Treffer mit kurzem Ausschnitt,
   **sofort als Push aufs Handy** über die **PaCo-Eltern-App für Android** (direkt vom eigenen Server, ohne Google-Dienste; eigene App-PIN, damit ein Kind, das den Handy-Code kennt, sie nicht öffnen kann) oder alternativ ein selbst gehostetes [ntfy](https://ntfy.sh). Bei Suizid-Stichwörtern sieht das
   Kind ein Hilfsangebot.
-- **Bildschirmfoto auf Knopfdruck**: verschlüsselt gespeichert, nur für die eigene Familie sichtbar, nach 7 Tagen gelöscht.
+- **Bildschirmfoto auf Knopfdruck**: verschlüsselt gespeichert, nur für die eigene Familie sichtbar, standardmäßig nach 7 Tagen gelöscht.
   Das Kind wird optional informiert.
 - **Familie**: Eltern laden weitere Elternteile in ihre Familie ein.
 - **Sicherheits-Check** des Kinder-PCs (beim Einrichten und täglich): Standardkonto, Admin-Passwort, UAC,
   Virenschutz, Firewall, SmartScreen, Gastkonto, Auto-Login. Wo möglich mit automatischer Korrektur.
 - **Auto-Update** der PCs auf Knopfdruck. Updates kommen nur über den eigenen Server und nur signiert.
 - **Standort** pro Gerät (aus / auf Anforderung / alle 15 Minuten) über den Windows-Ortungsdienst, mit Karte
-  (OpenStreetMap) und IP-Verlauf. Funktioniert auch am Anmeldebildschirm, z. B. bei Diebstahl. Speicherung 30 Tage.
+  (OpenStreetMap) und IP-Verlauf. Funktioniert auch am Anmeldebildschirm, z. B. bei Diebstahl. Speicherung standardmäßig 30 Tage.
+- **Aufbewahrung nach Wunsch der Familie** (Familie → Datenschutz): Standortverlauf, Bildschirmfotos, Alarme,
+  Geräteprotokoll und Nutzungsstatistik werden nach beliebig vielen Tagen automatisch gelöscht – oder für immer behalten.
 
 - **39 Sprachen**: alle EU-Amtssprachen, weitere europäische Sprachen (u. a. Norwegisch, Isländisch, Ukrainisch,
   Türkisch, Serbisch) sowie Chinesisch (vereinfacht und traditionell/Taiwan), Japanisch und Koreanisch. Jedes

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Pares</string>
+    <string name="pair_title">Connecteu-vos al vostre servidor PaCo</string>
+    <string name="pair_hint">Obriu la pàgina web de PaCo «Notificacions del telèfon», premeu «Connectar el telèfon» i escanegeu el codi QR amb la càmera – o bé introduïu aquí l\'adreça del servidor i el codi.</string>
+    <string name="server_url">Adreça del servidor (https://…)</string>
+    <string name="pair_code">Codi (p. ex., K7QX-M2PA)</string>
+    <string name="pin_new">Nova PIN de l\'aplicació (mínim 6 dígits)</string>
+    <string name="pin_repeat">Repetiu el PIN de l’aplicació</string>
+    <string name="pin_explain">El PIN de l\'aplicació protegeix PaCo també davant d\'algú que conegui el codi de desbloqueig del telèfon. Si us plau, no utilitzeu el PIN del telèfon.</string>
+    <string name="connect">Connectar</string>
+    <string name="connecting">Connectant…</string>
+    <string name="pin_too_short">El PIN ha de tenir com a mínim 6 dígits.</string>
+    <string name="pin_mismatch">Els dos PIN no són iguals.</string>
+    <string name="pin_trivial">Aquest PIN és massa fàcil d\'endevinar (p. ex., 123456 o 111111).</string>
+    <string name="pair_failed">Error en la connexió: %1$s</string>
+    <string name="pair_code_invalid">El codi és incorrecte, ja s\'ha utilitzat o ha caducat. Si us plau, genereu-ne un nou al lloc web.</string>
+    <string name="locked_title">PaCo està bloquejat</string>
+    <string name="enter_pin">PIN de l\'aplicació</string>
+    <string name="unlock">Desbloquejar</string>
+    <string name="use_fingerprint">Amb empremta dactilar / cara</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN incorrecta. Encara teniu %1$d intents, després l\'aplicació es reiniciarà.</item>
+        <item quantity="one">PIN incorrecta. Encara queda %1$d intent, després l\'aplicació es restablirà.</item>
+        <item quantity="many">PIN incorrecta. Encara teniu %1$d intents, després l\'aplicació es reiniciarà.</item>
+    </plurals>
+    <string name="wait_seconds">Massa intents incorrectes – si us plau, espereu %1$d segons.</string>
+    <string name="wiped">L\'aplicació s\'ha restablert després de massa PINs incorrectes. Si us plau, torneu a connectar-la mitjançant el lloc web de PaCo.</string>
+    <string name="biometric_title">Desbloquejar PaCo</string>
+    <string name="biometric_cancel">Utilitzar el PIN de l\'aplicació</string>
+    <string name="biometric_changed">S\'ha afegit una empremta dactilar o un rostre a aquest telèfon. Per seguretat, introduïu el PIN de l\'aplicació.</string>
+    <string name="biometric_offer">Desbloquejar també amb empremta dactilar o reconeixement facial? (Només biometria segura, mai el PIN del telèfon.)</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="channel_alarm">Alarma</string>
+    <string name="channel_info">Informació</string>
+    <string name="channel_service">Connexió</string>
+    <string name="service_text">Connectat amb %1$s – les alarmes arriben immediatament.</string>
+    <string name="service_offline">No hi ha connexió amb el servidor – torna-ho a provar.</string>
+    <string name="public_alarm">PaCo: nova alarma</string>
+    <string name="removed">Aquest telèfon s\'ha eliminat del lloc web de PaCo. Torneu a connectar-lo per rebre alertes.</string>
+    <string name="battery_hint">Perquè les alarmes sempre arribin, permet que PaCo s\'executi en segon pla sense restriccions de bateria.</string>
+    <string name="open_settings">Obre la configuració</string>
+</resources>
