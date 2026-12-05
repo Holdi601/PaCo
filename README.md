@@ -26,7 +26,7 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
   hilft nicht. Er hört auf, sobald der Code eingegeben, eine Übung gelöst oder Zeit gegeben wird, oder wenn das Gerät
   ausgeschaltet bzw. sein Bildschirm gesperrt wird. Nie während eines Telefonats; danach kommt die alte Lautstärke zurück.
 - **Ganze Themen sperren** (Soziale Netzwerke, Videos, YouTube, Online-Spiele, Glücksspiel, anonyme Chats,
-  Pornografie) – am PC die passenden Seiten, am Handy die passenden Apps. Pornografie sperrt PaCo zusätzlich über einen
+  Pornografie) – die passenden Seiten am PC und am Handy, dazu am Handy die passenden Apps. Pornografie sperrt PaCo zusätzlich über einen
   Familien-Filter (DNS von Cloudflare for Families) im Browser am PC und auf dem ganzen Handy. Mit einem **Themen-Code**
   lässt sich ein gesperrtes Thema für eine Weile öffnen, z. B. als Belohnung nach einer erledigten Aufgabe (gedacht auch
   für Therapien). Pornografie und Glücksspiel lassen sich nur für Profile öffnen, die als **volljährig** markiert sind.
@@ -79,6 +79,15 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
 - Ein einziges Installationsprogramm mit eingebauter .NET-Laufzeit. Es braucht keine Vorinstallation (Windows 10/11, x64).
 - Das Programm von der Website laden, im Admin-Konto starten und die Kinderkonten ankreuzen. Fertig.
 - Warnungen 10 / 5 / 1 Minute vor Ablauf, Restzeit im Infobereich
+
+**Auf dem Kinder-Handy (Android, [Details](src/PaCo.Android/README.md))**
+- PaCo wird als Geräteverwaltung eingerichtet (QR-Code beim Einrichten des Handys) und lässt sich vom Kind nicht
+  entfernen. Telefon, SMS und die Notfallkontakte der Eltern gehen immer.
+- Handyzeit, Zeitgruppen und Lern-Apps wie am PC; neue Apps warten auf das OK der Eltern
+- **Webfilter für alle Apps**: gesperrte Seiten und Themen, SafeSearch, YouTube-Jugendschutz und der Familien-Filter
+  laufen über einen Namensfilter (DNS) als dauerhaftes VPN, das das Kind nicht abschalten kann. Chrome, Edge und Brave
+  bekommen zusätzlich die Browser-Regeln (auch einzelne Seiten, keine Inkognito-Tabs). Aufrufe gesperrter Seiten und
+  KI-Chatbots erscheinen in den Ereignissen wie beim PC.
 
 ## Aufbau
 

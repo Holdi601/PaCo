@@ -27,7 +27,13 @@ internal sealed class Guard
     /// <summary>Apps PaCo paused (so they can be resumed exactly).</summary>
     private readonly HashSet<string> _paused = new(StringComparer.Ordinal);
     private Dictionary<string, string> _labels = new(StringComparer.Ordinal);
+    private HashSet<string> _browsers = new(StringComparer.Ordinal);
     private DateTimeOffset _labelsAt;
+
+    /// <summary>When a blocked site (key: site) or chatbot (key: day|bot) was last reported – no flood of events.</summary>
+    private readonly Dictionary<string, DateTimeOffset> _webReported = new(StringComparer.Ordinal);
+    /// <summary>When PaCo last started the web filter itself (elapsed realtime, ms).</summary>
+    private long _filterStartAt = -60_000;
     private string? _foreground;
     private long _usageQueriedTo;
     private double _fraction;
@@ -76,6 +82,7 @@ internal sealed class Guard
             try { Accept(env, dev); }
             catch (Exception ex) { Log.Error("Gespeicherte Regeln ungültig", ex); }
         }
+        DnsVpn.Lookup = OnLookup;
     }
 
     public DateTimeOffset Now()
@@ -140,7 +147,12 @@ internal sealed class Guard
         var inUse = pm.IsInteractive && !km.IsKeyguardLocked
             && _foreground != ctx.PackageName && !IsDialer(ctx, _foreground);
 
-        if (DateTimeOffset.UtcNow - _labelsAt > TimeSpan.FromMinutes(5)) { _labels = Owner.LaunchableApps(); _labelsAt = DateTimeOffset.UtcNow; }
+        if (DateTimeOffset.UtcNow - _labelsAt > TimeSpan.FromMinutes(5))
+        {
+            _labels = Owner.LaunchableApps();
+            _browsers = Owner.Browsers();
+            _labelsAt = DateTimeOffset.UtcNow;
+        }
         // Time groups the app in front belongs to (the app's name stands in for the PC's program description, so a
         // learning group only counts the app the parents picked from the list).
         var fg = _foreground is { } f && !neverPause.Contains(f) ? f : null;
@@ -221,7 +233,12 @@ internal sealed class Guard
         // Apps of blocked topics (e.g. social networks) – unless opened with a topic code; adult content via the family DNS filter.
         foreach (var t in topics)
             pause.UnionWith(_labels.Keys.Where(p => t.PhoneApps.Contains(p, StringComparer.OrdinalIgnoreCase)));
-        Owner.SetFamilyDns(topics.Any(t => t.FamilyDns));
+        // AI chatbot apps: paused if the parents block chatbots, reported once a day if they want to know.
+        if (child.Web.AiChatbots == AiChatbotMode.Block && !child.Paused)
+            pause.UnionWith(_labels.Keys.Where(AiChatbots.IsPhoneApp));
+        else if (child.Web.AiChatbots == AiChatbotMode.Report && !child.Paused && inUse && fg is not null && AiChatbots.IsPhoneApp(fg))
+            ReportWeb(child, DeviceEventKind.AiChatbot, fg, LocText.Of("KI-Chatbot benutzt: {0}", _labels.GetValueOrDefault(fg, fg)));
+        ApplyWebFilter(ctx, child, topics, exhausted);
         // Apps the parents have not allowed (new ones wait for their OK on the website, see AllowedPhoneApps).
         var waiting = new List<string>();
         if (child.AllowedPhoneApps is { } allowedApps)
@@ -287,6 +304,56 @@ internal sealed class Guard
                 ChildId = child.ChildId, Allowed = eval.Allowed, RemainingSeconds = eval.RemainingSeconds, Reason = eval.Reason,
                 UsedTodaySeconds = used, Active = pm.IsInteractive, LockShown = !eval.Allowed, CurrentApp = ForegroundLabel,
             };
+        }
+    }
+
+    /// <summary>
+    /// The web rules of the PC on the phone: the DNS filter (every app; blocked sites, SafeSearch, family filter) and
+    /// the browser policies (Chrome, Edge – also single pages, no incognito). Blocked topics and the sites of time groups
+    /// whose time is used up count, as on the PC.
+    /// </summary>
+    private void ApplyWebFilter(Context ctx, ChildPolicy child, IReadOnlyList<WebTopic> topics, List<TimeGroup> exhausted)
+    {
+        var web = WebTopics.Apply(child.Web, topics);
+        if (exhausted.Any(g => g.Sites.Count > 0))
+            web = web with { BlockedSites = web.BlockedSites.Concat(exhausted.SelectMany(g => g.Sites)).Distinct(StringComparer.OrdinalIgnoreCase).ToList() };
+        DnsVpn.SetRules(DnsRules.From(web));
+        Owner.SetFilter(true);
+        if (!DnsVpn.Running && SystemClock.ElapsedRealtime() - _filterStartAt > 60_000)
+        {
+            _filterStartAt = SystemClock.ElapsedRealtime();
+            DnsVpn.Start(ctx);
+        }
+        Owner.SetBrowserPolicies(web);
+        // Adult content: the filter asks the family resolver. Only if the filter does not come up does "Private DNS"
+        // stand in (with it, Android would ask that server directly and skip the filter).
+        Owner.SetFamilyDns(web.FamilyDns && !DnsVpn.Running && SystemClock.ElapsedRealtime() - _filterStartAt > 20_000);
+    }
+
+    /// <summary>The DNS filter saw a blocked site or a chatbot – reported only if a browser is in front (not apps in the background).</summary>
+    private void OnLookup(DnsDecision d)
+    {
+        var child = Child;
+        if (child is null || child.Paused || _foreground is not { } fg || !_browsers.Contains(fg)) return;
+        if (d.Verdict == DnsVerdict.Block && d.Site is { } site)
+            ReportWeb(child, DeviceEventKind.SiteBlocked, site, LocText.Of("Gesperrte Website aufgerufen: {0}", site));
+        else if (d.Chatbot is { } bot)
+            ReportWeb(child, DeviceEventKind.AiChatbot, bot, LocText.Of("KI-Chatbot benutzt: {0}", bot));
+    }
+
+    /// <summary>Blocked sites at most every 10 minutes per site, chatbots once a day each (as on the PC).</summary>
+    private void ReportWeb(ChildPolicy child, DeviceEventKind kind, string what, LocText text)
+    {
+        lock (Gate)
+        {
+            var now = Now();
+            var perDay = kind == DeviceEventKind.AiChatbot;
+            var key = perDay ? $"{FamilyClock.DayKey(FamilyClock.Day(now, FamilyClock.Resolve(Policy?.TimeZoneId ?? "")))}|{what}" : what;
+            if (_webReported.TryGetValue(key, out var at) && (perDay || now - at < TimeSpan.FromMinutes(10))) return;
+            if (_webReported.Count > 500) _webReported.Clear();
+            _webReported[key] = now;
+            State.AddEvent(kind, text, child.ChildId);
+            _dirty = true;
         }
     }
 

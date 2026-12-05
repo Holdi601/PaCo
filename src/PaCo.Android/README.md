@@ -53,10 +53,33 @@ Warnings come as notifications 5 and 1 minute before the end of the phone time, 
   the alarm channel (`USAGE_ALARM`), with the alarm volume put back to the maximum every tick and restored afterwards.
   Never during a call, while ringing or while a learning app is in use. A "total silence" Do Not Disturb mode may
   still mute it.
-- **Topics**: the apps of blocked topics are paused. If "pornography" is blocked, the phone uses the family DNS
-  resolver as Private DNS (`family.cloudflare-dns.com`) and the child cannot change it (`DISALLOW_CONFIG_PRIVATE_DNS`).
-  A topic code opens the topic (apps and DNS) until its time is over. Blocking single sites comes with milestone 3.
+- **Topics**: the apps of blocked topics are paused and their sites blocked (web filter below). A topic code opens the
+  topic (apps, sites, family filter) until its time is over.
 - **Battery**: level and charging state go to the server with every sync.
+
+## Web filter
+
+The same web rules as on the PCs (blocked sites, topics, SafeSearch, YouTube restricted mode, AI chatbots, sites of
+time groups whose time is used up), in two layers:
+
+- **DNS filter for every app** (`DnsVpn`): a local VPN that carries nothing but name lookups – all other traffic goes
+  past it as before. PaCo is the **always-on VPN** set by the device owner, so it starts at boot and the child cannot
+  switch it off or set up another VPN (`DISALLOW_CONFIG_VPN`). Blocked sites "do not exist"; Google, Bing, DuckDuckGo
+  and YouTube answer with their safe variant (`forcesafesearch.google.com`, `restrict.youtube.com`, …). With adult
+  content blocked, every lookup goes to Cloudflare for Families (`1.1.1.3`), without fallback. Other resolvers are cut
+  off: known DNS-over-HTTPS names do not resolve, public resolver addresses (8.8.8.8, 1.1.1.1, …) are routed into the
+  VPN where only plain DNS is answered, and Firefox's canary name tells it to leave its own DoH off. Not in lockdown
+  mode – that would cut off all non-DNS traffic; if the filter ever does not run, Private DNS with the family filter
+  stands in for adult content.
+- **Browser policies** (managed configuration for Chrome, Edge and Brave): the blocklist incl. single pages
+  (`youtube.com/shorts`), SafeSearch, YouTube restricted mode, no incognito tabs, no DNS over HTTPS of their own, and
+  Chrome's own adult filter when adult content is blocked. Chrome shows its "blocked by your administrator" page.
+- **Reports**: a lookup of a blocked site while a browser is in front is reported like on the PC ("Gesperrte Website
+  aufgerufen", at most every 10 minutes per site); AI chatbots once a day (sites and the known chatbot apps, which
+  are paused if the parents block chatbots).
+
+Not covered: apps with their own encrypted DNS to unlisted servers or by IP address, and VPN/proxy apps – the latter
+need the parents' approval like every app.
 
 ## Location
 
@@ -78,6 +101,6 @@ However limited the phone is, the child can **always** reach help:
    usage, time rules, pausing all apps except the always-allowed ones when time is up, lock screen with time left,
    unlock codes and emergency contacts, location every minute, new apps wait for the parents' approval.
 2. **Apps** (done): time groups with daily limits, learning apps (also after the time is up), blocked apps, warnings.
-3. **Web filter**: local DNS filter as always-on VPN (blocked sites, adult content via a family DNS resolver,
-   SafeSearch), Chrome managed configuration.
+3. **Web filter** (done): local DNS filter as always-on VPN (blocked sites, adult content via a family DNS resolver,
+   SafeSearch), browser policies for Chrome/Edge/Brave, blocked-site and chatbot reports.
 4. **Alarms and exercises**: keyword alarms from notifications (chats), exercises on the phone for extra time.

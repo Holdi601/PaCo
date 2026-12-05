@@ -27,6 +27,15 @@ public static class AiChatbots
     /// <summary>Process names (without .exe) of AI desktop apps.</summary>
     public static readonly IReadOnlyList<string> Apps = ["chatgpt", "claude", "perplexity", "copilot", "deepseek"];
 
+    /// <summary>Package names of AI chatbot apps on Android.</summary>
+    public static readonly IReadOnlyList<string> PhoneApps =
+    [
+        "com.openai.chatgpt", "com.anthropic.claude", "com.google.android.apps.bard", "ai.perplexity.app.android",
+        "com.deepseek.chat", "com.microsoft.copilot", "ai.x.grok", "ai.character.app", "ai.mistral.chat",
+    ];
+
+    public static bool IsPhoneApp(string package) => PhoneApps.Contains(package, StringComparer.OrdinalIgnoreCase);
+
     /// <summary>The chatbot site <paramref name="host"/> belongs to, or null.</summary>
     public static string? MatchSite(string host) => Sites.FirstOrDefault(s => TimeGroups.SiteMatches(host, s));
 

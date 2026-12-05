@@ -34,6 +34,8 @@ internal static class Owner
             UserManager.DisallowAppsControl,
             // Location stays on, so the parents always see where the phone is (what PaCo records is their choice).
             UserManager.DisallowConfigLocation,
+            // The web filter is PaCo's always-on VPN – no other VPN, no switching it off.
+            UserManager.DisallowConfigVpn,
         };
         if (Build.VERSION.SdkInt >= BuildVersionCodes.Q)
         {
@@ -82,12 +84,15 @@ internal static class Owner
                      UserManager.DisallowRemoveUser, UserManager.DisallowConfigDateTime, UserManager.DisallowInstallUnknownSources,
                      UserManager.DisallowAppsControl, UserManager.DisallowConfigLocation, UserManager.DisallowDebuggingFeatures,
                      UserManager.DisallowInstallUnknownSourcesGlobally, UserManager.DisallowConfigPrivateDns,
+                     UserManager.DisallowConfigVpn,
                  })
         {
             try { Dpm.ClearUserRestriction(Admin, r); }
             catch (Exception ex) { Log.Warn($"Einschränkung {r} aufheben: {ex.Message}"); }
         }
         SetFamilyDns(false);
+        SetFilter(false);
+        SetBrowserPolicies(null);
         try
         {
             Dpm.SetAutoTimeRequired(Admin, false);
@@ -129,6 +134,71 @@ internal static class Owner
         });
     }
 
+    private static bool? _filter;
+
+    /// <summary>
+    /// The web filter (<see cref="DnsVpn"/>) as always-on VPN: the system starts it at boot and restarts it, and the
+    /// child cannot switch it off or set up another VPN (<see cref="UserManager.DisallowConfigVpn"/>). Not in lockdown
+    /// mode: the filter only carries name lookups, and lockdown would cut off all other traffic. Should the filter not
+    /// run, "Private DNS" keeps adult content out (see <see cref="SetFamilyDns"/>).
+    /// </summary>
+    public static void SetFilter(bool on)
+    {
+        if (!IsOwner || _filter == on) return;
+        try
+        {
+            Dpm.SetAlwaysOnVpnPackage(Admin, on ? Ctx.PackageName : null, false);
+            _filter = on;
+            Log.Info(on ? "Webfilter als dauerhaftes VPN eingetragen" : "Webfilter (dauerhaftes VPN) ausgetragen");
+        }
+        catch (Exception ex) { Log.Error("Dauerhaftes VPN", ex); }
+        if (!on) DnsVpn.Stop(Ctx);
+    }
+
+    /// <summary>Browsers that read Chromium policies as managed configuration (set by the device owner).</summary>
+    private static readonly string[] ChromiumBrowsers =
+        ["com.android.chrome", "com.chrome.beta", "com.chrome.dev", "com.chrome.canary", "com.microsoft.emmx", "com.brave.browser"];
+
+    private static string? _browserKey;
+
+    /// <summary>
+    /// The browser rules of the PC for Chrome, Edge and Brave on the phone: blocked sites (also single pages), SafeSearch,
+    /// YouTube restricted mode, no incognito tabs, and no DNS over HTTPS of their own (every lookup goes through
+    /// PaCo's filter). Null removes them.
+    /// </summary>
+    public static void SetBrowserPolicies(WebFilterPolicy? web)
+    {
+        if (!IsOwner) return;
+        var key = web is null ? "" : PaCoJson.Serialize(web);
+        if (key == _browserKey) return;
+        foreach (var pkg in ChromiumBrowsers)
+        {
+            try { Dpm.SetApplicationRestrictions(Admin, pkg, web is null ? new Bundle() : ChromiumPolicies(web, edge: pkg == "com.microsoft.emmx")); }
+            catch (Exception ex) { Log.Warn($"Browser-Regeln {pkg}: {ex.Message}"); }
+        }
+        _browserKey = key;
+        Log.Info(web is null ? "Browser-Regeln entfernt" : $"Browser-Regeln gesetzt ({web.BlockedSites.Count} gesperrte Seiten)");
+    }
+
+    private static Bundle ChromiumPolicies(WebFilterPolicy web, bool edge)
+    {
+        var b = new Bundle();
+        var sites = web.BlockedSites.AsEnumerable();
+        if (web.AiChatbots == AiChatbotMode.Block) sites = sites.Concat(AiChatbots.Sites);
+        var list = sites.Where(s => !string.IsNullOrWhiteSpace(s)).Select(s => s.Trim()).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        if (list.Length > 0) b.PutStringArray("URLBlocklist", list);
+        if (web.BlockPrivateBrowsing) b.PutInt(edge ? "InPrivateModeAvailability" : "IncognitoModeAvailability", 1);
+        if (web.ForceSafeSearch)
+        {
+            b.PutBoolean("ForceGoogleSafeSearch", true);
+            if (edge) b.PutInt("ForceBingSafeSearch", 2); // strict
+        }
+        if (web.YouTubeRestricted) b.PutInt("ForceYouTubeRestrict", 2); // strict
+        b.PutString("DnsOverHttpsMode", "off");
+        if (web.FamilyDns) b.PutInt("SafeSitesFilterBehavior", 1); // the browser's own adult filter on top
+        return b;
+    }
+
     /// <summary>
     /// Apps that are NEVER paused, so the child can always reach help: the phone app, the SMS app, contacts, the
     /// alarm clock, the home screen, keyboards, system settings and PaCo itself. Plus what the parents allow always.
@@ -158,6 +228,14 @@ internal static class Owner
         foreach (var i in ime?.EnabledInputMethodList ?? []) set.Add(i.PackageName!);
         foreach (var a in alsoAllowed ?? []) set.Add(a);
         return set;
+    }
+
+    /// <summary>Web browsers: apps that open any web address (blocked sites are only reported while one is in front).</summary>
+    public static HashSet<string> Browsers()
+    {
+        var intent = new Intent(Intent.ActionView, global::Android.Net.Uri.Parse("https://example.com/")).AddCategory(Intent.CategoryBrowsable);
+        return Ctx.PackageManager!.QueryIntentActivities(intent, PackageInfoFlags.MatchAll)
+            .Select(r => r.ActivityInfo?.PackageName).OfType<string>().ToHashSet(StringComparer.Ordinal);
     }
 
     /// <summary>Apps with an icon on the home screen (what a child can open).</summary>

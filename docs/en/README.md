@@ -28,7 +28,7 @@ to that child, only today, and only once.
   once the code is entered, an exercise is solved or time is given, or when the device is switched off or its screen
   locked. Never during a phone call; the previous volume comes back afterwards.
 - **Block whole topics** (social networks, videos, YouTube, online games, gambling, anonymous chats, pornography) – the
-  matching sites on the PC, the matching apps on the phone. Pornography is also blocked through a family filter (DNS
+  matching sites on the PC and the phone, plus the matching apps on the phone. Pornography is also blocked through a family filter (DNS
   from Cloudflare for Families) in the browser on the PC and on the whole phone. A **topic code** opens a blocked topic
   for a while, e.g. as a reward after a finished task (also meant for therapy). Pornography and gambling can only be
   opened for profiles marked **of age**.
@@ -81,6 +81,15 @@ hints). Alert keywords are available in every language, and the help offer lists
 - A single installer with built-in .NET runtime. No pre-installation required (Windows 10/11, x64).
 - Download the program from the website, start it in the admin account and tick the child accounts. Done.
 - Warnings 10 / 5 / 1 minute before expiry, remaining time in system tray
+
+**On the child's phone (Android, [details](../../src/PaCo.Android/README.md))**
+- PaCo is set up as device owner (QR code when setting up the phone) and the child cannot remove it. Calls, SMS and
+  the parents' emergency contacts always work.
+- Phone time, time groups and learning apps as on the PC; new apps wait for the parents' OK
+- **Web filter for every app**: blocked sites and topics, SafeSearch, YouTube restricted mode and the family filter run
+  through a name filter (DNS) as always-on VPN that the child cannot switch off. Chrome, Edge and Brave also get the
+  browser rules (single pages too, no incognito tabs). Visits to blocked sites and AI chatbots show up in the events
+  as on the PC.
 
 ## Structure
 
