@@ -184,6 +184,7 @@ public sealed class MainActivity : Activity
             Heading(title);
             Text(text);
             Text(L.In(lang, "Telefonieren und SMS gehen immer – unten findest du deine wichtigsten Kontakte."));
+            RenderLearning(lang);
             RenderCode(lang);
         }
         else
@@ -192,6 +193,10 @@ public sealed class MainActivity : Activity
             Text(eval?.RemainingSeconds is { } left
                 ? L.In(lang, "Noch {0} Minuten Handyzeit heute.", (int)Math.Ceiling(left / 60.0))
                 : L.In(lang, "Heute ist deine Handyzeit nicht begrenzt."));
+            foreach (var (name, groupLeft) in g.GroupsLeft)
+                Text(groupLeft == 0
+                    ? L.In(lang, "Deine Zeit für „{0}“ ist für heute aufgebraucht.", name)
+                    : L.In(lang, "Noch {0} Min für „{1}“", (groupLeft + 59) / 60, name));
             RenderCode(lang);
         }
         if (g.WaitingApps.Count > 0)
@@ -200,6 +205,26 @@ public sealed class MainActivity : Activity
             Text(L.In(lang, "Diese Apps sind pausiert, bis deine Eltern sie erlauben: {0}", string.Join(", ", g.WaitingApps)));
         }
         RenderEmergency(child);
+    }
+
+    /// <summary>Phone time over, but learning apps may still be used (if the parents allowed learning after the time).</summary>
+    private void RenderLearning(string lang)
+    {
+        var g = Guard.Instance;
+        if (g.LearningApps.Count == 0)
+        {
+            if (g.LearningLeft == 0 && g.Child?.LearningAfterExpiry == true) Text(L.In(lang, "Lernzeit für heute aufgebraucht"));
+            return;
+        }
+        Header(L.In(lang, "Lernmodus"));
+        if (g.LearningLeft is { } left)
+            Text(left <= 60 ? L.In(lang, "Noch 1 Minute Lernzeit") : L.In(lang, "Noch {0} Minuten Lernzeit", (left + 59) / 60));
+        foreach (var (package, label) in g.LearningApps)
+        {
+            var launch = PackageManager?.GetLaunchIntentForPackage(package);
+            if (launch is null) continue;
+            AddButton(label, () => { StartActivity(launch); return Task.CompletedTask; });
+        }
     }
 
     private void RenderCode(string lang)

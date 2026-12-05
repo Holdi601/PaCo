@@ -35,6 +35,16 @@ the child's rules page). The signed rules carry the allowed packages (`AllowedPh
 icon stays paused – except the always-reachable apps below. APK files from other sources cannot be installed at all
 (`DISALLOW_INSTALL_UNKNOWN_SOURCES`). Optional per child: allow new store apps automatically (notice only).
 
+## Time groups and learning apps
+
+The child's time groups from the website apply on the phone too (package names stand in for program names; pick them
+from the app list in the group). A **limited group** (e.g. games 1 h a day, summed with the child's PCs) pauses its
+apps when the time is used up. Apps in a **learning group** use up no phone time while the day's learning time
+lasts; the app's name stands in for the program description, so only the app the parents picked counts. If the
+parents allow learning after the time is up, the lock screen lists the learning apps with a button each – everything
+else stays paused until the learning time is used up. Apps blocked on the website are paused if installed.
+Warnings come as notifications 5 and 1 minute before the end of the phone time, a group's time or the learning time.
+
 ## Location
 
 Phones report their position **every minute** (mode "Dauerhaft", the default for phones; "Jetzt orten" and "Aus" as
@@ -54,7 +64,7 @@ However limited the phone is, the child can **always** reach help:
 1. **Foundation** (done): device owner + protections, QR and USB setup, pairing and sync, time counting from app
    usage, time rules, pausing all apps except the always-allowed ones when time is up, lock screen with time left,
    unlock codes and emergency contacts, location every minute, new apps wait for the parents' approval.
-2. **Apps**: time groups (e.g. games 1 h), per-app limits.
+2. **Apps** (done): time groups with daily limits, learning apps (also after the time is up), blocked apps, warnings.
 3. **Web filter**: local DNS filter as always-on VPN (blocked sites, adult content via a family DNS resolver,
    SafeSearch), Chrome managed configuration.
 4. **Alarms and exercises**: keyword alarms from notifications (chats), exercises on the phone for extra time.

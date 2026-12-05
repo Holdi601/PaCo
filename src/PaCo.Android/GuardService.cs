@@ -142,7 +142,7 @@ internal static class Syncer
 
         // Apps with an icon (for the parents' choice) – only sent when the list changed.
         var apps = Owner.LaunchableApps().OrderBy(a => a.Key, StringComparer.Ordinal)
-            .Select(a => new InstalledApp { Process = a.Key, Name = a.Value }).ToList();
+            .Select(a => new InstalledApp { Process = a.Key, Name = a.Value, Description = a.Value }).ToList();
         var appsKey = PaCoJson.Serialize(apps);
         var sendApps = appsKey != _appsSent;
 

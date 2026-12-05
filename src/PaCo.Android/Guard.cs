@@ -1,3 +1,4 @@
+using Android.App;
 using Android.App.Usage;
 using Android.Content;
 using Android.OS;
@@ -36,6 +37,20 @@ internal sealed class Guard
 
     /// <summary>Apps (names) paused because the parents have not allowed them (yet).</summary>
     public IReadOnlyList<string> WaitingApps { get; private set; } = [];
+
+    /// <summary>Time groups with a daily limit: name and seconds left today.</summary>
+    public IReadOnlyList<(string Name, long Left)> GroupsLeft { get; private set; } = [];
+
+    /// <summary>Learning apps the child may open right now although the phone time is over.</summary>
+    public IReadOnlyList<(string Package, string Label)> LearningApps { get; private set; } = [];
+
+    /// <summary>Learning time left today (null = not limited).</summary>
+    public long? LearningLeft { get; private set; }
+
+    private DateOnly _warnDay;
+    private readonly HashSet<string> _warned = new(StringComparer.Ordinal);
+    private const string WarnChannel = "warnings";
+    private static readonly int[] WarnAt = [300, 60];
 
     /// <summary>An app was installed or removed: read the app list again at the next tick.</summary>
     public void AppsChanged() => _labelsAt = default;
@@ -120,8 +135,18 @@ internal sealed class Guard
         var inUse = pm.IsInteractive && !km.IsKeyguardLocked
             && _foreground != ctx.PackageName && !IsDialer(ctx, _foreground);
 
+        if (DateTimeOffset.UtcNow - _labelsAt > TimeSpan.FromMinutes(5)) { _labels = Owner.LaunchableApps(); _labelsAt = DateTimeOffset.UtcNow; }
+        // Time groups the app in front belongs to (the app's name stands in for the PC's program description, so a
+        // learning group only counts the app the parents picked from the list).
+        var fg = _foreground is { } f && !neverPause.Contains(f) ? f : null;
+        var groups = inUse && fg is not null && child.Groups.Count > 0
+            ? TimeGroups.Matching(child.Groups, fg, _labels.GetValueOrDefault(fg, fg), null) : [];
+
         Evaluation eval;
         bool justBlocked;
+        long? learningLeft;
+        List<TimeGroup> exhausted;
+        List<(TimeGroup Group, long Left)> limits;
         lock (Gate)
         {
             var now = Now();
@@ -129,15 +154,25 @@ internal sealed class Guard
             var day = FamilyClock.Day(now, tz);
             var usage = State.UsageFor(child.ChildId, day);
             eval = TimeRules.Evaluate(child, usage, now, tz);
-            if (inUse && eval.Allowed)
+            var learningApp = groups.Any(g => g.Kind == TimeGroupKind.Free);
+            // Learning after the time is up: a learning app in front while the phone is otherwise locked.
+            var learningMode = !eval.Allowed && learningApp
+                && TimeGroups.LearningModeAvailable(child, eval, TimeGroups.LearningSecondsLeft(child, usage, day));
+            if (inUse && (eval.Allowed || learningMode))
             {
                 _fraction += elapsedSeconds;
                 var whole = (long)_fraction;
                 if (whole > 0)
                 {
                     _fraction -= whole;
-                    TimeRules.Charge(usage, eval, whole);
-                    if (_foreground is { } fg && !neverPause.Contains(fg))
+                    // Learning apps use up no phone time while the day's learning time lasts; after that they count like
+                    // anything else. Every group the app belongs to counts its own time.
+                    if (learningMode || (learningApp && TimeGroups.LearningSecondsLeft(child, usage, day) is not <= 0))
+                        usage.Groups[TimeGroups.LearningBudgetId] = usage.Groups.GetValueOrDefault(TimeGroups.LearningBudgetId) + whole;
+                    else
+                        TimeRules.Charge(usage, eval, whole);
+                    foreach (var g in groups) usage.Groups[g.Id] = usage.Groups.GetValueOrDefault(g.Id) + whole;
+                    if (fg is not null)
                     {
                         if (!usage.Apps.TryGetValue(fg, out var app)) usage.Apps[fg] = app = new AppUsage { DisplayName = _labels.GetValueOrDefault(fg, fg) };
                         app.Seconds += whole;
@@ -146,17 +181,36 @@ internal sealed class Guard
                     eval = TimeRules.Evaluate(child, usage, now, tz);
                 }
             }
+            learningLeft = TimeGroups.LearningSecondsLeft(child, usage, day);
+            limits = child.Paused ? [] : child.Groups
+                .Select(g => (Group: g, Left: TimeGroups.SecondsLeft(g, usage, child.GroupSecondsElsewhere, day)))
+                .Where(x => x.Left is not null).Select(x => (x.Group, x.Left!.Value)).ToList();
+            exhausted = limits.Where(x => x.Left == 0).Select(x => x.Group).ToList();
             justBlocked = _wasAllowed && !eval.Allowed;
             if (justBlocked)
                 State.AddEvent(DeviceEventKind.Locked, EventText(eval.Reason), child.ChildId);
             _wasAllowed = eval.Allowed;
             LastEvaluation = eval;
         }
+        var canLearn = TimeGroups.LearningModeAvailable(child, eval, learningLeft);
+        GroupsLeft = limits.Select(x => (x.Group.Name, x.Left)).ToList();
+        LearningLeft = learningLeft;
+        LearningApps = canLearn
+            ? _labels.Where(a => TimeGroups.IsLearningApp(child, a.Key, a.Value) && !exhausted.Any(g => g.Apps.Contains(a.Key, StringComparer.OrdinalIgnoreCase)))
+                .Select(a => (a.Key, a.Value)).OrderBy(a => a.Value, StringComparer.CurrentCultureIgnoreCase).ToList()
+            : [];
+        if (inUse) Warn(ctx, child, eval, groups, limits, learningLeft, canLearn && LearningApps.Any(a => a.Package == fg));
 
-        // Which apps are paused: everything (except the emergency apps) when time is up, plus apps the parents have not allowed.
+        // Which apps are paused: everything (except the emergency apps) when time is up – learning apps excepted while
+        // learning is possible –, apps of groups whose time is used up, apps the parents blocked, and apps they have not allowed.
         var pause = new HashSet<string>(StringComparer.Ordinal);
-        if (DateTimeOffset.UtcNow - _labelsAt > TimeSpan.FromMinutes(5)) { _labels = Owner.LaunchableApps(); _labelsAt = DateTimeOffset.UtcNow; }
-        if (!eval.Allowed) pause.UnionWith(_labels.Keys);
+        if (!eval.Allowed)
+            pause.UnionWith(_labels.Keys.Where(p => !LearningApps.Any(a => a.Package == p)));
+        foreach (var g in exhausted)
+            pause.UnionWith(_labels.Keys.Where(p => g.Apps.Contains(p, StringComparer.OrdinalIgnoreCase)));
+        // Blocked on the website (the same list as for the PCs – only installed apps of this phone count).
+        if (child.BlockedApps.Count > 0 && !child.Paused)
+            pause.UnionWith(_labels.Keys.Where(p => child.BlockedApps.Contains(p, StringComparer.OrdinalIgnoreCase)));
         // Apps the parents have not allowed (new ones wait for their OK on the website, see AllowedPhoneApps).
         var waiting = new List<string>();
         if (child.AllowedPhoneApps is { } allowedApps)
@@ -263,6 +317,58 @@ internal sealed class Guard
                     : L.In(l, "{0}, jetzt ist keine Handyzeit.", child.Name)),
             _ => (L.In(l, "Deine Handyzeit für heute ist vorbei"), L.In(l, "{0}, für heute ist deine Zeit vorbei. Morgen geht es weiter!", child.Name)),
         };
+    }
+
+    /// <summary>
+    /// Warnings 5 and 1 minute before the end – of the phone time, of a group the app in front belongs to, and of the
+    /// learning time while learning after the phone time. Shown as a notification (the same texts as on the PC).
+    /// </summary>
+    private void Warn(Context ctx, ChildPolicy child, Evaluation eval, List<TimeGroup> inFront,
+        List<(TimeGroup Group, long Left)> limits, long? learningLeft, bool learning)
+    {
+        if (child.Paused) return;
+        if (_warnDay != eval.Day) { _warnDay = eval.Day; _warned.Clear(); }
+        var lang = child.Language;
+        if (eval.Allowed && eval.RemainingSeconds is { } rem)
+            Once("total", rem, m => (m == 1 ? L.In(lang, "Noch 1 Minute") : L.In(lang, "Noch {0} Minuten", m),
+                L.In(lang, "Danach wird der Bildschirm gesperrt. Speichere jetzt dein Spiel oder deine Arbeit.")));
+        foreach (var (g, left) in limits.Where(x => inFront.Any(f => f.Id == x.Group.Id)))
+            Once("group|" + g.Id, left, m => (L.In(lang, "Noch {0} Min für „{1}“", m, g.Name), L.In(lang, "Danach ist „{0}“ für heute vorbei.", g.Name)));
+        if (learning && learningLeft is { } ll)
+            Once("learn", ll, m => (m == 1 ? L.In(lang, "Noch 1 Minute Lernzeit") : L.In(lang, "Noch {0} Minuten Lernzeit", m),
+                L.In(lang, "Danach ist der Lernmodus für heute vorbei. Speichere jetzt deine Arbeit.")));
+
+        void Once(string key, long left, Func<long, (string Title, string Text)> text)
+        {
+            // Time given again (code, more minutes from the parents): warn again later.
+            foreach (var t in WarnAt) if (left > t + 60) _warned.Remove($"{key}|{t}");
+            foreach (var t in WarnAt)
+            {
+                if (left > t || left == 0 || _warned.Contains($"{key}|{t}")) continue;
+                // One warning per threshold reached; starting at 50 s left marks both at once.
+                foreach (var u in WarnAt.Where(u => left <= u)) _warned.Add($"{key}|{u}");
+                var (title, body) = text(Math.Max(1, (left + 59) / 60));
+                Notify(ctx, key, title, body);
+                break;
+            }
+        }
+    }
+
+    private static void Notify(Context ctx, string key, string title, string text)
+    {
+        var nm = (NotificationManager?)ctx.GetSystemService(Context.NotificationService);
+        if (nm is null) return;
+        nm.CreateNotificationChannel(new NotificationChannel(WarnChannel, L.T("Hinweise zur Zeit"), NotificationImportance.High));
+        var n = new Notification.Builder(ctx, WarnChannel)
+            .SetSmallIcon(Resource.Drawable.ic_paco)
+            .SetContentTitle(title)
+            .SetContentText(text)
+            .SetStyle(new Notification.BigTextStyle().BigText(text))
+            .SetAutoCancel(true)
+            .SetContentIntent(PendingIntent.GetActivity(ctx, 0, new Intent(ctx, typeof(MainActivity)), PendingIntentFlags.Immutable))
+            .Build();
+        // One notification per kind (a newer warning replaces the older one).
+        nm.Notify(100 + (key.GetHashCode() & 0x3FF), n);
     }
 
     /// <summary>Event text for the parents – the same texts as from the PCs, translated on the website.</summary>
