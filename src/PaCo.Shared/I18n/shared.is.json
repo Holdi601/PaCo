@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tíminn fyrir „{0}“ er búinn – vafrinn endurræstur svo ekkert haldi áfram í bakgrunni",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Æfing leyst ({0} af {1} rétt) – {2} mínútur í viðbót",
  "Übung nicht geschafft ({0} von {1} richtig)": "Æfing ekki náð ({0} af {1} rétt)",
- "Erst Übungen lösen – Sperrbildschirm": "Fyrst æfingar – lásskjár"
+ "Erst Übungen lösen – Sperrbildschirm": "Fyrst æfingar – lásskjár",
+ "Gesperrte Website aufgerufen: {0}": "Vefsíða í banni hefur verið opnuð: {0}",
+ "KI-Chatbot benutzt: {0}": "AI-spjallbotur notaður: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nýjar reglurnar gátu ekki verið lesnar – núverandi reglur eru áfram virkar þar til PaCo er uppfært."
 }

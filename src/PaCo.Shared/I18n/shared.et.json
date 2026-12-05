@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Aeg „{0}“ jaoks otsas – brauser taaskäivitati, et taustal midagi edasi ei mängiks",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Harjutus lahendatud ({0}/{1} õigesti) – {2} minutit juurde",
  "Übung nicht geschafft ({0} von {1} richtig)": "Harjutus ei õnnestunud ({0}/{1} õigesti)",
- "Erst Übungen lösen – Sperrbildschirm": "Kõigepealt harjutused – lukustuskuva"
+ "Erst Übungen lösen – Sperrbildschirm": "Kõigepealt harjutused – lukustuskuva",
+ "Gesperrte Website aufgerufen: {0}": "Blokeeritud veebilehe avamine: {0}",
+ "KI-Chatbot benutzt: {0}": "AI-vestlusroboti kasutamine: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Uusi reegleid ei õnnestunud lugeda – senised jäävad kehtima, kuni PaCo on uuendatud."
 }

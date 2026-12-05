@@ -38,6 +38,7 @@ builder.Services.AddScoped<AccountAdmin>();
 builder.Services.AddHttpClient("github", c => c.Timeout = TimeSpan.FromMinutes(5));
 builder.Services.AddScoped<GitHubUpdates>();
 builder.Services.AddHttpClient("ntfy", c => c.Timeout = TimeSpan.FromSeconds(15));
+builder.Services.AddSingleton<AppPush>();
 builder.Services.AddSingleton<Notifier>();
 builder.Services.AddHostedService(sp => sp.GetRequiredService<Notifier>());
 builder.Services.AddSingleton<ScreenshotStore>();
@@ -219,6 +220,7 @@ app.UseAuthorization();
 
 app.MapRazorPages();
 DeviceApi.Map(app);
+ParentAppApi.Map(app);
 LanPresence.Map(app);
 app.MapGet("/healthz", () => Results.Text("ok"));
 

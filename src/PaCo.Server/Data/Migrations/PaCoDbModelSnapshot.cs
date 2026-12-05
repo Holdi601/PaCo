@@ -693,6 +693,54 @@ namespace PaCo.Server.Data.Migrations
                     b.ToTable("PairingCodes");
                 });
 
+            modelBuilder.Entity("PaCo.Server.Data.ParentApp", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("CreatedUtc")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("FamilyId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("LastSeenUtc")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(80)
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("PairCodeHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<long?>("PairExpiresUtc")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Revoked")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("TokenHash")
+                        .HasMaxLength(64)
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FamilyId");
+
+                    b.HasIndex("PairCodeHash");
+
+                    b.HasIndex("TokenHash");
+
+                    b.ToTable("ParentApps");
+                });
+
             modelBuilder.Entity("PaCo.Server.Data.ParentUser", b =>
                 {
                     b.Property<Guid>("Id")
@@ -979,6 +1027,10 @@ namespace PaCo.Server.Data.Migrations
                     b.Property<long>("RegularSeconds")
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("SitesJson")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<long>("UpdatedUtc")
                         .HasColumnType("INTEGER");
 
@@ -1125,6 +1177,15 @@ namespace PaCo.Server.Data.Migrations
                 });
 
             modelBuilder.Entity("PaCo.Server.Data.PairingCode", b =>
+                {
+                    b.HasOne("PaCo.Server.Data.Family", null)
+                        .WithMany()
+                        .HasForeignKey("FamilyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("PaCo.Server.Data.ParentApp", b =>
                 {
                     b.HasOne("PaCo.Server.Data.Family", null)
                         .WithMany()

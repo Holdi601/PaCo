@@ -21,6 +21,8 @@ public sealed class StatsModel(PaCoDb db, ParentActions actions) : PageModel
 
     public IReadOnlyList<AppTime> Apps { get; private set; } = [];
 
+    public IReadOnlyList<(string Host, long Seconds)> Sites { get; private set; } = [];
+
     public long DayTotal { get; private set; }
 
     /// <summary>Group usage on the selected day (all PCs): group, seconds.</summary>
@@ -31,6 +33,11 @@ public sealed class StatsModel(PaCoDb db, ParentActions actions) : PageModel
     public long WeekAverage { get; private set; }
 
     public IReadOnlyList<DeviceEventEntity> Events { get; private set; } = [];
+
+    /// <summary>Report (14 days): attempts to open blocked sites/programs or get around PaCo, AI chatbots – same text counted once.</summary>
+    public IReadOnlyList<ReportLine> Report { get; private set; } = [];
+
+    public sealed record ReportLine(DeviceEventKind Kind, string Text, int Count, DateTimeOffset Last);
 
     /// <summary>Exercise blocks of the last 14 days.</summary>
     public IReadOnlyList<PracticeResultEntity> Practice { get; private set; } = [];
@@ -65,11 +72,18 @@ public sealed class StatsModel(PaCoDb db, ParentActions actions) : PageModel
         GroupUsage = child.GetTimeGroups().Select(g => (g, perGroup.GetValueOrDefault(g.Id))).ToList();
         DayTotal = agg.TotalSeconds;
         DayBonus = agg.TotalSeconds - agg.RegularSeconds;
+        Sites = agg.Sites.Where(kv => kv.Value >= 30).OrderByDescending(kv => kv.Value).Take(50).Select(kv => (kv.Key, kv.Value)).ToList();
         Apps = agg.Apps.OrderByDescending(a => a.Value.Seconds)
             .Select(a => new AppTime(a.Key, string.IsNullOrWhiteSpace(a.Value.DisplayName) ? a.Key : a.Value.DisplayName, a.Value.Seconds)).ToList();
 
         var since = DateTimeOffset.UtcNow.AddDays(-14);
         Events = await db.DeviceEvents.Where(e => e.ChildId == id && e.TimeUtc > since).OrderByDescending(e => e.TimeUtc).Take(50).ToListAsync();
+        var reportKinds = Format.Report;
+        Report = (await db.DeviceEvents.Where(e => e.ChildId == id && e.TimeUtc > since && reportKinds.Contains(e.Kind))
+                .OrderByDescending(e => e.TimeUtc).Take(3000).ToListAsync())
+            .GroupBy(e => (e.Kind, Text: e.Text()))
+            .Select(g => new ReportLine(g.Key.Kind, g.Key.Text, g.Count(), g.Max(e => e.TimeUtc)))
+            .OrderBy(r => Array.IndexOf(reportKinds, r.Kind)).ThenByDescending(r => r.Count).Take(100).ToList();
         DeviceNames = await db.Devices.ToDictionaryAsync(d => d.Id, d => d.Name);
         Practice = await db.PracticeResults.Where(p => p.ChildId == id && p.TimeUtc > since).OrderByDescending(p => p.TimeUtc).Take(30).ToListAsync();
         PracticeSkills = Practice.SelectMany(p => PaCoJson.Deserialize<PaCo.Shared.Exercises.SkillResult[]>(p.SkillsJson))

@@ -157,6 +157,9 @@ public sealed record UsageReport
 
     /// <summary>Foreground seconds per time group.</summary>
     public IReadOnlyDictionary<Guid, long> Groups { get; init; } = new Dictionary<Guid, long>();
+
+    /// <summary>Website host → seconds in front (only growing within a day).</summary>
+    public IReadOnlyDictionary<string, long>? Sites { get; init; }
 }
 
 public enum DeviceEventKind
@@ -183,6 +186,10 @@ public enum DeviceEventKind
     AgentCrashed,
     /// <summary>Server-side: the PC did not contact the server for as long as the parents allow.</summary>
     Silent,
+    /// <summary>The child opened a website the parents blocked (the browser showed its block page).</summary>
+    SiteBlocked,
+    /// <summary>The child used an AI chatbot (website or app) – only when the parents want to know.</summary>
+    AiChatbot,
 }
 
 public sealed record DeviceEvent

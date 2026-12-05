@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Timpul pentru „{0}” s-a terminat – browser repornit, ca nimic să nu mai ruleze în fundal",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Exercițiu rezolvat ({0} din {1} corecte) – {2} minute în plus",
  "Übung nicht geschafft ({0} von {1} richtig)": "Exercițiu nereușit ({0} din {1} corecte)",
- "Erst Übungen lösen – Sperrbildschirm": "Întâi exerciții – ecran de blocare"
+ "Erst Übungen lösen – Sperrbildschirm": "Întâi exerciții – ecran de blocare",
+ "Gesperrte Website aufgerufen: {0}": "Accesat site blocat: {0}",
+ "KI-Chatbot benutzt: {0}": "Chatbot AI utilizat: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Noile reguli nu au putut fi citite – cele actuale rămân active până la actualizarea PaCo."
 }

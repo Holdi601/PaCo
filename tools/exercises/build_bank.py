@@ -28,7 +28,15 @@ from translator import LANGUAGE_NAMES, TranslationError, Translator  # noqa: E40
 
 # The translatable generators (ExerciseCatalog: Translatable = true).
 TOPICS = ["de.lesen.geschichte", "de.lesen.sachtext", "de.mathe.plusminus", "de.mathe.malgeteilt", "de.mathe.folgen",
-          "de.mathe.stellenwert", "de.mathe.geld", "de.mathe.uhrzeit", "de.mathe.sachaufgaben"]
+          "de.mathe.stellenwert", "de.mathe.geld", "de.mathe.uhrzeit", "de.mathe.sachaufgaben",
+          # Klasse 5–10
+          "de.mathe.brueche", "de.mathe.dezimalzahlen", "de.mathe.ganzezahlen", "de.mathe.prozent", "de.mathe.gleichungen",
+          "de.mathe.potenzen", "de.mathe.linearefunktionen", "de.mathe.gleichungssysteme", "de.mathe.quadratisch",
+          "de.mathe.flaechen", "de.mathe.pythagoras", "de.mathe.wahrscheinlichkeit",
+          # Oberstufe
+          "de.mathe.ableitung", "de.mathe.integral", "de.mathe.exponential", "de.mathe.vektoren", "de.mathe.stochastik",
+          # Naturwissenschaften
+          "de.physik.formeln", "de.chemie.rechnen"]
 CONTEXT = ("These are exercises for primary school children (age 6-10): a short reading text or a maths task with questions. "
            "Use simple child-friendly language, translate consistently (the same German word always the same way), "
            "write money and clock times the usual way of the language but keep every number.")
@@ -68,8 +76,13 @@ def rebuild(ex, tr):
             opts = [next(it) for _ in q["options"]]
             if len({o.strip().casefold() for o in opts}) != len(opts):
                 raise TranslationError(f"Antworten nach Übersetzung nicht mehr verschieden: {opts}")
+            if q.get("inline"):   # the words of one sentence: translated one by one they no longer form the sentence
+                raise TranslationError("Satz-Wörter (inline) lassen sich nicht einzeln übersetzen")
             nq["options"] = opts
-            nq["answer"] = opts[q["options"].index(q["answer"])]
+            if q.get("multiple"):   # several right options, one per line
+                nq["answer"] = "\n".join(opts[q["options"].index(a)] for a in q["answer"].split("\n") if a)
+            else:
+                nq["answer"] = opts[q["options"].index(q["answer"])]
         elif q["kind"] == "Text":
             nq["answer"] = next(it).strip().strip(".!\"'«»„“”")
             if out.get("passage") and nq["answer"].casefold() not in out["passage"].casefold():

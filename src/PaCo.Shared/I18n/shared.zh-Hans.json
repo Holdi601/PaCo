@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "“{0}”的时间已用完——浏览器已重启，后台不会再继续播放",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "练习完成（{1} 题答对 {0} 题）——多得 {2} 分钟",
  "Übung nicht geschafft ({0} von {1} richtig)": "练习未通过（{1} 题答对 {0} 题）",
- "Erst Übungen lösen – Sperrbildschirm": "先做练习——锁屏"
+ "Erst Übungen lösen – Sperrbildschirm": "先做练习——锁屏",
+ "Gesperrte Website aufgerufen: {0}": "已访问被屏蔽的网站：{0}",
+ "KI-Chatbot benutzt: {0}": "使用了AI聊天机器人：{0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "无法加载新规则——在PaCo更新之前，现有规则仍然有效。"
 }

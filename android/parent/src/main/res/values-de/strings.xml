@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">PaCo Eltern</string>
+    <string name="pair_title">Mit eurem PaCo-Server verbinden</string>
+    <string name="pair_hint">Auf der PaCo-Website „Handy-Benachrichtigungen“ öffnen, „Handy verbinden“ drücken und den QR-Code mit der Kamera scannen – oder hier die Server-Adresse und den Code eintippen.</string>
+    <string name="server_url">Server-Adresse (https://…)</string>
+    <string name="pair_code">Code (z. B. K7QX-M2PA)</string>
+    <string name="pin_new">Neue App-PIN (mindestens 6 Ziffern)</string>
+    <string name="pin_repeat">App-PIN wiederholen</string>
+    <string name="pin_explain">Die App-PIN schützt PaCo auch vor jemandem, der den Entsperrcode des Handys kennt. Bitte nicht die Handy-PIN verwenden.</string>
+    <string name="connect">Verbinden</string>
+    <string name="connecting">Verbinde …</string>
+    <string name="pin_too_short">Die PIN braucht mindestens 6 Ziffern.</string>
+    <string name="pin_mismatch">Die beiden PINs sind nicht gleich.</string>
+    <string name="pin_trivial">Diese PIN ist zu leicht zu erraten (z. B. 123456 oder 111111).</string>
+    <string name="pair_failed">Verbinden fehlgeschlagen: %1$s</string>
+    <string name="pair_code_invalid">Der Code ist falsch, schon benutzt oder abgelaufen. Bitte auf der Website einen neuen erzeugen.</string>
+    <string name="locked_title">PaCo ist gesperrt</string>
+    <string name="enter_pin">App-PIN</string>
+    <string name="unlock">Entsperren</string>
+    <string name="use_fingerprint">Mit Fingerabdruck / Gesicht</string>
+    <plurals name="wrong_pin">
+        <item quantity="one">Falsche PIN. Noch %1$d Versuch, dann setzt sich die App zurück.</item>
+        <item quantity="other">Falsche PIN. Noch %1$d Versuche, dann setzt sich die App zurück.</item>
+    </plurals>
+    <string name="wait_seconds" tools:ignore="PluralsCandidate">Zu viele falsche Versuche – bitte %1$d Sekunden warten.</string>
+    <string name="wiped">Die App wurde nach zu vielen falschen PINs zurückgesetzt. Bitte über die PaCo-Website neu verbinden.</string>
+    <string name="biometric_title">PaCo entsperren</string>
+    <string name="biometric_cancel">App-PIN verwenden</string>
+    <string name="biometric_changed">Auf diesem Handy wurde ein Fingerabdruck oder Gesicht hinzugefügt. Zur Sicherheit bitte einmal die App-PIN eingeben.</string>
+    <string name="biometric_offer">Auch mit Fingerabdruck oder Gesicht entsperren? (Nur sichere Biometrie, nie die Handy-PIN.)</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="channel_alarm">Alarme</string>
+    <string name="channel_info">Informationen</string>
+    <string name="channel_service">Verbindung</string>
+    <string name="service_text">Mit %1$s verbunden – Alarme kommen sofort an.</string>
+    <string name="service_offline">Keine Verbindung zum Server – versuche es weiter.</string>
+    <string name="public_alarm">PaCo: neuer Alarm</string>
+    <string name="removed">Dieses Handy wurde auf der PaCo-Website entfernt. Bitte neu verbinden, um Alarme zu bekommen.</string>
+    <string name="battery_hint">Damit Alarme immer ankommen, erlaube PaCo, ohne Akku-Einschränkung im Hintergrund zu laufen.</string>
+    <string name="open_settings">Einstellungen öffnen</string>
+</resources>

@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tiden för ”{0}” är slut – webbläsaren startades om så att inget fortsätter spela i bakgrunden",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Övning löst ({0} av {1} rätt) – {2} minuter extra",
  "Übung nicht geschafft ({0} von {1} richtig)": "Övning inte klarad ({0} av {1} rätt)",
- "Erst Übungen lösen – Sperrbildschirm": "Först övningar – låsskärm"
+ "Erst Übungen lösen – Sperrbildschirm": "Först övningar – låsskärm",
+ "Gesperrte Website aufgerufen: {0}": "Försökte öppna blockerad webbplats: {0}",
+ "KI-Chatbot benutzt: {0}": "AI-chattbot användes: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "De nya reglerna kunde inte läsas – de tidigare gäller kvar tills PaCo har uppdaterats."
 }

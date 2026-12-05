@@ -23,6 +23,41 @@
 
 <div class="row g-4">
     <div class="col-lg-7">
+        <div class="card mb-4 border-primary" id="app">
+            <div class="card-header"><span class="ico ico-phone" aria-hidden="true"></span>@T("PaCo-App für Eltern (Android) – empfohlen")</div>
+            <div class="card-body">
+                <p>@T("Die PaCo-App zeigt Alarme als echte Push-Nachrichten – wichtige mit Alarmton – und öffnet die Eltern-Seite mit allen Einstellungen. Sie verbindet sich direkt mit eurem Server, ohne Google-Konto und ohne ntfy.")</p>
+                <ol class="mb-3">
+                    <li>@Html.Raw(F("App auf dem Handy herunterladen und installieren: {0}", "<a href=\"https://github.com/Holdi601/PaCo/releases/latest/download/PaCo-Eltern.apk\" rel=\"noopener noreferrer\">PaCo-Eltern.apk</a>")) <span class="text-muted small">@T("(Android fragt einmal, ob Apps aus dem Browser installiert werden dürfen.)")</span></li>
+                    <li>@T("Hier „Handy verbinden“ drücken und den QR-Code mit der Handy-Kamera scannen – oder den Code in der App eintippen.")</li>
+                </ol>
+                @if (Model.AppCode is not null)
+                {
+                    <div class="text-center mb-3">
+                        <img src="@Model.AppQr" alt="@T("QR-Code zum Verbinden der PaCo-App")" width="220" height="220" class="border rounded" />
+                        <div class="mt-2">@T("Code:") <strong class="font-monospace fs-5">@Model.AppCode</strong> <span class="text-muted small">@F("(gültig {0} Minuten, nur einmal)", (int)PaCo.Server.Api.ParentAppApi.CodeLifetime.TotalMinutes)</span></div>
+                        <a class="small" href="@Model.AppLink">@T("Auf diesem Handy? Hier tippen.")</a>
+                    </div>
+                }
+                <form method="post" asp-page-handler="AppPair" class="mb-3">
+                    <button class="btn btn-primary"><span class="ico ico-qr" aria-hidden="true"></span>@T("Handy verbinden")</button>
+                </form>
+                @if (Model.Apps.Count > 0)
+                {
+                    <div class="small text-muted mb-1">@F("Verbundene Handys ({0} gerade online):", Model.AppsOnline)</div>
+                    <ul class="list-group">
+                        @foreach (var a in Model.Apps)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span>@a.Name <span class="text-muted small">@(a.TokenHash is null ? T("wartet auf Verbindung") : F("zuletzt verbunden {0}", Format.Ago(a.LastSeenUtc, DateTimeOffset.UtcNow)))</span></span>
+                                <form method="post" asp-page-handler="AppRevoke" asp-route-id="@a.Id"><button class="btn btn-sm btn-outline-danger">@T("Entfernen")</button></form>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+        </div>
+        <h2 class="h6 text-muted">@T("Alternative: ntfy (auch für iPhone)")</h2>
         <div class="card mb-4">
             <div class="card-header"><span class="step-badge" aria-hidden="true">1</span>@T("Schritt 1 – App installieren")</div>
             <div class="card-body">

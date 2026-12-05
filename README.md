@@ -38,7 +38,7 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
 - Warnungen: Kinderkonto mit Admin-Rechten, Gerät lange offline, Uhr verstellt, Deinstallation
 - **Alarme**: Stichwörter (Suizid, Drogen, Gewalt, sexuelle Inhalte, Mobbing, Grooming, Extremismus, eigene) in
   Suchen, Fenstertiteln und Chats werden **lokal** erkannt. Gemeldet wird nur der Treffer mit kurzem Ausschnitt,
-  **sofort als Push aufs Handy** über ein selbst gehostetes [ntfy](https://ntfy.sh). Bei Suizid-Stichwörtern sieht das
+  **sofort als Push aufs Handy** über die **PaCo-Eltern-App für Android** (direkt vom eigenen Server, ohne Google-Dienste; eigene App-PIN, damit ein Kind, das den Handy-Code kennt, sie nicht öffnen kann) oder alternativ ein selbst gehostetes [ntfy](https://ntfy.sh). Bei Suizid-Stichwörtern sieht das
   Kind ein Hilfsangebot.
 - **Bildschirmfoto auf Knopfdruck**: verschlüsselt gespeichert, nur für die eigene Familie sichtbar, nach 7 Tagen gelöscht.
   Das Kind wird optional informiert.

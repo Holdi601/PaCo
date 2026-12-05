@@ -37,6 +37,9 @@ public sealed class DayUsage
     /// <summary>Foreground seconds per time group (limits and learning time).</summary>
     public Dictionary<Guid, long> Groups { get; set; } = [];
 
+    /// <summary>Website (host) → seconds the site was the active tab of the foreground browser while the child was active.</summary>
+    public Dictionary<string, long> Sites { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     public long TotalSeconds => RegularSeconds + GrantSeconds.Values.Sum() + Codes.Sum(c => c.ConsumedSeconds);
 }
 

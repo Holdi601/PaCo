@@ -110,6 +110,22 @@
                         </tbody>
                     </table>
                 }
+                @if (Model.Sites.Count > 0)
+                {
+                    var siteMax = Math.Max(1, Model.Sites[0].Seconds);
+                    <table class="table table-sm mt-4 mb-0">
+                        <thead><tr><th>@T("Websites") <span class="fw-normal text-muted small">@T("(nur Zeit im Vordergrund, während das Kind aktiv war)")</span></th><th class="text-end">@T("Zeit")</th></tr></thead>
+                        <tbody>
+                            @foreach (var site in Model.Sites)
+                            {
+                                <tr>
+                                    <td><div>@site.Host</div><progress class="w-100" max="@siteMax" value="@site.Seconds" aria-hidden="true"></progress></td>
+                                    <td class="text-end text-nowrap">@Format.Duration(site.Seconds)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
             </div>
         </div>
         @if (Model.Practice.Count > 0)
@@ -143,6 +159,33 @@
                 </div>
             </div>
         }
+        <div class="card mb-3" id="report">
+            <div class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-shield" aria-hidden="true"></span></span>@T("Bericht: Gesperrtes und Umgehungsversuche (14 Tage)")</div>
+            <div class="card-body small">
+                @if (Model.Report.Count == 0)
+                {
+                    <p class="text-muted mb-0">@T("Keine Versuche, Gesperrtes zu öffnen oder PaCo zu umgehen.")</p>
+                }
+                else
+                {
+                    <p class="text-muted">@T("Gesperrte Websites und Programme, die geöffnet werden sollten, mögliche Umgehungsversuche und – wenn so eingestellt – benutzte KI-Chatbots.")</p>
+                    <table class="table table-sm align-middle mb-0">
+                        <thead><tr><th>@T("Art")</th><th>@T("Was")</th><th class="text-end">@T("Wie oft")</th><th>@T("Zuletzt")</th></tr></thead>
+                        <tbody>
+                            @foreach (var r in Model.Report)
+                            {
+                                <tr>
+                                    <td class="text-nowrap"><strong>@PaCo.Server.Pages.Children.StatsModel.EventText(r.Kind)</strong></td>
+                                    <td>@r.Text</td>
+                                    <td class="text-end">@(r.Count)×</td>
+                                    <td class="text-nowrap">@Format.DayMonthTime(TimeZoneInfo.ConvertTime(r.Last, tz))</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
         <div class="card">
             <div class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-list" aria-hidden="true"></span></span>@T("Ereignisse (14 Tage)")</div>
             <div class="list-group list-group-flush small event-list">

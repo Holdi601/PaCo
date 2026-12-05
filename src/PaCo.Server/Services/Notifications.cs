@@ -16,7 +16,7 @@ public sealed record PushMessage(string Topic, string Title, string Body, int Pr
 /// Sends push notifications through the self-hosted ntfy server. Queued so that a slow/unreachable ntfy never
 /// delays the device API. Topics are secret random names per family; only PaCo holds the publish token.
 /// </summary>
-public sealed class Notifier(IHttpClientFactory http, IOptions<ServerOptions> options, ILogger<Notifier> log) : BackgroundService
+public sealed class Notifier(IHttpClientFactory http, IOptions<ServerOptions> options, AppPush apps, ILogger<Notifier> log) : BackgroundService
 {
     private readonly Channel<PushMessage> _queue = Channel.CreateBounded<PushMessage>(new BoundedChannelOptions(500) { FullMode = BoundedChannelFullMode.DropOldest });
 
@@ -26,8 +26,10 @@ public sealed class Notifier(IHttpClientFactory http, IOptions<ServerOptions> op
 
     public static string NewTopic() => "paco-" + Convert.ToHexStringLower(RandomNumberGenerator.GetBytes(16));
 
+    /// <summary>To the family's parent apps (always) and to ntfy (if set up).</summary>
     public void Enqueue(PushMessage m)
     {
+        apps.Publish(m);
         if (!Configured) return;
         _queue.Writer.TryWrite(m);
     }

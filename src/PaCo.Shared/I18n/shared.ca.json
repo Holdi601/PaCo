@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Temps per a «{0}» esgotat – navegador reiniciat perquè res continuï sonant en segon pla",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Exercici resolt ({0} de {1} correctes) – {2} minuts més",
  "Übung nicht geschafft ({0} von {1} richtig)": "Exercici no superat ({0} de {1} correctes)",
- "Erst Übungen lösen – Sperrbildschirm": "Primer exercicis – pantalla de bloqueig"
+ "Erst Übungen lösen – Sperrbildschirm": "Primer exercicis – pantalla de bloqueig",
+ "Gesperrte Website aufgerufen: {0}": "S'ha intentat accedir a un lloc web bloquejat: {0}",
+ "KI-Chatbot benutzt: {0}": "S'ha utilitzat un xatbot d'IA: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "No s'han pogut llegir les noves regles. Les anteriors segueixen actives fins que PaCo s'actualitzi."
 }

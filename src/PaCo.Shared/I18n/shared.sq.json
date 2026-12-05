@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Koha për “{0}” mbaroi – shfletuesi u rinis që të mos luajë asgjë në sfond",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Ushtrimi u zgjidh ({0} nga {1} saktë) – {2} minuta më shumë",
  "Übung nicht geschafft ({0} von {1} richtig)": "Ushtrimi nuk u kalua ({0} nga {1} saktë)",
- "Erst Übungen lösen – Sperrbildschirm": "Fillimisht ushtrime – ekrani i kyçjes"
+ "Erst Übungen lösen – Sperrbildschirm": "Fillimisht ushtrime – ekrani i kyçjes",
+ "Gesperrte Website aufgerufen: {0}": "U hap një faqe interneti e bllokuar: {0}",
+ "KI-Chatbot benutzt: {0}": "Përdor chatbot-i AI: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Rregullat e reja nuk mund të lexohen – ato ekzistuese mbeten aktive, derisa PaCo të përditësohet."
 }

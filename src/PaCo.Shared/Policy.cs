@@ -39,6 +39,9 @@ public sealed record WebFilterPolicy
     /// <summary>Browser developer tools (F12) off – they can be used to get around page blocks.</summary>
     public bool BlockDevTools { get; init; } = true;
 
+    /// <summary>AI chatbots: allowed and reported (default), allowed, or blocked.</summary>
+    public AiChatbotMode AiChatbots { get; init; } = AiChatbotMode.Report;
+
     /// <summary>
     /// Learning mode: only these sites open (everything else blocked). Null = normal filtering. Set by the PC itself
     /// while the child is in learning mode, never sent by the server.

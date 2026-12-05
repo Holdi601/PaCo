@@ -119,7 +119,7 @@ internal sealed class AgentApp : ApplicationContext
                 case IpcMessage.ShowLock:
                     if (msg.Lang is { } lang && Languages.IsSupported(lang)) L.Lang = lang;
                     bool locked;
-                    try { locked = _lock.Show(msg.Title ?? L.T("Bildschirmzeit vorbei"), msg.Text ?? "", msg.Seconds, msg.Learning, msg.Practice); }
+                    try { locked = _lock.Show(msg.Title ?? L.T("PC-Zeit vorbei"), msg.Text ?? "", msg.Seconds, msg.Learning, msg.Practice); }
                     catch (Exception ex) { Log.Error("Sperrbildschirm", ex); locked = false; }
                     // Only a confirmed lock counts – otherwise the service signs the child out (fail closed).
                     Send(new IpcMessage { Type = IpcMessage.LockState, Flag = locked });

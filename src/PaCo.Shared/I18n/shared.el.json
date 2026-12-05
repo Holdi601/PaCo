@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Ο χρόνος για «{0}» τελείωσε – ο περιηγητής επανεκκινήθηκε ώστε να μην παίζει τίποτα στο παρασκήνιο",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Η άσκηση λύθηκε ({0} από {1} σωστά) – {2} λεπτά επιπλέον",
  "Übung nicht geschafft ({0} von {1} richtig)": "Η άσκηση δεν πέτυχε ({0} από {1} σωστά)",
- "Erst Übungen lösen – Sperrbildschirm": "Πρώτα ασκήσεις – οθόνη κλειδώματος"
+ "Erst Übungen lösen – Sperrbildschirm": "Πρώτα ασκήσεις – οθόνη κλειδώματος",
+ "Gesperrte Website aufgerufen: {0}": "Άνοιξε μπλοκαρισμένη ιστοσελίδα: {0}",
+ "KI-Chatbot benutzt: {0}": "Χρησιμοποίησε AI chatbot: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Δεν ήταν δυνατή η ανάγνωση των νέων κανόνων – οι προηγούμενοι παραμένουν ενεργοί μέχρι να ενημερωθεί το PaCo."
 }

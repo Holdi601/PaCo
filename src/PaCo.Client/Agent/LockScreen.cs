@@ -169,8 +169,10 @@ internal sealed class LockForm : Form
     private readonly Label _result = new() { ForeColor = Color.Gainsboro, Font = new Font("Segoe UI", 12), AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 40 };
     private readonly Button _logoff = new() { Text = L.T("Abmelden"), Font = new Font("Segoe UI", 11), Width = 140, Height = 40, ForeColor = Color.White, FlatStyle = FlatStyle.Flat };
     private readonly Button _learn = new() { Text = "&" + L.T("Lernen"), Font = new Font("Segoe UI", 13), Width = 180, Height = 48, BackColor = Color.FromArgb(46, 125, 80), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Visible = false };
-    private readonly Button _practice = new() { Text = "&" + L.T("Übung"), Font = new Font("Segoe UI", 13), Width = 180, Height = 48, BackColor = Color.FromArgb(120, 80, 160), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Visible = false };
-    private readonly Label _practiceHint = new() { ForeColor = Color.Gainsboro, Font = new Font("Segoe UI", 11), AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 0 };
+    // Exercises come first and big (parents' wish): the way to more time the child should take.
+    private readonly Button _practice = new() { Text = "★  &" + L.T("Übung"), Font = new Font("Segoe UI", 22, FontStyle.Bold), Width = 560, Height = 84, BackColor = Color.FromArgb(124, 77, 200), ForeColor = Color.White, FlatStyle = FlatStyle.Flat, Visible = false };
+    private readonly Label _practiceHint = new() { ForeColor = Color.FromArgb(230, 215, 255), Font = new Font("Segoe UI", 13, FontStyle.Bold), AutoSize = false, TextAlign = ContentAlignment.MiddleCenter, Dock = DockStyle.Top, Height = 0 };
+    private readonly FlowLayoutPanel _practiceRow = new() { Dock = DockStyle.Top, Height = 0, Padding = new Padding(100, 8, 0, 0) };
     private readonly Panel _lockView;
     private readonly FlowLayoutPanel _learnRow = new() { Dock = DockStyle.Top, Height = 60, Padding = new Padding(290, 6, 0, 0) };
     private readonly Panel _exerciseView = new() { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.Black, Visible = false };
@@ -202,7 +204,7 @@ internal sealed class LockForm : Form
         center.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         center.RowStyles.Add(new RowStyle(SizeType.Percent, 70));
 
-        var box = new Panel { Width = 760, Height = 520, Anchor = AnchorStyles.None, BackColor = Color.Black };
+        var box = new Panel { Width = 760, Height = 640, Anchor = AnchorStyles.None, BackColor = Color.Black };
         var entry = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 64, FlowDirection = FlowDirection.LeftToRight, Padding = new Padding(120, 6, 0, 0) };
         entry.Controls.Add(_code);
         entry.Controls.Add(_unlock);
@@ -216,17 +218,19 @@ internal sealed class LockForm : Form
         // Learning mode (if the parents allow it): back to the desktop, but only learning apps and sites work.
         var learnRow = _learnRow;
         learnRow.Controls.Add(_learn);
-        // Exercises that earn extra minutes (if the parents set them up).
-        learnRow.Controls.Add(_practice);
+        // Exercises that earn extra minutes (if the parents set them up) – right under the message, big.
+        _practice.FlatAppearance.BorderSize = 0;
+        _practiceRow.Controls.Add(_practice);
 
-        // Dock=Top stacks in reverse order of adding.
+        // Dock=Top stacks in reverse order of adding: title, text, countdown, EXERCISE, result, code entry, learning, sign out.
         box.Controls.Add(bottom);
         box.Controls.Add(learnRow);
         box.Controls.Add(_learnHint);
-        box.Controls.Add(_practiceHint);
-        box.Controls.Add(_result);
         box.Controls.Add(hint);
         box.Controls.Add(entry);
+        box.Controls.Add(_result);
+        box.Controls.Add(_practiceHint);
+        box.Controls.Add(_practiceRow);
         box.Controls.Add(_countdown);
         box.Controls.Add(_text);
         box.Controls.Add(_title);
@@ -244,7 +248,7 @@ internal sealed class LockForm : Form
         _practice.Click += (_, _) => { _practice.Enabled = false; onPractice(); };
         _timer.Tick += (_, _) => Tick();
         _timer.Start();
-        Shown += (_, _) => { Activate(); _code.Focus(); };
+        Shown += (_, _) => { Activate(); if (_practice.Visible) _practice.Focus(); else _code.Focus(); };
         Deactivate += (_, _) => BeginInvoke(() => { if (!_allowClose) { TopMost = true; Activate(); } });
     }
 
@@ -252,10 +256,10 @@ internal sealed class LockForm : Form
     {
         _practice.Visible = practice is not null;
         _practice.Enabled = true;
+        _practiceRow.Height = practice is null ? 0 : 100;
         _practiceHint.Height = practice is null ? 0 : 40;
         _practiceHint.Text = practice ?? "";
-        // Centre the one or two buttons ("Lernen", "Übung") in the 760 px box.
-        _learnRow.Padding = new Padding(learning is not null && practice is not null ? 190 : 290, 6, 0, 0);
+        _learnRow.Padding = new Padding(290, 6, 0, 0);
         _title.Text = title;
         _text.Text = text;
         _learn.Visible = learning is not null;
@@ -285,7 +289,41 @@ internal sealed class LockForm : Form
         foreach (var q in e.Questions)
         {
             flow.Controls.Add(Text($"{n++}. {q.Prompt}", 14, Color.White, FontStyle.Bold));
-            if (q.Kind == PaCo.Shared.Exercises.AnswerKind.Choice)
+            if (q.Kind == PaCo.Shared.Exercises.AnswerKind.Choice && (q.Inline || q.Multiple))
+            {
+                // Inline: the words of a sentence in a row to tap (Stolperwörter, "tap all nouns").
+                // Multiple: several answers can be right – check boxes instead of round buttons.
+                var group = new FlowLayoutPanel
+                {
+                    FlowDirection = q.Inline ? FlowDirection.LeftToRight : FlowDirection.TopDown, WrapContents = q.Inline, AutoSize = true,
+                    MaximumSize = new Size(width - 20, 0), Margin = new Padding(16, 0, 0, 10),
+                };
+                foreach (var o in q.Options)
+                {
+                    ButtonBase b = q.Multiple ? new CheckBox() : new RadioButton();
+                    b.Text = o;
+                    b.ForeColor = Color.Gainsboro;
+                    b.Font = new Font("Segoe UI", q.Inline ? 15 : 13);
+                    b.AutoSize = true;
+                    b.MaximumSize = new Size(width - 40, 0);
+                    if (q.Inline)
+                    {
+                        if (b is CheckBox c) c.Appearance = Appearance.Button; else ((RadioButton)b).Appearance = Appearance.Button;
+                        b.FlatStyle = FlatStyle.Flat;
+                        b.FlatAppearance.CheckedBackColor = Color.FromArgb(120, 70, 190);
+                        b.FlatAppearance.BorderColor = Color.FromArgb(90, 90, 90);
+                        b.Padding = new Padding(6, 2, 6, 2);
+                        b.Margin = new Padding(0, 0, 8, 8);
+                    }
+                    group.Controls.Add(b);
+                }
+                flow.Controls.Add(group);
+                if (q.Multiple)
+                    flow.Controls.Add(Text(L.T("Mehrere Antworten können richtig sein – wähle alle richtigen."), 10, Color.DarkGray, FontStyle.Italic));
+                _answerReaders.Add(() => string.Join("\n", group.Controls.OfType<ButtonBase>()
+                    .Where(b => b is CheckBox { Checked: true } or RadioButton { Checked: true }).Select(b => b.Text)));
+            }
+            else if (q.Kind == PaCo.Shared.Exercises.AnswerKind.Choice)
             {
                 var group = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Margin = new Padding(16, 0, 0, 8) };
                 foreach (var o in q.Options)
@@ -319,7 +357,7 @@ internal sealed class LockForm : Form
         _exerciseView.AutoScrollPosition = new Point(0, 0);
         // Keyboard users start at the first answer (otherwise the focus stays on the hidden lock view).
         var first = flow.Controls.OfType<Control>().SelectMany(c => c is FlowLayoutPanel g ? g.Controls.OfType<Control>() : [c])
-            .FirstOrDefault(c => c is RadioButton or TextBox);
+            .FirstOrDefault(c => c is RadioButton or CheckBox or TextBox);
         BeginInvoke(() => first?.Focus());
     }
 
@@ -329,6 +367,7 @@ internal sealed class LockForm : Form
         _exerciseResult.ForeColor = earned ? Color.LightGreen : Color.Salmon;
         _exerciseResult.Text = message;
         _exerciseView.ScrollControlIntoView(_exerciseResult);
+        if (earned) Celebration.Play(this, message);
     }
 
     private void ShowLockView()
@@ -384,5 +423,81 @@ internal sealed class LockForm : Form
     {
         if (keyData is (Keys.Alt | Keys.F4) or (Keys.Alt | Keys.Tab) or Keys.Escape) return true;
         return base.ProcessCmdKey(ref msg, keyData);
+    }
+}
+
+/// <summary>
+/// Short party when an exercise block is solved: confetti and the result in big letters for about 3 seconds.
+/// Kept cheap for old laptops – about 120 rectangles, 30 frames per second, plain GDI.
+/// </summary>
+internal sealed class Celebration : Control
+{
+    private sealed record Piece(float X, float Y, float Vx, float Vy, float Size, Color Color);
+
+    private static readonly Color[] Colors =
+        [Color.Gold, Color.DeepPink, Color.DeepSkyBlue, Color.LimeGreen, Color.Orange, Color.MediumPurple, Color.White];
+
+    private readonly List<Piece> _pieces = [];
+    private readonly System.Windows.Forms.Timer _timer = new() { Interval = 33 };
+    private readonly string _message;
+    private int _frame;
+
+    private Celebration(string message)
+    {
+        _message = message;
+        DoubleBuffered = true;
+        SetStyle(ControlStyles.AllPaintingInWmPaint | ControlStyles.UserPaint | ControlStyles.OptimizedDoubleBuffer, true);
+        BackColor = Color.Black;
+        Dock = DockStyle.Fill;
+        Cursor = Cursors.Hand;
+        _timer.Tick += (_, _) => Step();
+        Click += (_, _) => Finish();
+    }
+
+    public static void Play(Form host, string message)
+    {
+        var c = new Celebration(message);
+        host.Controls.Add(c);
+        c.BringToFront();
+        var r = new Random();
+        for (var i = 0; i < 120; i++)
+            c._pieces.Add(new Piece(host.ClientSize.Width / 2f + r.Next(-80, 80), host.ClientSize.Height * 0.55f,
+                r.Next(-14, 15) * 0.9f, -r.Next(12, 30), r.Next(6, 14), Colors[r.Next(Colors.Length)]));
+        c._timer.Start();
+    }
+
+    private void Step()
+    {
+        for (var i = 0; i < _pieces.Count; i++)
+        {
+            var p = _pieces[i];
+            _pieces[i] = p with { X = p.X + p.Vx, Y = p.Y + p.Vy, Vx = p.Vx * 0.99f, Vy = p.Vy + 0.8f };
+        }
+        if (++_frame > 95) Finish(); else Invalidate();
+    }
+
+    private void Finish()
+    {
+        _timer.Stop();
+        _timer.Dispose();
+        Parent?.Controls.Remove(this);
+        Dispose();
+    }
+
+    protected override void OnPaint(PaintEventArgs e)
+    {
+        var g = e.Graphics;
+        foreach (var p in _pieces)
+        {
+            using var b = new SolidBrush(p.Color);
+            g.FillRectangle(b, p.X, p.Y, p.Size, p.Size * 0.6f);
+        }
+        using var big = new Font("Segoe UI", 40, FontStyle.Bold);
+        using var small = new Font("Segoe UI", 18);
+        var w = ClientSize.Width;
+        var y = ClientSize.Height * 0.3f;
+        TextRenderer.DrawText(g, "🎉 " + L.T("Geschafft!") + " 🎉", big, new Rectangle(0, (int)y, w, 80), Color.Gold, TextFormatFlags.HorizontalCenter);
+        TextRenderer.DrawText(g, _message, small, new Rectangle(40, (int)y + 100, w - 80, 120), Color.White,
+            TextFormatFlags.HorizontalCenter | TextFormatFlags.WordBreak);
     }
 }

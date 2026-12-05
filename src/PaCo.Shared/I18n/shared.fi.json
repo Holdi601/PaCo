@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Aika kohteelle ”{0}” käytetty – selain käynnistettiin uudelleen, jottei mikään jatku taustalla",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Tehtävä ratkaistu ({0}/{1} oikein) – {2} minuuttia lisää",
  "Übung nicht geschafft ({0} von {1} richtig)": "Tehtävä ei mennyt läpi ({0}/{1} oikein)",
- "Erst Übungen lösen – Sperrbildschirm": "Ensin tehtävät – lukitusnäyttö"
+ "Erst Übungen lösen – Sperrbildschirm": "Ensin tehtävät – lukitusnäyttö",
+ "Gesperrte Website aufgerufen: {0}": "Estetty verkkosivusto avattu: {0}",
+ "KI-Chatbot benutzt: {0}": "Tekoälykeskustelubotti käytössä: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Uusia sääntöjä ei voitu ladata – vanhat säännöt ovat edelleen voimassa, kunnes PaCo on päivitetty."
 }

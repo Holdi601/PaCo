@@ -141,6 +141,8 @@ public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider 
             foreach (var (id, s) in r.GetGrantSeconds())
                 total.GrantSeconds[id] = total.GrantSeconds.GetValueOrDefault(id) + s;
             total.Codes.AddRange(r.GetCodes());
+            foreach (var (host, s) in r.GetSites())
+                total.Sites[host] = total.Sites.GetValueOrDefault(host) + s;
             foreach (var (proc, app) in r.GetApps())
             {
                 if (!total.Apps.TryGetValue(proc, out var t))

@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Laiks “{0}” beidzies – pārlūks restartēts, lai fonā nekas neturpinātu skanēt",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Uzdevums atrisināts ({0} no {1} pareizi) – {2} minūtes vairāk",
  "Übung nicht geschafft ({0} von {1} richtig)": "Uzdevums neizdevās ({0} no {1} pareizi)",
- "Erst Übungen lösen – Sperrbildschirm": "Vispirms uzdevumi – bloķēšanas ekrāns"
+ "Erst Übungen lösen – Sperrbildschirm": "Vispirms uzdevumi – bloķēšanas ekrāns",
+ "Gesperrte Website aufgerufen: {0}": "Apmeklēta bloķētā vietne: {0}",
+ "KI-Chatbot benutzt: {0}": "Izmantots AI čatbots: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Jaunos noteikumus nevarēja ielādēt – līdz brīdim, kad PaCo tiks atjaunināts, paliks aktīvi iepriekšējie."
 }

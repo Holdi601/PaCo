@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Il-ħin għal “{0}” spiċċa – il-browser reġa' nbeda biex xejn ma jibqa' jdoqq fl-isfond",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Eżerċizzju solvut ({0} minn {1} tajbin) – {2} minuti aktar",
  "Übung nicht geschafft ({0} von {1} richtig)": "Eżerċizzju mhux mgħoddi ({0} minn {1} tajbin)",
- "Erst Übungen lösen – Sperrbildschirm": "L-ewwel eżerċizzji – skrin tal-qfil"
+ "Erst Übungen lösen – Sperrbildschirm": "L-ewwel eżerċizzji – skrin tal-qfil",
+ "Gesperrte Website aufgerufen: {0}": "Sit web imblukkat aċċessat: {0}",
+ "KI-Chatbot benutzt: {0}": "Chatbot tal-IA użat: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Ma setgħux jiġu l-irregoli ġodda – dawk preċedenti jibqgħu attivi sakemm PaCo tiġi aġġornata."
 }

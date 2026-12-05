@@ -65,5 +65,8 @@
  "Zeit für „{0}“ aufgebraucht – Browser neu gestartet, damit nichts im Hintergrund weiterläuft": "Tiden for «{0}» er brukt opp – nettleseren startet på nytt så ingenting fortsetter i bakgrunnen",
  "Übung gelöst ({0} von {1} richtig) – {2} Minuten dazu": "Oppgave løst ({0} av {1} riktige) – {2} minutter ekstra",
  "Übung nicht geschafft ({0} von {1} richtig)": "Oppgave ikke bestått ({0} av {1} riktige)",
- "Erst Übungen lösen – Sperrbildschirm": "Først oppgaver – låseskjerm"
+ "Erst Übungen lösen – Sperrbildschirm": "Først oppgaver – låseskjerm",
+ "Gesperrte Website aufgerufen: {0}": "Blokkert nettside åpnet: {0}",
+ "KI-Chatbot benutzt: {0}": "KI-chatbot brukt: {0}",
+ "Neue Regeln konnten nicht gelesen werden – die bisherigen bleiben aktiv, bis PaCo aktualisiert ist.": "Nye regler kunne ikke leses – de gjeldende reglene er fortsatt aktive til PaCo er oppdatert."
 }

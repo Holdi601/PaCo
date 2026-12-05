@@ -22,6 +22,9 @@ internal sealed class AgentConnection : IDisposable
     /// <summary>Set when the receive loop ended – the agent is replaced on the next check.</summary>
     public volatile bool Dead;
 
+    /// <summary>The session is being signed out by PaCo: the agent ending is expected, not a crash.</summary>
+    public volatile bool ExitExpected;
+
     public bool Connected => !Dead && Channel is not null && Pipe.IsConnected && !Process.HasExited;
 
     public bool LockShown { get; set; }
@@ -53,6 +56,12 @@ internal sealed class AgentManager(Func<int, IpcMessage, Task> onMessage, Action
         lock (_gate) return _backoff.GetValueOrDefault(sessionId).Failures;
     }
 
+    public void ExpectExit(int sessionId)
+    {
+        lock (_gate)
+            if (_agents.TryGetValue(sessionId, out var a)) a.ExitExpected = true;
+    }
+
     public void Ensure(int sessionId)
     {
         lock (_gate)
@@ -61,10 +70,10 @@ internal sealed class AgentManager(Func<int, IpcMessage, Task> onMessage, Action
             {
                 if (!a.Dead && !a.Process.HasExited && (a.Connected || Mono.Now - a.StartedUtc < TimeSpan.FromSeconds(20))) return;
                 Log.Warn($"Agent in Sitzung {sessionId} läuft nicht mehr (exited={a.Process.HasExited}) – starte neu");
-                if (a.Process.HasExited)
+                if (a.Process.HasExited && !a.ExitExpected)
                 {
                     int code;
-                    try { code = a.Process.ExitCode; } catch { code = -1; }
+                    try { code = a.Process.ExitCode; } catch { code = -1; } // -1 = not readable
                     onCrash?.Invoke(sessionId, LocText.Of("Sitzungsprogramm wurde unerwartet beendet (Code {0}) und neu gestartet.", code));
                 }
                 a.Dispose();
@@ -81,6 +90,8 @@ internal sealed class AgentManager(Func<int, IpcMessage, Task> onMessage, Action
                 pipe = IpcChannel.CreateServer(name);
                 var exe = Environment.ProcessPath!;
                 var proc = ProcessLauncher.StartAsSystemInSession(sessionId, exe, $"--agent {name}");
+                // Keep a handle from the start: otherwise the exit code of an ended agent cannot be read later.
+                try { _ = proc.Handle; } catch { /* exit code then unknown */ }
                 var conn = new AgentConnection { SessionId = sessionId, Process = proc, Pipe = pipe };
                 _agents[sessionId] = conn;
                 Log.Info($"Agent gestartet in Sitzung {sessionId} (PID {proc.Id})");
