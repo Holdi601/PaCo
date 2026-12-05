@@ -8,7 +8,8 @@
     added again right afterwards.
 
     Steps: get Android's "adb" tool (official Google download, if not installed), download PaCo-Kind.apk from your
-    PaCo server, install it, allow usage access, make PaCo the device owner. PaCo then opens on the phone with the
+    PaCo server, install it, allow usage access, notification access and the PaCo accessibility service (keyword
+    alarms), make PaCo the device owner. PaCo then opens on the phone with the
     server address and pairing code filled in – tap "Verbinden".
 
     Download it from the PaCo website (Geräte → Handy des Kindes hinzufügen → Einrichtungs-Code erstellen): server
@@ -78,6 +79,14 @@ Invoke-Adb install -r $apk | Out-Null
 Remove-Item $apk
 # Which app is in front (time per app, phone calls do not count) – a special permission only granted from outside.
 Invoke-Adb shell appops set $Package GET_USAGE_STATS allow | Out-Null
+# Keyword alarms: reading notifications (chat messages) and the text on the screen (PaCo's accessibility service, it
+# only works when the parents switch on checking the visible window text). Neither can be granted by the device owner itself.
+Invoke-Adb shell cmd notification allow_listener "$Package/$Package.ChatListener" | Out-Null
+$a11y = (Invoke-Adb shell settings get secure enabled_accessibility_services).Trim()
+$mine = "$Package/$Package.ScreenText"
+if ($a11y -eq 'null' -or $a11y -eq '') { $a11y = $mine } elseif ($a11y -notmatch [regex]::Escape($mine)) { $a11y = "$a11y`:$mine" }
+Invoke-Adb shell settings put secure enabled_accessibility_services $a11y | Out-Null
+Invoke-Adb shell settings put secure accessibility_enabled 1 | Out-Null
 # Open PaCo with server and code filled in (kept until PaCo is device owner).
 Invoke-Adb shell am start -n "$Package/.MainActivity" --es server $Server --es code $Code | Out-Null
 

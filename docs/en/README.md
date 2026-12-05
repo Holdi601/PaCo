@@ -90,6 +90,9 @@ hints). Alert keywords are available in every language, and the help offer lists
   through a name filter (DNS) as always-on VPN that the child cannot switch off. Chrome, Edge and Brave also get the
   browser rules (single pages too, no incognito tabs). Visits to blocked sites and AI chatbots show up in the events
   as on the PC.
+- **Alarms** as on the PC: keywords in incoming notifications (chat messages) and – if switched on – in the text on
+  the screen. If that access is switched off, the parents get an "alarm check off" warning.
+- **Exercises** for extra time as on the PC, right on the phone's lock screen (also "practise first, then play").
 
 ## Structure
 

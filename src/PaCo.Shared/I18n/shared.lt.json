@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema atidaryta kodu: {0} – likusiai dienos daliai",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema atidaryta kodu: {0} – {1} minutėms",
  "Video-Plattformen (außer YouTube)": "Vaizdo įrašų platformos (išskyrus „YouTube“)",
- "YouTube komplett": "Visas „YouTube“"
+ "YouTube komplett": "Visas „YouTube“",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo pagalbos funkcija išjungta – ekrane rodomas tekstas nebus tikrinamas dėl pavojaus raktinių žodžių.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo neturi leidimo skaityti pranešimų – pokalbiuose esantys pavojaus raktiniai žodžiai nebus aptikti."
 }

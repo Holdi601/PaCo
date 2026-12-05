@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Aihe avattu koodilla: {0} – loppupäiväksi",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Aihe avattu koodilla: {0} – {1} minuutiksi",
  "Video-Plattformen (außer YouTube)": "Videopalvelut (paitsi YouTube)",
- "YouTube komplett": "YouTube kokonaan"
+ "YouTube komplett": "YouTube kokonaan",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo-apun käyttöohje on pois päältä – näytön tekstiä ei tarkisteta hälytysavainsanojen varalta.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo ei saa lukea ilmoituksia – chat-hälytysavainsanoja ei tunnisteta."
 }

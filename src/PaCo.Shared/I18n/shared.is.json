@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema opnað með kóða: {0} – restina af deginum",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema opnað með kóða: {0} – í {1} mínútur",
  "Video-Plattformen (außer YouTube)": "Myndbandsvettvangar (nema YouTube)",
- "YouTube komplett": "YouTube alveg"
+ "YouTube komplett": "YouTube alveg",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo-hjálpin er slökkt – textinn á skjánum er ekki athugaður fyrir viðvörunarorðum.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo má ekki lesa tilkynningarnar – viðvörunarorð í spjalli eru ekki greind."
 }

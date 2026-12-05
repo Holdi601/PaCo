@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Ábhar a osclaíodh le cód: {0} – don chuid eile den lá",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Ábhar a osclaíodh le cód: {0} – ar feadh {1} nóiméad",
  "Video-Plattformen (außer YouTube)": "Plataformí físeáin (seachas YouTube)",
- "YouTube komplett": "YouTube go hiomlán"
+ "YouTube komplett": "YouTube go hiomlán",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "Tá cabhair oibre PaCo as – ní sheiceáilfear téacs an scáileáin le haghaidh eochairfhocail aláraim.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "Ní cheadaítear do PaCo fógraí a léamh – ní aithnítear eochairfhocail aláraim i gcomhrálacha."
 }

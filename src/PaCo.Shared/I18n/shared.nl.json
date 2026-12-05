@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Thema met code geopend: {0} – voor de rest van de dag",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Thema met code geopend: {0} – voor {1} minuten",
  "Video-Plattformen (außer YouTube)": "Videoplatforms (behalve YouTube)",
- "YouTube komplett": "YouTube volledig"
+ "YouTube komplett": "YouTube volledig",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "De PaCo-bedieningshulp is uitgeschakeld – de tekst op het scherm wordt niet gecontroleerd op alarmwoorden.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo mag de meldingen niet lezen – alarmwoorden in chats worden niet herkend."
 }

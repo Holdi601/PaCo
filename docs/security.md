@@ -22,7 +22,8 @@ PaCo geht von zwei Gegnern aus: **Angreifern aus dem Internet** (der Server ist 
 
 | Thema | Umsetzung |
 |---|---|
-| Datensparsamkeit | Stichwörter werden **auf dem PC** geprüft. Zum Server gehen nur Treffer mit max. 300 Zeichen Ausschnitt, nie ganze Chats. Es gibt keinen Keylogger. |
+| Datensparsamkeit | Stichwörter werden **auf dem Gerät** geprüft (PC, Handy). Zum Server gehen nur Treffer mit max. 300 Zeichen Ausschnitt, nie ganze Chats. Es gibt keinen Keylogger: Was am Handy getippt wird, sieht nur die PaCo-Bedienungshilfe (wenn die Eltern „Auch sichtbaren Text im aktiven Fenster prüfen“ einschalten), prüft es im Speicher und verwirft es; Passwortfelder werden übersprungen. |
+| Alarm-Prüfung am Handy abschalten | Benachrichtigungszugriff und Bedienungshilfe kann das Kind in den Einstellungen ausschalten (Android erlaubt keiner App, das zu verhindern). PaCo prüft das jede Minute und meldet den Eltern einmal am Tag „Alarm-Prüfung aus“. |
 | Bildschirmfotos | Nur auf ausdrücklichen Klick der Eltern. Sie werden mit ASP.NET Data Protection **verschlüsselt** außerhalb von `wwwroot` gespeichert und nach der von der Familie gewählten Zeit gelöscht (Standard 7 Tage, siehe „Familie → Datenschutz“). Der Abruf läuft nur über eine angemeldete Seite mit Familienfilter: Eine fremde oder erratene ID ergibt „nicht gefunden“. |
 | IDs | Zufällige GUIDs (122 Bit). Selbst eine bekannte ID gibt keinen Zugriff (Familienfilter, getestet). |
 | Upload | Geräte können nur zu offenen Anfragen der eigenen Familie für ein eigenes Kind hochladen, nur JPEG, max. 6 MB. |

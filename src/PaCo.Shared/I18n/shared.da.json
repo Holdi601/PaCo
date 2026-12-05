@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Emne åbnet med kode: {0} – resten af dagen",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Emne åbnet med kode: {0} – i {1} minutter",
  "Video-Plattformen (außer YouTube)": "Videoplatforme (undtagen YouTube)",
- "YouTube komplett": "YouTube helt blokeret"
+ "YouTube komplett": "YouTube helt blokeret",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo-hjælpen er slået fra – teksten på skærmen bliver ikke tjekket for alarmord.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo må ikke læse notifikationer – alarmord i chats bliver ikke genkendt."
 }

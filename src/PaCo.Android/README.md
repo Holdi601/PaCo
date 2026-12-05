@@ -81,6 +81,30 @@ time groups whose time is used up), in two layers:
 Not covered: apps with their own encrypted DNS to unlisted servers or by IP address, and VPN/proxy apps – the latter
 need the parents' approval like every app.
 
+## Keyword alarms
+
+The parents' alarm keywords (self-harm, bullying, grooming, own words) are checked on the phone like on the PC –
+locally, only a hit with a short snippet goes to the server, with the help hint for the child on self-harm words:
+
+- **Notifications** (`ChatListener`): the text of incoming notifications – chat messages (WhatsApp, Signal, SMS, …),
+  including the messages of grouped chat notifications. Always on while alarms are on.
+- **Screen text** (`ScreenText`, an accessibility service): the visible text of the app in front and what the child
+  types (searches, messages), every 8 seconds at most while something changes; password fields are skipped. Only when
+  the parents switch on "Auch sichtbaren Text im aktiven Fenster prüfen".
+
+Android lets no app – not even the device owner – grant these two to itself. The USB setup script grants both via
+adb; on the QR path the parents tap them on once (PaCo shows the buttons "für die Eltern" on its screen; Android 13+
+may first need "Eingeschränkte Einstellungen zulassen" in PaCo's app info). If one is off later, the parents get an
+"Alarm-Prüfung aus" warning once a day.
+
+## Exercises
+
+The same exercises as on the PC (same topics, levels, rules and texts): when the day's time is used up – or "erst
+üben" opens the day – the lock screen shows a big "★ Übung" button. Words to tap appear as a row of buttons,
+choices as radio buttons/checkboxes, other answers as input fields. A passed block adds the parents' minutes (also
+stopping the lock alarm), the results go to the website's learning overview; languages without own generators use the
+translated exercise bank from the server.
+
 ## Location
 
 Phones report their position **every minute** (mode "Dauerhaft", the default for phones; "Jetzt orten" and "Aus" as
@@ -103,4 +127,5 @@ However limited the phone is, the child can **always** reach help:
 2. **Apps** (done): time groups with daily limits, learning apps (also after the time is up), blocked apps, warnings.
 3. **Web filter** (done): local DNS filter as always-on VPN (blocked sites, adult content via a family DNS resolver,
    SafeSearch), browser policies for Chrome/Edge/Brave, blocked-site and chatbot reports.
-4. **Alarms and exercises**: keyword alarms from notifications (chats), exercises on the phone for extra time.
+4. **Alarms and exercises** (done): keyword alarms from notifications (chats) and screen text, warning when the
+   access is off, exercises on the phone for extra time.

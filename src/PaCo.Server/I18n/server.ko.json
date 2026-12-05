@@ -952,5 +952,10 @@
  "{0} hat den Code auf {1} eingegeben – die Geräte sind wieder frei.": "{0}이(가) {1}에 코드를 입력했습니다 – 기기가 다시 열렸습니다.",
  "{0} hat gerade keine offene Aufgabe.": "{0}은(는) 현재 진행 중인 과제가 없습니다.",
  "{0} jetzt bis zur erledigten Aufgabe sperren?": "{0}의 기기를 과제가 완료될 때까지 지금 차단하시겠습니까?",
- "„Pornografie und Erwachseneninhalte“ sperrt über einen Familien-Filter (DNS) praktisch alle solchen Seiten – im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur für volljährige Personen mit einem Code öffnen.": "“포르노그래피 및 성인 콘텐츠”는 가족 필터(DNS)를 통해 PC 브라우저와 전체 휴대폰에서 사실상 모든 관련 사이트를 차단합니다. 성인 콘텐츠 및 도박은 성인에게만 코드로 열 수 있습니다."
+ "„Pornografie und Erwachseneninhalte“ sperrt über einen Familien-Filter (DNS) praktisch alle solchen Seiten – im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur für volljährige Personen mit einem Code öffnen.": "“포르노그래피 및 성인 콘텐츠”는 가족 필터(DNS)를 통해 PC 브라우저와 전체 휴대폰에서 사실상 모든 관련 사이트를 차단합니다. 성인 콘텐츠 및 도박은 성인에게만 코드로 열 수 있습니다.",
+ "Alarm-Prüfung aus": "알람 검사 꺼짐",
+ "Auf dem Handy prüft PaCo eingehende Benachrichtigungen (z. B. Chat-Nachrichten) und – wenn eingeschaltet – den Text auf dem Bildschirm.": "PaCo는 휴대폰에서 수신 알림(예: 채팅 메시지)을 확인하며, 설정이 켜져 있을 경우 화면의 텍스트도 확인합니다.",
+ "Auf dem Handy: Text auf dem Bildschirm (über die PaCo-Bedienungshilfe). Eingehende Benachrichtigungen, z. B. Chat-Nachrichten, prüft PaCo immer, wenn Alarme an sind.": "휴대폰에서: PaCo 접근성 기능을 통해 화면 텍스트를 확인합니다. 알람이 켜져 있으면 PaCo는 항상 수신 알림(예: 채팅 메시지)을 확인합니다.",
+ "Benachrichtigung": "알림",
+ "Für die Alarm-Stichwörter in Chats: in PaCo unter „Für die Eltern“ auf „Benachrichtigungen freigeben“ tippen und PaCo einschalten. Sperrt Android den Schalter: App-Info von PaCo → ⋮ → „Eingeschränkte Einstellungen zulassen“.": "채팅의 경고 키워드를 사용하려면: PaCo에서 ‘부모용’을 탭하고 ‘알림 허용’을 탭한 후 PaCo를 활성화하세요. Android가 스위치를 잠그는 경우: PaCo 앱 정보 → ⋮ → ‘제한된 설정 허용’으로 이동하세요."
 }

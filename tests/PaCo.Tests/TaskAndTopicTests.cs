@@ -126,7 +126,7 @@ public partial class WebFlowTests
         Assert.True(policy.Task!.Alarm);
         Assert.Contains("Aufgabe: Müll runterbringen", await b.GetStringAsync("/Dashboard"));
         Assert.Contains("Akku 54 % (lädt)", await b.GetStringAsync("/Devices"));
-        (policy, _) = await SyncAsync(http, pem, null, [new UsageReport { ChildId = child, Day = DateOnly.FromDateTime(DateTime.UtcNow), TasksDone = [policy.Task.Id] }]);
+        (policy, _) = await SyncAsync(http, pem, null, [new UsageReport { ChildId = child, Day = DateOnly.FromDateTime(DateTime.UtcNow), TasksDone = [policy.Task!.Id] }]);
         Assert.Null(policy.Task);
 
         // Topic codes: only for blocked topics; adult content only for people of age.

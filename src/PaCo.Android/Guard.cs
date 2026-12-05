@@ -12,7 +12,7 @@ namespace PaCo.Android;
 /// PaCo's brain on the phone (one instance per process): signed rules, tamper-resistant clock, time accounting and
 /// pausing apps. The phone has exactly one "account" (<see cref="PhoneSid"/>), mapped to one child on the website.
 /// </summary>
-internal sealed class Guard
+internal sealed partial class Guard
 {
     public const string PhoneSid = "android";
 
@@ -239,6 +239,7 @@ internal sealed class Guard
         else if (child.Web.AiChatbots == AiChatbotMode.Report && !child.Paused && inUse && fg is not null && AiChatbots.IsPhoneApp(fg))
             ReportWeb(child, DeviceEventKind.AiChatbot, fg, LocText.Of("KI-Chatbot benutzt: {0}", _labels.GetValueOrDefault(fg, fg)));
         ApplyWebFilter(ctx, child, topics, exhausted);
+        CheckAlertAccess(ctx, child);
         // Apps the parents have not allowed (new ones wait for their OK on the website, see AllowedPhoneApps).
         var waiting = new List<string>();
         if (child.AllowedPhoneApps is { } allowedApps)

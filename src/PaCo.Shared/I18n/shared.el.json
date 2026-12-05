@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Θέμα άνοιξε με κωδικό: {0} – για το υπόλοιπο της ημέρας",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Θέμα άνοιξε με κωδικό: {0} – για {1} λεπτά",
  "Video-Plattformen (außer YouTube)": "Πλατφόρμες βίντεο (εκτός από YouTube)",
- "YouTube komplett": "YouTube πλήρως"
+ "YouTube komplett": "YouTube πλήρως",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "Η βοηθητική λειτουργία του PaCo είναι απενεργοποιημένη – το κείμενο στην οθόνη δεν ελέγχεται για λέξεις-κλειδιά συναγερμού.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "Το PaCo δεν έχει πρόσβαση στις ειδοποιήσεις – οι λέξεις-κλειδιά συναγερμού στα μηνύματα δεν εντοπίζονται."
 }

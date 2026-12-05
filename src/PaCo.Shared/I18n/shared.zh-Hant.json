@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "使用代碼開啟主題：{0} – 今日剩餘時間",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "使用代碼開啟主題：{0} – 持續 {1} 分鐘",
  "Video-Plattformen (außer YouTube)": "影片平台（YouTube 除外）",
- "YouTube komplett": "完整 YouTube"
+ "YouTube komplett": "完整 YouTube",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo 的螢幕文字監控功能已關閉，因此不會檢查螢幕上的文字是否包含警示關鍵字。",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo 無法讀取通知內容，因此無法辨識聊天訊息中的警示關鍵字。"
 }

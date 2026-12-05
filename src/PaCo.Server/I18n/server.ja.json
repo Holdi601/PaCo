@@ -952,5 +952,10 @@
  "{0} hat den Code auf {1} eingegeben – die Geräte sind wieder frei.": "{0}が{1}でコードを入力しました – デバイスは再び利用可能です。",
  "{0} hat gerade keine offene Aufgabe.": "{0}には現在未完了のタスクがありません。",
  "{0} jetzt bis zur erledigten Aufgabe sperren?": "タスク完了まで{0}を今ロックしますか？",
- "„Pornografie und Erwachseneninhalte“ sperrt über einen Familien-Filter (DNS) praktisch alle solchen Seiten – im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur für volljährige Personen mit einem Code öffnen.": "「ポルノおよび成人向けコンテンツ」は、ファミリーフィルター（DNS）を通じてほぼすべての該当サイトをブロックします – PCブラウザおよびスマートフォン全体で適用されます。成人向けコンテンツとギャンブルは、コードを使用して成人のみ解放できます。"
+ "„Pornografie und Erwachseneninhalte“ sperrt über einen Familien-Filter (DNS) praktisch alle solchen Seiten – im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur für volljährige Personen mit einem Code öffnen.": "「ポルノおよび成人向けコンテンツ」は、ファミリーフィルター（DNS）を通じてほぼすべての該当サイトをブロックします – PCブラウザおよびスマートフォン全体で適用されます。成人向けコンテンツとギャンブルは、コードを使用して成人のみ解放できます。",
+ "Alarm-Prüfung aus": "アラームチェックをオフ",
+ "Auf dem Handy prüft PaCo eingehende Benachrichtigungen (z. B. Chat-Nachrichten) und – wenn eingeschaltet – den Text auf dem Bildschirm.": "PaCoはスマートフォンで受信通知（例：チャットメッセージ）を確認し、設定がオンになっている場合は画面のテキストも確認します。",
+ "Auf dem Handy: Text auf dem Bildschirm (über die PaCo-Bedienungshilfe). Eingehende Benachrichtigungen, z. B. Chat-Nachrichten, prüft PaCo immer, wenn Alarme an sind.": "スマートフォン上：PaCoアクセシビリティ機能を通じて画面のテキストを確認します。アラームがオンの場合、PaCoは常に受信通知（例：チャットメッセージ）を確認します。",
+ "Benachrichtigung": "通知",
+ "Für die Alarm-Stichwörter in Chats: in PaCo unter „Für die Eltern“ auf „Benachrichtigungen freigeben“ tippen und PaCo einschalten. Sperrt Android den Schalter: App-Info von PaCo → ⋮ → „Eingeschränkte Einstellungen zulassen“.": "チャット内のアラートキーワードについては、PaCoの「保護者向け」で「通知を許可する」をタップし、PaCoを有効にしてください。Androidがスイッチを制限している場合は、PaCoのアプリ情報 → ⋮ → 「制限付き設定を許可」を選択してください。"
 }

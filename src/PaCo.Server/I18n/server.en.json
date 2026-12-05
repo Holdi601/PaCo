@@ -952,5 +952,10 @@
  "{0} hat den Code auf {1} eingegeben – die Geräte sind wieder frei.": "{0} entered the code on {1} – the devices are free again.",
  "{0} hat gerade keine offene Aufgabe.": "{0} has no open task right now.",
  "{0} jetzt bis zur erledigten Aufgabe sperren?": "Lock {0} now until the task is done?",
- "„Pornografie und Erwachseneninhalte“ sperrt über einen Familien-Filter (DNS) praktisch alle solchen Seiten – im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur für volljährige Personen mit einem Code öffnen.": "“Pornography and adult content” blocks practically all such sites through a family filter (DNS) – in the browser on the PC and on the whole phone. Adult content and gambling can only be opened with a code for people who are of age."
+ "„Pornografie und Erwachseneninhalte“ sperrt über einen Familien-Filter (DNS) praktisch alle solchen Seiten – im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur für volljährige Personen mit einem Code öffnen.": "“Pornography and adult content” blocks practically all such sites through a family filter (DNS) – in the browser on the PC and on the whole phone. Adult content and gambling can only be opened with a code for people who are of age.",
+ "Alarm-Prüfung aus": "Alarm check off",
+ "Auf dem Handy prüft PaCo eingehende Benachrichtigungen (z. B. Chat-Nachrichten) und – wenn eingeschaltet – den Text auf dem Bildschirm.": "On the phone, PaCo checks incoming notifications (e.g. chat messages) and – if enabled – the text on the screen.",
+ "Auf dem Handy: Text auf dem Bildschirm (über die PaCo-Bedienungshilfe). Eingehende Benachrichtigungen, z. B. Chat-Nachrichten, prüft PaCo immer, wenn Alarme an sind.": "On the phone: Text on the screen (via PaCo accessibility). Incoming notifications, e.g. chat messages, are always checked by PaCo when alarms are on.",
+ "Benachrichtigung": "Notification",
+ "Für die Alarm-Stichwörter in Chats: in PaCo unter „Für die Eltern“ auf „Benachrichtigungen freigeben“ tippen und PaCo einschalten. Sperrt Android den Schalter: App-Info von PaCo → ⋮ → „Eingeschränkte Einstellungen zulassen“.": "For chat alert keywords: in PaCo, tap ‘Notifications’ under ‘For Parents’ and turn on PaCo. If Android blocks the switch: go to PaCo’s App Info → ⋮ → ‘Allow restricted settings’."
 }

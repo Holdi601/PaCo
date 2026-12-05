@@ -88,6 +88,9 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
   laufen über einen Namensfilter (DNS) als dauerhaftes VPN, das das Kind nicht abschalten kann. Chrome, Edge und Brave
   bekommen zusätzlich die Browser-Regeln (auch einzelne Seiten, keine Inkognito-Tabs). Aufrufe gesperrter Seiten und
   KI-Chatbots erscheinen in den Ereignissen wie beim PC.
+- **Alarme** wie am PC: Stichwörter in eingehenden Benachrichtigungen (Chat-Nachrichten) und – wenn eingeschaltet – im
+  Text auf dem Bildschirm. Ist der Zugriff darauf aus, kommt eine Warnung „Alarm-Prüfung aus“.
+- **Übungen** für Extra-Zeit wie am PC, direkt auf dem Sperrbildschirm des Handys (auch „erst üben, dann spielen“).
 
 ## Aufbau
 

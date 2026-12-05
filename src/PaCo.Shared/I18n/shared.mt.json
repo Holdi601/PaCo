@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Suġġett miftuħ b’kodiċi: {0} – għall-bqija tal-ġurnata",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Suġġett miftuħ b’kodiċi: {0} – għal {1} minuti",
  "Video-Plattformen (außer YouTube)": "Pjattaformi tal-video (minbarra YouTube)",
- "YouTube komplett": "YouTube komplet"
+ "YouTube komplett": "YouTube komplet",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "L-għajnuna tal-użu ta’ PaCo hija mitfija – it-test fuq l-iskrin ma jiġix iċċekkjat għal kelma ta’ allarm.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo ma jistax jaqra n-notifiki – il-kliem ta’ allarm fil-chats ma jiġix rikonoxxut."
 }

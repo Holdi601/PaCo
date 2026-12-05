@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Teema koodiga avatud: {0} – ülejäänud päevaks",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Teema koodiga avatud: {0} – {1} minutiks",
  "Video-Plattformen (außer YouTube)": "Videoplatformid (välja arvatud YouTube)",
- "YouTube komplett": "YouTube täielikult"
+ "YouTube komplett": "YouTube täielikult",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo-abi on välja lülitatud – ekraanil kuvatavat teksti ei kontrollita häiresõnade suhtes.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo-l pole luba lugeda teavitusi – vestlustes olevaid häiresõnu ei tuvastata."
 }

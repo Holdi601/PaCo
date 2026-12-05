@@ -7,6 +7,7 @@ using Android.Text;
 using Android.Views;
 using Android.Widget;
 using PaCo.Shared;
+using PaCo.Shared.Exercises;
 
 namespace PaCo.Android;
 
@@ -69,11 +70,15 @@ public sealed class MainActivity : Activity
 
     private DateTime _lastRender;
 
+    /// <summary>The exercise on screen (null = normal view). While it is shown, nothing re-renders the answers away.</summary>
+    private Exercise? _exercise;
+    private readonly List<Func<string>> _answers = [];
+
     private void OnChanged()
     {
-        // At most once a second, and never while the child is typing a code.
+        // At most once a second, never while the child is typing a code or doing an exercise.
         if (DateTime.UtcNow - _lastRender < TimeSpan.FromSeconds(1)) return;
-        _ui.Post(() => { if (_visible && CurrentFocus is not EditText) Render(); });
+        _ui.Post(() => { if (_visible && _exercise is null && CurrentFocus is not EditText) Render(); });
     }
 
     private void Render()
@@ -87,6 +92,7 @@ public sealed class MainActivity : Activity
         if (!Owner.IsOwner) RenderNotOwner();
         else if (g.State.Device is null) RenderPairing();
         else if (g.Child is null) RenderWaiting();
+        else if (_exercise is not null) RenderExercise(g.Child, _exercise);
         else RenderChild(g.Child);
         SetContentView(scroll);
     }
@@ -183,6 +189,7 @@ public sealed class MainActivity : Activity
             var (title, text) = Guard.BlockText(child, blocked);
             Heading(title);
             Text(text);
+            RenderPracticeButton(child, blocked);
             Text(L.In(lang, "Telefonieren und SMS gehen immer – unten findest du deine wichtigsten Kontakte."));
             RenderLearning(lang);
             RenderCode(lang);
@@ -205,6 +212,145 @@ public sealed class MainActivity : Activity
             Text(L.In(lang, "Diese Apps sind pausiert, bis deine Eltern sie erlauben: {0}", string.Join(", ", g.WaitingApps)));
         }
         RenderEmergency(child);
+        RenderAlertSetup(child);
+    }
+
+    // ---------- exercises ----------
+
+    /// <summary>Exercises come first and big (parents' wish): the way to more time the child should take.</summary>
+    private void RenderPracticeButton(ChildPolicy child, Evaluation eval)
+    {
+        if (Guard.Instance.PracticeLabel(child, eval) is not { } label) return;
+        Text(label);
+        var status = new TextView(this);
+        var b = new Button(this) { Text = "★  " + L.In(child.Language, "Übung") };
+        b.SetTextSize(global::Android.Util.ComplexUnitType.Sp, 22);
+        b.SetBackgroundColor(Color.ParseColor("#7C4DC8"));
+        b.SetTextColor(Color.White);
+        b.SetPadding(0, Dp(14), 0, Dp(14));
+        b.Click += (_, _) =>
+        {
+            var (exercise, message) = Guard.Instance.StartPractice();
+            if (exercise is null) { status.Text = message ?? ""; return; }
+            _exercise = exercise;
+            Render();
+        };
+        _col.AddView(b, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MatchParent, ViewGroup.LayoutParams.WrapContent) { TopMargin = Dp(8) });
+        _col.AddView(status);
+    }
+
+    /// <summary>Exercise view: text to read, questions with choices or input fields, "Fertig".</summary>
+    private void RenderExercise(ChildPolicy child, Exercise e)
+    {
+        var lang = child.Language;
+        _answers.Clear();
+        Heading(e.Title);
+        Text(e.Instruction);
+        if (e.Passage is not null)
+        {
+            var passage = Text(e.Passage);
+            passage.SetTextSize(global::Android.Util.ComplexUnitType.Sp, 18);
+            passage.SetBackgroundColor(Color.ParseColor("#F1EEF8"));
+            passage.SetPadding(Dp(14), Dp(12), Dp(14), Dp(12));
+        }
+        var n = 1;
+        foreach (var q in e.Questions)
+        {
+            var prompt = Text($"{n++}. {q.Prompt}");
+            prompt.SetTypeface(prompt.Typeface, TypefaceStyle.Bold);
+            prompt.SetPadding(0, Dp(16), 0, Dp(4));
+            if (q.Kind == AnswerKind.Choice && q.Inline)
+            {
+                // The words of a sentence in a row to tap (Stolperwörter, "tap all nouns").
+                var flow = new FlowLayout(this, Dp(6));
+                var buttons = new List<ToggleButton>();
+                foreach (var o in q.Options)
+                {
+                    var t = new ToggleButton(this) { Text = o, TextOn = o, TextOff = o, TransformationMethod = null };
+                    t.SetMinimumWidth(0);
+                    t.SetMinWidth(0);
+                    t.CheckedChange += (_, a) =>
+                    {
+                        if (a.IsChecked && !q.Multiple) foreach (var other in buttons.Where(x => x != t)) other.Checked = false;
+                        MarkChosen(t);
+                    };
+                    buttons.Add(t);
+                    flow.AddView(t);
+                }
+                _col.AddView(flow);
+                _answers.Add(() => Answers.Lines(buttons.Where(x => x.Checked).Select(x => x.TextOn!)));
+            }
+            else if (q.Kind == AnswerKind.Choice && q.Multiple)
+            {
+                var boxes = q.Options.Select(o => new CheckBox(this) { Text = o }).ToList();
+                foreach (var c in boxes) _col.AddView(c);
+                _answers.Add(() => Answers.Lines(boxes.Where(c => c.Checked).Select(c => c.Text!)));
+            }
+            else if (q.Kind == AnswerKind.Choice)
+            {
+                var group = new RadioGroup(this);
+                foreach (var o in q.Options) group.AddView(new RadioButton(this) { Text = o, Id = View.GenerateViewId() });
+                _col.AddView(group);
+                _answers.Add(() => group.FindViewById<RadioButton>(group.CheckedRadioButtonId)?.Text ?? "");
+            }
+            else
+            {
+                var box = Field("", InputTypes.ClassText | InputTypes.TextFlagNoSuggestions);
+                _answers.Add(() => box.Text ?? "");
+            }
+            if (q.Multiple) Text(L.In(lang, "Mehrere Antworten können richtig sein – wähle alle richtigen.")).SetTextColor(Color.Gray);
+        }
+        var result = new TextView(this);
+        result.SetTextSize(global::Android.Util.ComplexUnitType.Sp, 18);
+        result.SetTypeface(result.Typeface, TypefaceStyle.Bold);
+        Button? done = null;
+        done = AddButton(L.In(lang, "Fertig"), () =>
+        {
+            done!.Enabled = false;
+            var (passed, text) = Guard.Instance.CheckPractice(_answers.Select(a => a()).ToArray());
+            result.Text = text;
+            result.SetTextColor(Color.ParseColor(passed ? "#1B7F3B" : "#B3261E"));
+            // After the layout pass – the result text only has its height then.
+            if (_col.Parent is ScrollView sv) sv.Post(() => sv.FullScroll(FocusSearchDirection.Down));
+            if (passed) Guard.Instance.Tick(this, 0);
+            return Task.CompletedTask;
+        });
+        _col.AddView(result);
+        AddButton(L.In(lang, "Zurück"), () =>
+        {
+            _exercise = null;
+            Render();
+            return Task.CompletedTask;
+        });
+    }
+
+    /// <summary>A tapped word stands out clearly (the default toggle only changes a thin line).</summary>
+    private static void MarkChosen(ToggleButton t)
+    {
+        t.BackgroundTintList = t.Checked ? global::Android.Content.Res.ColorStateList.ValueOf(Color.ParseColor("#7C4DC8")) : null;
+        t.SetTextColor(t.Checked ? Color.White : Color.Black);
+    }
+
+    // ---------- keyword alarms: what the parents switch on once ----------
+
+    /// <summary>Notification access / accessibility service missing although the parents want alarms – shown until switched on.</summary>
+    private void RenderAlertSetup(ChildPolicy child)
+    {
+        if (!child.Alerts.Enabled || child.Paused) return;
+        var (notifications, screen) = ChatAccess.Status(this);
+        var wantScreen = child.Alerts.ScanWindowText;
+        if (notifications && (screen || !wantScreen)) return;
+        Header(L.T("Für die Eltern"));
+        if (!notifications)
+        {
+            Text(L.T("Damit PaCo Alarm-Stichwörter in Chats erkennt, braucht es Zugriff auf die Benachrichtigungen."));
+            AddButton(L.T("Benachrichtigungen freigeben"), () => { StartActivity(ChatAccess.NotificationSettings(this)); return Task.CompletedTask; });
+        }
+        if (wantScreen && !screen)
+        {
+            Text(L.T("Für den Text auf dem Bildschirm: unter „Bedienungshilfen“ PaCo einschalten."));
+            AddButton(L.T("Bedienungshilfen öffnen"), () => { StartActivity(ChatAccess.ScreenSettings()); return Task.CompletedTask; });
+        }
     }
 
     /// <summary>Phone time over, but learning apps may still be used (if the parents allowed learning after the time).</summary>
@@ -323,5 +469,38 @@ public sealed class MainActivity : Activity
         b.Click += async (_, _) => await onClick();
         _col.AddView(b);
         return b;
+    }
+
+    /// <summary>Children in rows, wrapping to the next row when full (the words of a sentence).</summary>
+    private sealed class FlowLayout(Context ctx, int gap) : ViewGroup(ctx)
+    {
+        protected override void OnMeasure(int widthMeasureSpec, int heightMeasureSpec)
+        {
+            var width = MeasureSpec.GetSize(widthMeasureSpec);
+            int x = 0, y = 0, row = 0;
+            for (var i = 0; i < ChildCount; i++)
+            {
+                var c = GetChildAt(i)!;
+                c.Measure(MeasureSpec.MakeMeasureSpec(width, MeasureSpecMode.AtMost), MeasureSpec.MakeMeasureSpec(0, MeasureSpecMode.Unspecified));
+                if (x > 0 && x + c.MeasuredWidth > width) { x = 0; y += row + gap; row = 0; }
+                x += c.MeasuredWidth + gap;
+                row = Math.Max(row, c.MeasuredHeight);
+            }
+            SetMeasuredDimension(width, y + row);
+        }
+
+        protected override void OnLayout(bool changed, int l, int t, int r, int b)
+        {
+            var width = r - l;
+            int x = 0, y = 0, row = 0;
+            for (var i = 0; i < ChildCount; i++)
+            {
+                var c = GetChildAt(i)!;
+                if (x > 0 && x + c.MeasuredWidth > width) { x = 0; y += row + gap; row = 0; }
+                c.Layout(x, y, x + c.MeasuredWidth, y + c.MeasuredHeight);
+                x += c.MeasuredWidth + gap;
+                row = Math.Max(row, c.MeasuredHeight);
+            }
+        }
     }
 }

@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Konu kodla açıldı: {0} – günün geri kalanı için",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Konu kodla açıldı: {0} – {1} dakika boyunca",
  "Video-Plattformen (außer YouTube)": "Video platformları (YouTube hariç)",
- "YouTube komplett": "YouTube tamamen"
+ "YouTube komplett": "YouTube tamamen",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo yardım özelliği kapalı – ekrandaki metin uyarı anahtar kelimelerine karşı kontrol edilmiyor.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo bildirimleri okuyamıyor – sohbetlerdeki uyarı anahtar kelimeleri algılanmıyor."
 }

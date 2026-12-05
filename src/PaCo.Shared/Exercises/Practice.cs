@@ -111,3 +111,20 @@ public static class Practice
 
     public static bool Passed(PracticeSettings s, int correct, int total) => total > 0 && correct * 100 >= s.PassPercent * total;
 }
+
+/// <summary>Days in a row with at least one passed exercise block (shown to the child as a little reward).</summary>
+public sealed class PracticeStreak
+{
+    public DateOnly LastDay { get; set; }
+
+    public int Days { get; set; }
+
+    /// <summary>Counts a passed block on <paramref name="day"/>; returns the streak length.</summary>
+    public int Passed(DateOnly day)
+    {
+        if (LastDay == day) return Days;
+        Days = LastDay == day.AddDays(-1) ? Days + 1 : 1;
+        LastDay = day;
+        return Days;
+    }
+}

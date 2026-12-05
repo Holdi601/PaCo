@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Thema mat Code opgefaangen: {0} – fir {1} Minutten",
  "Video-Plattformen (außer YouTube)": "Video-Plattformen (ausser YouTube)",
  "YouTube komplett": "YouTube komplett",
- "Alarm: das gesperrte Gerät blieb an": "Alarm: dat gespaart Gerät ass un bliwwen"
+ "Alarm: das gesperrte Gerät blieb an": "Alarm: dat gespaart Gerät ass un bliwwen",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "D’PaCo-Bedienungshëllef ass aus – den Text um Bildschirm gëtt net op Alarm-Schlësselwierder iwwerpréift.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo däerf d’Notifikatiounen net liesen – Alarm-Schlësselwierder an Chats ginn net erkannt."
 }

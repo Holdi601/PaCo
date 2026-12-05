@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Téma kóddal feloldva: {0} – a nap hátralévő részére",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Téma kóddal feloldva: {0} – {1} percre",
  "Video-Plattformen (außer YouTube)": "Videóplatformok (kivéve YouTube)",
- "YouTube komplett": "YouTube teljesen"
+ "YouTube komplett": "YouTube teljesen",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "A PaCo-kezelési segéd ki van kapcsolva – a képernyőn megjelenő szöveg nem kerül ellenőrzésre riasztási kulcsszavak alapján.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "A PaCo nem olvashatja az értesítéseket – a csevegésekben lévő riasztási kulcsszavak nem lesznek felismerve."
 }

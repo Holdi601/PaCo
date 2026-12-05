@@ -984,7 +984,7 @@ internal sealed class Enforcer : BackgroundService
             var streak = 0;
             if (passed)
             {
-                if (!_rt.State.PracticeStreaks.TryGetValue(child.ChildId, out var st)) _rt.State.PracticeStreaks[child.ChildId] = st = new PracticeStreak();
+                if (!_rt.State.PracticeStreaks.TryGetValue(child.ChildId, out var st)) _rt.State.PracticeStreaks[child.ChildId] = st = new PaCo.Shared.Exercises.PracticeStreak();
                 streak = st.Passed(day);
             }
             var streakText = streak >= 2 ? "  🔥 " + L.In(child.Language, "{0} Tage in Folge geübt!", streak) : "";

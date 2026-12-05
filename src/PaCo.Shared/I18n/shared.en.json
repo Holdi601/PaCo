@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Topic opened with a code: {0} – for the rest of the day",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Topic opened with a code: {0} – for {1} minutes",
  "Video-Plattformen (außer YouTube)": "Video platforms (except YouTube)",
- "YouTube komplett": "All of YouTube"
+ "YouTube komplett": "All of YouTube",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "The PaCo accessibility service is turned off – text on the screen will not be checked for alert keywords.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo does not have permission to read notifications – alert keywords in chats will not be detected."
 }

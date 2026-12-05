@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "코드로 연 주제: {0} – 오늘 하루 동안",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "코드로 연 주제: {0} – {1}분 동안",
  "Video-Plattformen (außer YouTube)": "비디오 플랫폼 (유튜브 제외)",
- "YouTube komplett": "유튜브 전체"
+ "YouTube komplett": "유튜브 전체",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo 보조 기능이 꺼져 있어 화면의 텍스트가 경고 키워드에 대해 검사되지 않습니다.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo가 알림을 읽을 수 없어서 채팅 내 경고 키워드가 감지되지 않습니다."
 }

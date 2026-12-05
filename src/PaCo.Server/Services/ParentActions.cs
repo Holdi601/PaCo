@@ -280,6 +280,7 @@ public static class Format
         DeviceEventKind.Silent => Ui.T("Nicht gemeldet"),
         DeviceEventKind.SiteBlocked => Ui.T("Gesperrte Website"),
         DeviceEventKind.AiChatbot => Ui.T("KI-Chatbot"),
+        DeviceEventKind.AlertsOff => Ui.T("Alarm-Prüfung aus"),
         _ => Ui.T("Info"),
     };
 
@@ -289,6 +290,7 @@ public static class Format
         DeviceEventKind.ClockTampering, DeviceEventKind.UnlockFailed, DeviceEventKind.AppBlocked, DeviceEventKind.PolicyRejected,
         DeviceEventKind.SafeMode, DeviceEventKind.OfflineUsage, DeviceEventKind.AgentCrashed, DeviceEventKind.AgentFailure,
         DeviceEventKind.Uninstalled, DeviceEventKind.ChildIsAdmin, DeviceEventKind.Silent, DeviceEventKind.SiteBlocked,
+        DeviceEventKind.AlertsOff,
     ];
 
     /// <summary>What the parents' report on a child shows: attempts to open blocked things or get around PaCo, AI chatbots.</summary>

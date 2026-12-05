@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Téma odemčeno kódem: {0} – na zbytek dne",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Téma odemčeno kódem: {0} – na {1} minut",
  "Video-Plattformen (außer YouTube)": "Video platformy (kromě YouTube)",
- "YouTube komplett": "YouTube kompletně"
+ "YouTube komplett": "YouTube kompletně",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "Nápověda k ovládání aplikace PaCo je vypnutá – text na obrazovce se nekontroluje podle klíčových slov pro upozornění.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "Aplikace PaCo nemá oprávnění číst oznámení – klíčová slova pro upozornění v chatu nejsou detekována."
 }

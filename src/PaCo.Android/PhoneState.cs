@@ -34,6 +34,20 @@ public sealed class PhoneState
 
     public List<DeviceEvent> PendingEvents { get; set; } = [];
 
+    /// <summary>Keyword alarms not yet confirmed by the server.</summary>
+    public List<AlertReport> PendingAlerts { get; set; } = [];
+
+    /// <summary>Exercise blocks not yet confirmed by the server.</summary>
+    public List<PaCo.Shared.Exercises.PracticeResult> PendingPractice { get; set; } = [];
+
+    /// <summary>Current level per "childId|topic" (adaptive exercises).</summary>
+    public Dictionary<string, int> PracticeLevels { get; set; } = [];
+
+    /// <summary>Exercises from the translated bank already used (no repeats).</summary>
+    public List<string> PracticeBankUsed { get; set; } = [];
+
+    public Dictionary<Guid, PaCo.Shared.Exercises.PracticeStreak> PracticeStreaks { get; set; } = [];
+
     /// <summary>Location points not yet confirmed by the server.</summary>
     public List<LocationPoint> PendingLocations { get; set; } = [];
 

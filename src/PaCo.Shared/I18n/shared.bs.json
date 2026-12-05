@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tema otvorena kodom: {0} – do kraja dana",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tema otvorena kodom: {0} – na {1} minuta",
  "Video-Plattformen (außer YouTube)": "Video platforme (osim YouTubea)",
- "YouTube komplett": "YouTube potpuno"
+ "YouTube komplett": "YouTube potpuno",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo pomoć je isključena – tekst na ekranu se ne provjerava po ključnim riječima za uzbunu.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo ne smije čitati obavijesti – ključne riječi za uzbunu u chatovima se ne prepoznaju."
 }

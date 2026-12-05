@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "コードでテーマを開きました：{0} – {1}分間",
  "Video-Plattformen (außer YouTube)": "動画プラットフォーム（YouTubeを除く）",
  "YouTube komplett": "YouTube 完全ブロック",
- "Thema mit Code geöffnet: {0} – für den Rest des Tages": "コードでテーマを開きました：{0} – 残り一日中"
+ "Thema mit Code geöffnet: {0} – für den Rest des Tages": "コードでテーマを開きました：{0} – 残り一日中",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCoの操作支援はオフになっています。画面上のテキストがアラートキーワードに対してチェックされません。",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCoが通知を読み取ることができません。チャット内のアラートキーワードは検出されません。"
 }

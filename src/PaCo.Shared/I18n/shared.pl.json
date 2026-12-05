@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Temat odblokowany kodem: {0} – do końca dnia",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Temat odblokowany kodem: {0} – na {1} minut",
  "Video-Plattformen (außer YouTube)": "Platformy wideo (poza YouTube)",
- "YouTube komplett": "YouTube całkowicie"
+ "YouTube komplett": "YouTube całkowicie",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "Pomoc obsługi PaCo jest wyłączona – tekst na ekranie nie jest sprawdzany pod kątem słów kluczowych alarmu.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo nie ma dostępu do powiadomień – słowa kluczowe alarmu w czatach nie są wykrywane."
 }

@@ -163,7 +163,7 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         var serious = new[]
         {
             DeviceEventKind.ClockTampering, DeviceEventKind.PolicyRejected, DeviceEventKind.AgentFailure, DeviceEventKind.Uninstalled,
-            DeviceEventKind.SafeMode, DeviceEventKind.OfflineUsage, DeviceEventKind.AgentCrashed,
+            DeviceEventKind.SafeMode, DeviceEventKind.OfflineUsage, DeviceEventKind.AgentCrashed, DeviceEventKind.AlertsOff,
         };
         var events = await db.DeviceEvents.Where(e => e.TimeUtc > since && serious.Contains(e.Kind)).OrderByDescending(e => e.TimeUtc).Take(5).ToListAsync();
         foreach (var e in events)

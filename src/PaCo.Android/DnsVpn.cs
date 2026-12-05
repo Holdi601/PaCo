@@ -11,7 +11,7 @@ namespace PaCo.Android;
 /// The phone's web filter: a local VPN that carries nothing but name lookups (DNS). Every app asks PaCo for the address
 /// of a site; blocked sites "do not exist", Google, Bing, DuckDuckGo and YouTube answer with their safe variant, and with
 /// adult content blocked the answers come from the family filter. All other traffic goes past the VPN as before.
-/// Set up as always-on VPN by the device owner (see <see cref="Owner.EnsureFilter"/>) – the child cannot switch it off.
+/// Set up as always-on VPN by the device owner (see <see cref="Owner.SetFilter"/>) – the child cannot switch it off.
 /// </summary>
 [Service(Name = "app.paco.child.DnsVpn", Permission = "android.permission.BIND_VPN_SERVICE", Exported = false)]
 [IntentFilter(["android.net.VpnService"])]

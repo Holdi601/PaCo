@@ -184,6 +184,8 @@ internal static class Syncer
                 Events = g.State.PendingEvents.Take(200).ToList(),
                 InstalledApps = sendApps ? apps : null,
                 Locations = g.State.PendingLocations.Take(200).ToList(),
+                Alerts = g.State.PendingAlerts.Take(100).ToList(),
+                PracticeResults = g.State.PendingPractice.Take(50).ToList(),
                 Battery = Battery(ctx),
             };
         }
@@ -217,6 +219,10 @@ internal static class Syncer
             g.State.PendingEvents.RemoveAll(e => sent.Contains(e.Id));
             var sentLocations = req.Locations.Select(l => l.Id).ToHashSet();
             g.State.PendingLocations.RemoveAll(l => sentLocations.Contains(l.Id));
+            var sentAlerts = req.Alerts.Select(a => a.Id).ToHashSet();
+            g.State.PendingAlerts.RemoveAll(a => sentAlerts.Contains(a.Id));
+            var sentPractice = req.PracticeResults.Select(p => p.Id).ToHashSet();
+            g.State.PendingPractice.RemoveAll(p => sentPractice.Contains(p.Id));
             if (sendApps) _appsSent = appsKey;
             if (VerifiedServerTime(g, dev, resp, req.TimeNonce!) is { } serverUtc)
                 g.ConfirmServerTime(serverUtc + TimeSpan.FromMilliseconds((receivedAt - sentAt) / 2.0));

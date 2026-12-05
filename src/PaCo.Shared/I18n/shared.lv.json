@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Tēma atvērta ar kodu: {0} – līdz dienas beigām",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Tēma atvērta ar kodu: {0} – uz {1} minūtēm",
  "Video-Plattformen (außer YouTube)": "Video platformas (izņemot YouTube)",
- "YouTube komplett": "YouTube pilnībā"
+ "YouTube komplett": "YouTube pilnībā",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "PaCo palīdzības funkcija ir izslēgta – ekrānā redzamais teksts netiek pārbaudīts pēc trauksmes atslēgvārdiem.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo nedrīkst lasīt paziņojumus – čatos netiek noteikti trauksmes atslēgvārdi."
 }

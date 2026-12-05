@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Тема розблоковано кодом: {0} – на решту дня",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Тема розблоковано кодом: {0} – на {1} хвилин",
  "Video-Plattformen (außer YouTube)": "Відеоплатформи (крім YouTube)",
- "YouTube komplett": "YouTube повністю"
+ "YouTube komplett": "YouTube повністю",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "Допомога PaCo вимкнена – текст на екрані не перевіряється на наявність ключових слів тривоги.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo не має доступу до читання сповіщень – ключові слова тривоги в чатах не розпізнаються."
 }

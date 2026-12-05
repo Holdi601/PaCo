@@ -177,5 +177,11 @@
  "{0}, erledige zuerst deine Aufgabe. Danach gib den Code der Aufgabe hier ein.": "{0}, do your task first. Then enter the task's code here.",
  "„{0}“ ist für den Rest des Tages offen.": "“{0}” is open for the rest of the day.",
  "„{0}“ ist jetzt {1} Minuten lang offen.": "“{0}” is now open for {1} minutes.",
- "„{0}“ ist wieder gesperrt": "“{0}” is blocked again"
+ "„{0}“ ist wieder gesperrt": "“{0}” is blocked again",
+ "Bedienungshilfen öffnen": "Open Accessibility settings",
+ "Benachrichtigungen freigeben": "Allow notifications",
+ "Damit PaCo Alarm-Stichwörter in Chats erkennt, braucht es Zugriff auf die Benachrichtigungen.": "For PaCo to detect alert keywords in chats, it needs access to notifications.",
+ "Für den Text auf dem Bildschirm: unter „Bedienungshilfen“ PaCo einschalten.": "To read text on the screen: enable PaCo under “Accessibility”.",
+ "Für die Eltern": "For parents",
+ "PaCo prüft den Text auf dem Bildschirm (Chats, Suchen) auf die Alarm-Stichwörter, die deine Eltern ausgewählt haben. Gemeldet wird nur ein Treffer mit kurzem Ausschnitt – sonst wird nichts gespeichert oder gesendet.": "PaCo checks the text on your screen (chats, searches) for the alert keywords chosen by your parents. Only a match with a short snippet is reported – nothing else is stored or sent."
 }

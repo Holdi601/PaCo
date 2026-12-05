@@ -193,6 +193,8 @@ public enum DeviceEventKind
     SiteBlocked,
     /// <summary>The child used an AI chatbot (website or app) – only when the parents want to know.</summary>
     AiChatbot,
+    /// <summary>The keyword alarms cannot see everything (phone: notification access or the accessibility service is off).</summary>
+    AlertsOff,
 }
 
 public sealed record DeviceEvent

@@ -83,5 +83,7 @@
  "Thema mit Code geöffnet: {0} – für den Rest des Tages": "Subiect deschis cu cod: {0} – pentru restul zilei",
  "Thema mit Code geöffnet: {0} – für {1} Minuten": "Subiect deschis cu cod: {0} – timp de {1} minute",
  "Video-Plattformen (außer YouTube)": "Platforme video (cu excepția YouTube)",
- "YouTube komplett": "YouTube complet"
+ "YouTube komplett": "YouTube complet",
+ "Die PaCo-Bedienungshilfe ist aus – der Text auf dem Bildschirm wird nicht auf Alarm-Stichwörter geprüft.": "Asistența de utilizare PaCo este dezactivată – textul de pe ecran nu este verificat pentru cuvinte-cheie de alertă.",
+ "PaCo darf die Benachrichtigungen nicht lesen – Alarm-Stichwörter in Chats werden nicht erkannt.": "PaCo nu are acces la notificări – cuvintele-cheie de alertă din chat-uri nu sunt detectate."
 }
