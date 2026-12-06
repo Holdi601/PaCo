@@ -40,7 +40,7 @@
                     </div>
                     <p class="text-muted">@T("Zum Schutz deines Kontos ist eine zweite Bestätigung per Handy Pflicht.")</p>
                     <ol class="steps">
-                        <li class="mb-2">@Html.Raw(F("Installiere {0} (oder Microsoft Authenticator) auf deinem Handy.", "<strong>Google Authenticator</strong>"))</li>
+                        <li class="mb-2">@Html.Raw(F("Installiere {0} (oder Microsoft Authenticator) auf deinem Handy. Diese App zeigt dir bei jeder Anmeldung einen neuen 6-stelligen Code – so kommt niemand nur mit deinem Passwort hinein.", "<strong>Google Authenticator</strong>"))</li>
                         <li class="mb-2">
                             <span class="d-md-none"><strong>@T("Du bist gerade am Handy?")</strong> @T("Dann tippe hier – die App öffnet sich und übernimmt PaCo:")
                                 <a href="@Model.AuthenticatorUri" class="btn btn-primary d-flex my-2"><span class="ico ico-phone" aria-hidden="true"></span>@T("In Authenticator-App übernehmen")</a>

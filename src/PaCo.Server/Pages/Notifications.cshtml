@@ -9,34 +9,38 @@
             <span class="page-icon is-warm" aria-hidden="true"><span class="ico ico-phone" aria-hidden="true"></span></span>
             <div class="min-w-0">
                 <div class="stat-label">@T("Einrichtung")</div>
-                <h1 class="h3 mb-0 page-title">@T("Alarme aufs Handy")</h1>
+                <h1 class="h3 mb-0 page-title">@T("Nachrichten aufs Handy")</h1>
             </div>
         </div>
-        <p class="text-muted mb-0">@Html.Raw(F("PaCo schickt wichtige Alarme (z. B. wenn dein Kind nach „Suizid“ sucht oder jemand im Chat „sag es niemandem“ schreibt) sofort als Push-Nachricht aufs Handy – über die kostenlose App {0} und euren eigenen Server. Jedes Elternteil richtet das einmal auf dem eigenen Handy ein (ca. 3 Minuten).", "<strong>ntfy</strong>"))</p>
+        <p class="text-muted mb-0">@T("PaCo schickt dir sofort eine Nachricht aufs Handy, wenn etwas Wichtiges passiert – zum Beispiel wenn dein Kind nach „Suizid“ sucht oder jemand im Chat „sag es niemandem“ schreibt. Jedes Elternteil richtet dafür einmal das eigene Handy ein (etwa 5 Minuten). Danach musst du nichts mehr tun.")</p>
     </div>
 </div>
-
-@if (!Model.Configured)
-{
-    <div class="alert alert-warning">@Html.Raw(F("Push-Benachrichtigungen sind auf dem Server noch nicht eingerichtet. Bitte den Server-Betreiber fragen. Alarme erscheinen trotzdem unter <a href=\"{0}\">Alarme</a>.", Html.Encode(Url.Page("/Alerts"))))</div>
-}
 
 <div class="row g-4">
     <div class="col-lg-7">
         <div class="card mb-4 border-primary" id="app">
-            <div class="card-header"><span class="ico ico-phone" aria-hidden="true"></span>@T("PaCo-App für Eltern (Android) – empfohlen")</div>
+            <div class="card-header"><span class="ico ico-phone" aria-hidden="true"></span>@T("Weg 1: PaCo-App für Eltern (Android-Handy) – empfohlen")</div>
             <div class="card-body">
-                <p>@T("Die PaCo-App zeigt Alarme als echte Push-Nachrichten – wichtige mit Alarmton – und öffnet die Eltern-Seite mit allen Einstellungen. Sie verbindet sich direkt mit eurem Server, ohne Google-Konto und ohne ntfy.")</p>
+                <p>@T("Die App holt die Nachrichten direkt von eurem eigenen PaCo-Server – ohne Google-Konto und ohne Werbung. Wichtige Alarme kommen mit lautem Ton. Über die App kommst du auch zu allen Einstellungen.")</p>
                 <ol class="mb-3">
-                    <li>@Html.Raw(F("App auf dem Handy herunterladen und installieren: {0}", "<a href=\"https://github.com/Holdi601/PaCo/releases/latest/download/PaCo-Eltern.apk\" rel=\"noopener noreferrer\">PaCo-Eltern.apk</a>")) <span class="text-muted small">@T("(Android fragt einmal, ob Apps aus dem Browser installiert werden dürfen.)")</span></li>
-                    <li>@T("Hier „Handy verbinden“ drücken und den QR-Code mit der Handy-Kamera scannen – oder den Code in der App eintippen.")</li>
+                    <li class="mb-2">@Html.Raw(F("App auf dein Handy laden: Öffne auf dem Handy diesen Link: {0}", "<a href=\"" + Html.Encode(PaCo.Server.Pages.NotificationsModel.AppDownload) + "\" rel=\"noopener noreferrer\">PaCo-Eltern.apk</a>"))
+                        <span class="d-none d-lg-inline">@T("Oder scanne diesen QR-Code mit der Handy-Kamera:")</span>
+                        <div class="d-none d-lg-block my-2"><img src="@Model.DownloadQr" alt="@T("QR-Code zum Herunterladen der PaCo-App")" width="140" height="140" class="border rounded" /></div>
+                    </li>
+                    <li class="mb-2">@T("Tippe auf die heruntergeladene Datei, um die App zu installieren. Android fragt, ob der Browser Apps installieren darf: Tippe auf „Einstellungen“ und erlaube es. Die Warnung „unbekannte App“ ist normal – die App kommt nicht aus dem Play Store, sondern direkt von PaCo.")</li>
+                    <li class="mb-2">@T("Hier unten auf „Handy verbinden“ drücken. Dann erscheint ein QR-Code.")</li>
+                    <li class="mb-2">@T("Scanne diesen QR-Code mit der Kamera deines Handys und tippe auf den Link, der dann erscheint – die PaCo-App öffnet sich mit allem Nötigen. Klappt das nicht: PaCo-App öffnen und die Server-Adresse und den Code eintippen, die hier angezeigt werden.")</li>
+                    <li class="mb-2">@T("Denk dir eine App-PIN aus (mindestens 6 Ziffern, nicht die PIN vom Handy). Sie schützt PaCo, falls jemand anderes dein Handy benutzt.")</li>
+                    <li class="mb-2">@T("Wenn das Handy fragt, ob PaCo Benachrichtigungen senden darf: „Zulassen“. Und wenn die App „ohne Akku-Einschränkung im Hintergrund laufen“ möchte: auf „Einstellungen öffnen“ tippen und erlauben – sonst kommen Nachrichten manchmal zu spät.")</li>
+                    <li>@T("Zum Schluss unten auf „Test-Nachricht senden“ drücken. Nach ein paar Sekunden sollte sie auf dem Handy ankommen.")</li>
                 </ol>
                 @if (Model.AppCode is not null)
                 {
                     <div class="text-center mb-3">
                         <img src="@Model.AppQr" alt="@T("QR-Code zum Verbinden der PaCo-App")" width="220" height="220" class="border rounded" />
-                        <div class="mt-2">@T("Code:") <strong class="font-monospace fs-5">@Model.AppCode</strong> <span class="text-muted small">@F("(gültig {0} Minuten, nur einmal)", (int)PaCo.Server.Api.ParentAppApi.CodeLifetime.TotalMinutes)</span></div>
-                        <a class="small" href="@Model.AppLink">@T("Auf diesem Handy? Hier tippen.")</a>
+                        <div class="mt-2">@T("Server-Adresse:") <strong class="font-monospace">@Model.AppServer</strong></div>
+                        <div>@T("Code:") <strong class="font-monospace fs-5">@Model.AppCode</strong> <span class="text-muted small">@F("(gültig {0} Minuten, nur einmal)", (int)PaCo.Server.Api.ParentAppApi.CodeLifetime.TotalMinutes)</span></div>
+                        <a class="small" href="@Model.AppLink">@T("Du hast diese Seite auf dem Handy offen, auf dem die App ist? Dann hier tippen.")</a>
                     </div>
                 }
                 <form method="post" asp-page-handler="AppPair" class="mb-3">
@@ -54,10 +58,32 @@
                             </li>
                         }
                     </ul>
+                    <div class="small text-muted mt-1">@T("Handy verloren oder verkauft? Hier auf „Entfernen“ drücken – dann bekommt es keine Nachrichten mehr.")</div>
                 }
             </div>
         </div>
-        <h2 class="h6 text-muted">@T("Alternative: ntfy (auch für iPhone)")</h2>
+
+        <div class="card mb-4" id="test">
+            <div class="card-header"><span class="ico ico-send" aria-hidden="true"></span>@T("Testen")</div>
+            <div class="card-body">
+                <form method="post" asp-page-handler="Test" class="mb-2">
+                    <button class="btn btn-success"><span class="ico ico-send" aria-hidden="true"></span>@T("Test-Nachricht senden")</button>
+                </form>
+                <p class="small text-muted mb-1">@T("Die Nachricht sollte nach ein paar Sekunden auf allen eingerichteten Handys ankommen. Kommt nichts an? Dann prüfe:")</p>
+                <ul class="small text-muted mb-0">
+                    <li>@T("Hat das Handy Internet?")</li>
+                    <li>@T("Sind Benachrichtigungen für die App erlaubt? (Handy-Einstellungen → Apps → PaCo Eltern bzw. ntfy → Benachrichtigungen)")</li>
+                    <li>@T("Ist die Akku-Einschränkung für die App ausgeschaltet?")</li>
+                    <li>@T("Steht das Handy auf „Nicht stören“?")</li>
+                </ul>
+            </div>
+        </div>
+
+        <h2 class="h6 text-muted" id="ntfy">@T("Weg 2: Mit der App ntfy (für iPhone – oder Android ohne die PaCo-App)")</h2>
+        @if (!Model.Configured)
+        {
+            <div class="alert alert-warning">@Html.Raw(F("Dieser Weg ist auf eurem Server noch nicht eingerichtet. Bitte den Server-Betreiber fragen. Die PaCo-App (Weg 1) funktioniert trotzdem, und alle Alarme stehen auch unter <a href=\"{0}\">Alarme</a>.", Html.Encode(Url.Page("/Alerts"))))</div>
+        }
         <div class="card mb-4">
             <div class="card-header"><span class="step-badge" aria-hidden="true">1</span>@T("Schritt 1 – App installieren")</div>
             <div class="card-body">
@@ -102,41 +128,52 @@
             <div class="card-body">
                 <ul class="mb-0">
                     <li class="mb-1">@Html.Raw(T("<strong>Benachrichtigungen erlauben</strong>, wenn ntfy danach fragt."))</li>
-                    <li class="mb-1">@Html.Raw(T("<strong>Android:</strong> Im Thema oben auf ⋮ → <em>Abo-Einstellungen</em> → <strong>„Sofortige Zustellung“</strong> einschalten. In den Android-Einstellungen für ntfy den <strong>Akku-Optimierung</strong> ausschalten (sonst kommen Nachrichten verspätet)."))</li>
+                    <li class="mb-1">@Html.Raw(T("<strong>Android:</strong> Im Thema oben auf ⋮ → <em>Abo-Einstellungen</em> → <strong>„Sofortige Zustellung“</strong> einschalten. In den Android-Einstellungen für ntfy die <strong>Akku-Optimierung</strong> ausschalten (sonst kommen Nachrichten zu spät)."))</li>
                     <li class="mb-1">@Html.Raw(T("<strong>iPhone:</strong> Einstellungen → Mitteilungen → ntfy → <em>Mitteilungen erlauben</em> und <em>Zeitkritisch</em> einschalten."))</li>
-                    <li>@T("Optional: In ntfy für dieses Thema einen eigenen, auffälligen Ton wählen.")</li>
+                    <li>@T("Danach oben im Kasten „Testen“ eine Test-Nachricht senden.")</li>
                 </ul>
-            </div>
-        </div>
-
-        <div class="card mb-4">
-            <div class="card-header"><span class="step-badge" aria-hidden="true">4</span>@T("Schritt 4 – Testen")</div>
-            <div class="card-body">
-                <form method="post" asp-page-handler="Test" class="d-flex flex-wrap align-items-center gap-3">
-                    <button class="btn btn-success" disabled="@(!Model.Configured)"><span class="ico ico-send" aria-hidden="true"></span>@T("Test-Benachrichtigung senden")</button>
-                    <span class="text-muted small">@T("Sollte innerhalb weniger Sekunden auf allen eingerichteten Handys ankommen. Kommt nichts an? Schritt 2 und 3 noch einmal prüfen.")</span>
-                </form>
             </div>
         </div>
     </div>
 
     <div class="col-lg-5">
-        <div class="card mb-4 text-center d-none d-lg-block">
-            <div class="card-header justify-content-center"><span class="head-ico" aria-hidden="true"><span class="ico ico-qr" aria-hidden="true"></span></span>@T("QR-Code (Android)")</div>
-            <div class="card-body">
-                <div class="qr"><img src="@Model.QrDataUri" alt="@T("QR-Code zum Abonnieren in ntfy")" /></div>
-                <div class="small text-muted mt-2">@T("Mit der Handy-Kamera scannen → „In ntfy öffnen“.")</div>
+        <div class="card mb-4" id="kinds">
+            <div class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-bell" aria-hidden="true"></span></span>@T("Welche Nachrichten möchtet ihr bekommen?")</div>
+            <div class="card-body small">
+                <p>@T("Haken an = die Nachricht kommt aufs Handy. Haken weg = sie kommt nicht mehr. Das gilt für alle Eltern eurer Familie. Auf der PaCo-Seite bleibt trotzdem alles sichtbar (z. B. unter „Alarme“).")</p>
+                <form method="post" asp-page-handler="Kinds">
+                    @foreach (var k in PaCo.Server.Services.PushKinds.All)
+                    {
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="on" value="@k.Id" id="push-@k.Id" checked="@(!Model.Off.Contains(k.Id))" />
+                            <label class="form-check-label" for="push-@k.Id">
+                                <strong>@T(k.Name)</strong><br />
+                                <span class="text-muted">@T(k.Text)</span>
+                                @if (k.Important)
+                                {
+                                    <br /><span class="text-danger">@T("Bitte nur ausschalten, wenn du einen guten Grund hast – diese Nachrichten können wichtig für die Sicherheit deines Kindes sein.")</span>
+                                }
+                            </label>
+                        </div>
+                    }
+                    <button class="btn btn-primary btn-sm mt-1"><span class="ico ico-check" aria-hidden="true"></span>@T("Speichern")</button>
+                </form>
+                <p class="text-muted mt-3 mb-2">@T("Immer an: eine Nachricht, wenn der Server-Betreiber etwas in eurer Familie ändert (z. B. jemanden einlädt). So kann niemand heimlich Zugang bekommen.")</p>
+                <p class="text-muted mb-0">@T("Gleiche Alarme kommen höchstens alle 30 Minuten, damit dein Handy nicht ständig klingelt.")</p>
+                <hr />
+                <p class="mb-1"><strong>@T("Nur auf deinem eigenen Handy leiser stellen oder ausschalten:")</strong></p>
+                <ul class="mb-0">
+                    <li class="mb-1">@T("PaCo-App: Halte eine PaCo-Nachricht lange gedrückt – oder öffne Handy-Einstellungen → Apps → PaCo Eltern → Benachrichtigungen. Dort gibt es zwei Arten: „Alarme“ (wichtig, mit Ton – z. B. Alarm-Wörter oder „PaCo wurde entfernt“) und „Informationen“ (z. B. „Aufgabe erledigt“). Jede Art kannst du einzeln leiser stellen oder ausschalten.")</li>
+                    <li>@T("ntfy: Thema antippen → oben auf die Glocke → Stummschalten für eine Weile oder für immer.")</li>
+                </ul>
             </div>
         </div>
 
-        <div class="card mb-4">
-            <div class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-bell" aria-hidden="true"></span></span>@T("Wann kommt eine Nachricht?")</div>
-            <div class="card-body small">
-                <ul class="mb-2">
-                    <li>@Html.Raw(F("<strong>Alarm-Stichwörter</strong> in Suchen, Fenstertiteln oder Chats auf dem PC (welche, legst du pro Kind unter <a href=\"{0}\">Kinder → Regeln</a> fest). Suizid- und Grooming-Alarme kommen mit höchster Dringlichkeit.", Html.Encode(Url.Page("/Children/Index"))))</li>
-                    <li>@Html.Raw(T("Wenn PaCo auf einem PC <strong>deinstalliert</strong> wird."))</li>
-                </ul>
-                <p class="mb-0 text-muted">@Html.Raw(F("Gleiche Treffer werden höchstens alle 30 Minuten gemeldet. Alle Alarme findest du zusätzlich unter <a href=\"{0}\">Alarme</a>.", Html.Encode(Url.Page("/Alerts"))))</p>
+        <div class="card mb-4 text-center d-none d-lg-block">
+            <div class="card-header justify-content-center"><span class="head-ico" aria-hidden="true"><span class="ico ico-qr" aria-hidden="true"></span></span>@T("QR-Code für ntfy (Android)")</div>
+            <div class="card-body">
+                <div class="qr"><img src="@Model.QrDataUri" alt="@T("QR-Code zum Abonnieren in ntfy")" /></div>
+                <div class="small text-muted mt-2">@T("Mit der Handy-Kamera scannen → „In ntfy öffnen“.")</div>
             </div>
         </div>
 
@@ -145,8 +182,9 @@
             <div class="card-body small">
                 <ul class="mb-3">
                     <li>@Html.Raw(T("Die Nachrichten laufen über euren <strong>eigenen Server</strong>. Sie enthalten Name des Kindes, Stichwort, Programm und einen kurzen Textausschnitt."))</li>
-                    <li>@Html.Raw(T("Das Thema ist ein <strong>geheimer Zufallsname</strong> nur für eure Familie. Nur PaCo darf dort senden. Teile es nur mit Eltern eurer Familie."))</li>
-                    <li>@Html.Raw(T("iPhone: Apple braucht für Push einen Weckruf über ntfy.sh – dabei wird <em>kein</em> Inhalt übertragen, nur ein Signal „neue Nachricht abholen“."))</li>
+                    <li>@T("Auf dem Sperrbildschirm zeigt die PaCo-App nur „PaCo: neuer Alarm“. Was genau passiert ist, siehst du erst, wenn dein Handy entsperrt ist.")</li>
+                    <li>@Html.Raw(T("Das „Thema“ ist ein <strong>geheimer Name</strong>, den nur eure Familie kennt – wie ein privater Kanal. Nur PaCo darf dort senden. Gib es nur an Eltern eurer Familie weiter."))</li>
+                    <li>@Html.Raw(T("iPhone: Apple lässt Nachrichten nur über einen eigenen Weg zu. Dafür geht ein kurzes Signal „neue Nachricht“ über ntfy.sh – <em>ohne</em> Inhalt."))</li>
                 </ul>
                 <form method="post" asp-page-handler="Rotate">
                     <button class="btn btn-sm btn-outline-danger" data-confirm="@T("Neues geheimes Thema erzeugen? Danach müssen alle Eltern neu abonnieren.")"><span class="ico ico-refresh" aria-hidden="true"></span>@T("Thema versehentlich weitergegeben? Neues erzeugen")</button>

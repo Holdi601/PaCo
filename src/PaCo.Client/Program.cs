@@ -67,7 +67,7 @@ internal static class Program
                 rt.State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Im geschützten PaCo-Ordner wurden {0} fremde oder veränderte Einträge gefunden und bereinigt.", fixedEntries));
             // Safe mode is a classic way to try to get around protection software.
             if (GetSystemMetrics(67 /* SM_CLEANBOOT */) != 0)
-                rt.State.AddEvent(DeviceEventKind.SafeMode, LocText.Of("Der PC wurde im abgesicherten Modus gestartet."));
+                rt.State.AddEvent(DeviceEventKind.SafeMode, LocText.Of("Der PC wurde im abgesicherten Modus gestartet (ein Notfall-Start von Windows mit wenigen Programmen)."));
         }
         builder.Services.AddSingleton(rt);
         // Replaces the lifetime registered by AddWindowsService: same behaviour plus "going to sleep" notice.

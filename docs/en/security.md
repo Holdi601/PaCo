@@ -24,7 +24,7 @@ PaCo assumes two adversaries: **attackers from the internet** (the server is pub
 
 | Topic | Implementation |
 |---|---|
-| Data minimisation | Keywords are checked **on the device** (PC, phone). Only matches with a maximum 300-character excerpt go to the server, never entire chats. There is no keylogger: what is typed on the phone is only seen by the PaCo accessibility service (if the parents switch on "also check visible text in the active window"), checked in memory and discarded; password fields are skipped. |
+| Data minimisation | Keywords are checked **on the device** (PC, phone). Only matches with a maximum 300-character excerpt go to the server, never entire chats. There is no keylogger: what is typed on the phone is only seen by the PaCo accessibility service (if the parents switch on "also check the text on the screen"), checked in memory and discarded; password fields are skipped. |
 | Switching off the alarm check on the phone | The child can switch off notification access and the accessibility service in the settings (Android lets no app prevent that). PaCo checks this every minute and tells the parents "alarm check off" once a day. |
 | Screenshots | Only upon explicit click by parents. They are stored **encrypted** outside of `wwwroot` using ASP.NET Data Protection and deleted after the time the family chose (default 7 days, see “Family → Privacy”). Retrieval only works via a logged-in page with family filter: A foreign or guessed ID results in “not found”. |
 | IDs | Random GUIDs (122 bits). Even a known ID grants no access (family filter, tested). |

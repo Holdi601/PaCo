@@ -13,6 +13,47 @@ namespace PaCo.Server.Services;
 public sealed record PushMessage(string Topic, string Title, string Body, int Priority, string? ClickUrl, string Tags = "warning");
 
 /// <summary>
+/// Kinds of push messages the parents can switch on and off (Handy-Benachrichtigungen). Messages about what the server
+/// operator did in the family are not in the list: they always come, so nobody can quietly get access.
+/// </summary>
+public static class PushKinds
+{
+    public const string AlarmUrgent = "alarm-urgent";
+    public const string Alarm = "alarm";
+    public const string Apps = "apps";
+    public const string Task = "task";
+    public const string Uninstalled = "uninstall";
+    public const string Silent = "silent";
+
+    public sealed record Kind(string Id, string Name, string Text, bool Important = false);
+
+    // i18n-keys:start server
+    public static readonly IReadOnlyList<Kind> All =
+    [
+        new(AlarmUrgent, "Alarme zu Suizid, Selbstverletzung und Grooming",
+            "Wenn dein Kind nach so etwas sucht oder jemand im Chat z. B. „sag es niemandem“ schreibt. Kommt mit lautem Alarmton.", true),
+        new(Alarm, "Andere Alarme (z. B. Drogen, Gewalt, Mobbing)",
+            "Wenn eines der Alarm-Wörter auftaucht, die du beim Kind eingestellt hast."),
+        new(Apps, "Neue Apps auf dem Handy des Kindes",
+            "Wenn dein Kind eine App installiert hat – und sie erst benutzen darf, wenn du sie erlaubst."),
+        new(Task, "Aufgabe erledigt",
+            "Wenn dein Kind den Code einer Aufgabe eingetippt hat und die Geräte wieder frei sind."),
+        new(Uninstalled, "PaCo wurde entfernt",
+            "Wenn PaCo von einem PC oder Handy deinstalliert wurde."),
+        new(Silent, "Gerät meldet sich nicht mehr",
+            "Wenn ein Gerät tagelang keinen Kontakt hatte – und wenn es sich wieder meldet. Wie viele Tage, stellst du pro Gerät unter „Geräte“ ein."),
+    ];
+    // i18n-keys:end
+
+    /// <summary>Stored form of the switched-off kinds (unknown ids are dropped).</summary>
+    public static string? Off(IEnumerable<string> off)
+    {
+        var ids = off.Where(id => All.Any(k => k.Id == id)).Distinct().Order().ToList();
+        return ids.Count == 0 ? null : string.Join(',', ids);
+    }
+}
+
+/// <summary>
 /// Sends push notifications through the self-hosted ntfy server. Queued so that a slow/unreachable ntfy never
 /// delays the device API. Topics are secret random names per family; only PaCo holds the publish token.
 /// </summary>
@@ -168,6 +209,9 @@ public sealed class Housekeeping(IServiceScopeFactory scopes, TimeProvider clock
 public static class AlertTexts
 {
     public static int Priority(AlertCategory c) => c is AlertCategory.SelfHarm or AlertCategory.Grooming ? 5 : 4;
+
+    /// <summary>Which switch (<see cref="PushKinds"/>) decides about the push for an alarm of this category.</summary>
+    public static string Kind(AlertCategory c) => Priority(c) == 5 ? PushKinds.AlarmUrgent : PushKinds.Alarm;
 
     /// <summary>Push language of a family: the language most of its parents chose (one shared ntfy topic per family).</summary>
     public static async Task<string> PushLanguageAsync(PaCoDb db, Guid familyId, CancellationToken ct)

@@ -158,7 +158,7 @@
                 <ul class="mb-0">
                     <li>@T("Laptops ohne GPS orten über WLAN-Netze in der Nähe – meist auf 20–100 m genau. Ohne WLAN ist keine genaue Ortung möglich.")</li>
                     <li>@T("PaCo ortet auch, wenn niemand angemeldet ist (z. B. ein gestohlener Laptop am Anmeldebildschirm), sofern er online ist.")</li>
-                    <li>@Html.Raw(T("<strong>Diebstahl:</strong> Die IP-Adressen mit Uhrzeit helfen der Polizei, den Internet-Anschluss zu ermitteln. Bitte nicht selbst hinfahren."))</li>
+                    <li>@Html.Raw(T("<strong>Diebstahl:</strong> Die IP-Adressen mit Uhrzeit (eine Art Hausnummer im Internet) helfen der Polizei, den Internet-Anschluss zu finden. Bitte nicht selbst hinfahren."))</li>
                     <li>@(Model.KeepDays is { } keep
                         ? F("Standorte werden nach {0} automatisch gelöscht (einstellbar unter „Familie“).", Format.Days(keep))
                         : T("Standorte werden aufbewahrt, bis ihr sie löscht (einstellbar unter „Familie“)."))

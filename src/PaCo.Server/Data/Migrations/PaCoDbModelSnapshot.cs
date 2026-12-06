@@ -677,6 +677,10 @@ namespace PaCo.Server.Data.Migrations
                         .HasMaxLength(64)
                         .HasColumnType("TEXT");
 
+                    b.Property<string>("PushOff")
+                        .HasMaxLength(200)
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("RetentionJson")
                         .HasColumnType("TEXT");
 

@@ -29,6 +29,13 @@ public sealed class Family
 
     public DateTimeOffset CreatedUtc { get; set; } = DateTimeOffset.UtcNow;
 
+    /// <summary>Push messages the parents switched off (comma-separated <see cref="Services.PushKinds"/> ids; empty = all on).</summary>
+    [MaxLength(200)]
+    public string? PushOff { get; set; }
+
+    /// <summary>Whether the parents want push messages of this kind (<see cref="Services.PushKinds"/>).</summary>
+    public bool Pushes(string kind) => PushOff is null || !PushOff.Split(',').Contains(kind);
+
     /// <summary>JSON <see cref="DataRetention"/>: how long the children's data is kept (empty = defaults).</summary>
     public string? RetentionJson { get; set; }
 

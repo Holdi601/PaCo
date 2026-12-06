@@ -75,7 +75,7 @@ public static class AlertKeywords
         AlertCategory.Violence => "Gewalt & Waffen",
         AlertCategory.Sexual => "Sexuelle Inhalte",
         AlertCategory.Bullying => "Mobbing & Beleidigungen",
-        AlertCategory.Grooming => "Grooming (Erwachsene, die Kinder ködern)",
+        AlertCategory.Grooming => "Grooming (Erwachsene, die sich im Internet an Kinder heranmachen)",
         AlertCategory.Extremism => "Extremismus",
         _ => "Eigene Stichwörter",
     };

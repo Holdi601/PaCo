@@ -112,7 +112,7 @@ public sealed class IndexModel(PaCoDb db, IFamilyContext family, ClientPackage c
         var childName = childId is { } id ? (await db.Children.FirstAsync(c => c.Id == id)).Name : null;
         TempData["Message"] = childName is null
             ? Ui.F("Konto „{0}“ wird nicht mehr überwacht.", acc.UserName)
-            : Ui.F("Konto „{0}“ gehört jetzt zu {1}. Online-PCs übernehmen das innerhalb von 30 Sekunden.", acc.UserName, childName);
+            : Ui.F("Konto „{0}“ gehört jetzt zu {1}. PCs mit Internet übernehmen das innerhalb von 30 Sekunden.", acc.UserName, childName);
         return RedirectToPage();
     }
 

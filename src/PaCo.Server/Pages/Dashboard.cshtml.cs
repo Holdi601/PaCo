@@ -7,7 +7,7 @@ using PaCo.Shared;
 
 namespace PaCo.Server.Pages;
 
-public sealed record Warning(string Level, string Text, string? Link = null);
+public sealed record Warning(string Level, string Text, string? Link = null, string? LinkText = null);
 
 public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvider clock) : PageModel
 {
@@ -47,8 +47,8 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         await actions.GrantAsync(child, minutes, User);
         var name = (await actions.FindChildAsync(child))?.Name;
         TempData["Message"] = minutes == 0
-            ? Ui.F("{0} darf heute unbegrenzt an den PC. Ist der PC online, gilt das in wenigen Sekunden.", name)
-            : Ui.F("{0} hat {1} Minuten mehr bekommen. Ist der PC online, gilt das in wenigen Sekunden.", name, minutes);
+            ? Ui.F("{0} hat heute keine Zeitgrenze. Geräte mit Internet bekommen das in wenigen Sekunden.", name)
+            : Ui.F("{0} hat {1} Minuten mehr bekommen. Geräte mit Internet bekommen das in wenigen Sekunden.", name, minutes);
         return RedirectToPage();
     }
 
@@ -65,7 +65,7 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         await actions.SetLockedAsync(child, locked);
         var name = (await actions.FindChildAsync(child))?.Name;
         TempData["Message"] = locked
-            ? Ui.F("{0} ist jetzt gesperrt. Ist der PC online, erscheint der Sperrbildschirm in wenigen Sekunden.", name)
+            ? Ui.F("{0} ist jetzt gesperrt. Geräte mit Internet sperren sich in wenigen Sekunden.", name)
             : Ui.F("Sperre für {0} aufgehoben.", name);
         return RedirectToPage();
     }
@@ -148,7 +148,7 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
             .Where(a => a.ChildId != null && a.IsAdmin).ToListAsync();
         foreach (var a in adminKids)
             list.Add(new Warning("danger",
-                Ui.F("Das Windows-Konto „{0}“ ({1}) auf {2} hat Administratorrechte – damit könnte PaCo umgangen werden. Bitte in ein Standardkonto umwandeln.",
+                Ui.F("Das Windows-Konto „{0}“ ({1}) auf {2} hat Administratorrechte – damit darf es alles am PC ändern, auch PaCo abschalten. Bitte in ein normales Konto ändern: Windows-Einstellungen → Konten → Andere Benutzer → beim Konto „Kontotyp ändern“ → „Standardbenutzer“.",
                     a.UserName, a.Child?.Name, a.Device?.Name),
                 "/Devices/Index"));
         foreach (var d in devices.Where(d => d.LastSeenUtc is { } s && Now - s > TimeSpan.FromDays(2)))
@@ -167,7 +167,10 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         };
         var events = await db.DeviceEvents.Where(e => e.TimeUtc > since && serious.Contains(e.Kind)).OrderByDescending(e => e.TimeUtc).Take(5).ToListAsync();
         foreach (var e in events)
-            list.Add(new Warning("warning", $"{Format.Ago(e.TimeUtc, Now)}: {e.Text()}", "/Devices/Index"));
+            list.Add(e.Kind == DeviceEventKind.AlertsOff
+                // Phone: the parents have to switch the access on again by hand – link straight to the steps.
+                ? new Warning("warning", $"{Format.Ago(e.TimeUtc, Now)}: {e.Text()}", "/Devices/Index?help=phone#phone-help", Ui.T("So schaltest du es wieder ein"))
+                : new Warning("warning", $"{Format.Ago(e.TimeUtc, Now)}: {e.Text()}", "/Devices/Index"));
 
         // Report: attempts to open blocked sites/programs (and AI chatbots, if the parents want to know) per child.
         var attempts = await db.DeviceEvents

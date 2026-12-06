@@ -145,7 +145,7 @@ public static class DeviceApi
                 WindowTitle = r.WindowTitle is null ? null : Trim(r.WindowTitle, 200), Snippet = Trim(r.Snippet, 300), Source = Trim(r.Source, 40),
             };
             db.Alerts.Add(e);
-            if (family.NtfyTopic is { } topic) notifier.Enqueue(AlertTexts.ForAlert(topic, children[r.ChildId], e, baseUrl, pushLang));
+            if (family.NtfyTopic is { } topic && family.Pushes(AlertTexts.Kind(e.Category))) notifier.Enqueue(AlertTexts.ForAlert(topic, children[r.ChildId], e, baseUrl, pushLang));
         }
     }
 
@@ -469,7 +469,7 @@ public static class DeviceApi
         if (added.Count == 0) return;
 
         var family = await db.Families.SingleAsync(f => f.Id == device.FamilyId, ct);
-        if (family.NtfyTopic is not { } topic) return;
+        if (family.NtfyTopic is not { } topic || !family.Pushes(PushKinds.Apps)) return;
         var lang = await AlertTexts.PushLanguageAsync(db, device.FamilyId, ct);
         var names = string.Join(", ", added.Take(5)) + (added.Count > 5 ? " …" : "");
         var url = baseUrl is null ? null : $"{baseUrl}/Children/PhoneApps/{child.Id}";
@@ -491,7 +491,7 @@ public static class DeviceApi
             if (child.GetTask() is not { } task || !done.Contains((child.Id, task.Id))) continue;
             child.SetTask(null);
             var family = await db.Families.SingleAsync(f => f.Id == device.FamilyId, ct);
-            if (family.NtfyTopic is not { } topic) continue;
+            if (family.NtfyTopic is not { } topic || !family.Pushes(PushKinds.Task)) continue;
             var lang = await AlertTexts.PushLanguageAsync(db, device.FamilyId, ct);
             notifier.Enqueue(new PushMessage(topic, Ui.In(lang, "Aufgabe erledigt: {0}", task.Title),
                 Ui.In(lang, "{0} hat den Code auf {1} eingegeben – die Geräte sind wieder frei.", child.Name, device.Name), 3,
@@ -564,7 +564,7 @@ public static class DeviceApi
         {
             device.UninstalledUtc ??= DateTimeOffset.UtcNow;
             var fam = await db.Families.SingleAsync(f => f.Id == device.FamilyId, ct);
-            if (fam.NtfyTopic is { } topic)
+            if (fam.NtfyTopic is { } topic && fam.Pushes(PushKinds.Uninstalled))
             {
                 var lang = await AlertTexts.PushLanguageAsync(db, device.FamilyId, ct);
                 notifier.Enqueue(new PushMessage(topic, Ui.In(lang, "PaCo wurde deinstalliert"), Ui.In(lang, "Auf {0} wurde PaCo entfernt.", device.Name), 4, null));

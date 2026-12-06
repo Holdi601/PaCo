@@ -266,7 +266,7 @@ internal static class Syncer
             if (DateTimeOffset.UtcNow - _lastTimeWarning > TimeSpan.FromHours(1))
             {
                 _lastTimeWarning = DateTimeOffset.UtcNow;
-                g.State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Serverzeit ohne gültige Signatur verworfen – möglicherweise ein gefälschter Server. PaCo rechnet mit der eigenen Uhr weiter."));
+                g.State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Eine Uhrzeit vom Server war nicht echt und wurde ignoriert – vielleicht wollte jemand PaCo täuschen. PaCo rechnet mit der eigenen Uhr weiter."));
             }
             return null;
         }

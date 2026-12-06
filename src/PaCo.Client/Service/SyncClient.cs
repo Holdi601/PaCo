@@ -488,7 +488,7 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
             if (DateTimeOffset.UtcNow - _lastTimeWarning > TimeSpan.FromHours(1))
             {
                 _lastTimeWarning = DateTimeOffset.UtcNow;
-                rt.State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Serverzeit ohne gültige Signatur verworfen – möglicherweise ein gefälschter Server. PaCo rechnet mit der eigenen Uhr weiter."));
+                rt.State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Eine Uhrzeit vom Server war nicht echt und wurde ignoriert – vielleicht wollte jemand PaCo täuschen. PaCo rechnet mit der eigenen Uhr weiter."));
             }
             return null;
         }

@@ -48,7 +48,7 @@
         <div class="card mb-4">
             <div class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-activity" aria-hidden="true"></span></span>@T("Diagnose-Log des PCs")</div>
             <div class="card-body">
-                <p class="small text-muted">@T("Für die Fehlersuche: Der PC lädt die letzten Einträge seines Protokolls hoch (verschlüsselt gespeichert, die letzten 3 bleiben erhalten).")</p>
+                <p class="small text-muted">@T("Nur wenn etwas nicht klappt: Der PC schickt seine letzten Meldungen an den Server, damit jemand mit Technik-Wissen den Fehler finden kann. Sie werden verschlüsselt gespeichert, die letzten 3 bleiben erhalten.")</p>
                 <form method="post" asp-page-handler="Request" asp-route-id="@Model.Device.Id" asp-route-filter="@Model.Filter" class="d-flex align-items-center gap-2 mb-3">
                     <button class="btn btn-outline-primary btn-sm" disabled="@Model.Waiting"><span class="ico ico-download" aria-hidden="true"></span>@T("Diagnose-Log abrufen")</button>
                     @if (Model.Waiting)

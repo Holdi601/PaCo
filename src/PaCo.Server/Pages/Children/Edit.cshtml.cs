@@ -404,7 +404,7 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         }
 
         await db.SaveChangesAsync();
-        TempData["Message"] = Ui.F("Regeln für {0} gespeichert. Online-PCs übernehmen sie innerhalb von 30 Sekunden.", child.Name);
+        TempData["Message"] = Ui.F("Regeln für {0} gespeichert. Geräte mit Internet übernehmen sie innerhalb von 30 Sekunden.", child.Name);
         return AddGroupPreset is null ? RedirectToPage(new { id }) : Redirect(Url.Page("./Edit", new { id }) + "#sec-groups");
     }
 

@@ -119,7 +119,7 @@ internal sealed class SetupForm : Form
             rows.Add(new Row(acc, combo, std));
         }
 
-        var warn = Para(L.T("Kinderkonten müssen Standardkonten sein – mit Administratorrechten könnte ein Kind PaCo entfernen."), 44, Color.DarkOrange);
+        var warn = Para(L.T("Kinderkonten müssen normale Konten (Standardkonten) sein. Mit Administratorrechten (darf alles ändern) könnte ein Kind PaCo entfernen."), 44, Color.DarkOrange);
         var status = Para("", 40, Color.Firebrick);
         var next = Button(L.T("Installieren"));
         next.Click += async (_, _) =>
@@ -223,7 +223,7 @@ internal sealed class SetupForm : Form
         var done = Para("✅ " + L.T("PaCo ist eingerichtet!") + "\n\n" +
                         "• " + L.T("Die Regeln gelten ab der nächsten Anmeldung des Kindes (bereits angemeldete Kinder sofort).") + "\n" +
                         "• " + L.T("Bildschirmzeit, Sperren und Zusatzzeit verwaltest du auf der PaCo-Website.") + "\n" +
-                        "• " + L.T("Tipp: Setze ein BIOS-Passwort, damit niemand die Uhr im BIOS verstellt."), 180);
+                        "• " + L.T("Tipp: Setze ein BIOS-Passwort (BIOS = die Grundeinstellungen des PCs, die sich beim Einschalten öffnen lassen). Dann kann dort niemand die Uhr verstellen."), 180);
         var close = Button(L.T("Schließen"));
         close.Click += (_, _) => Close();
         Show(close, done);

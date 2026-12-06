@@ -62,7 +62,9 @@
 <details class="card mb-4 @(Model.Devices.Any(d => d.IsPhone && !d.Revoked) ? "order-last" : "")" id="add-phone" open="@(Model.PhoneQr is not null)">
     <summary class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-phone" aria-hidden="true"></span></span><span>@T("Handy des Kindes hinzufügen (Android)")</span></summary>
     <div class="card-body">
-        <p>@T("PaCo wird auf dem Handy als Geräteverwaltung eingerichtet – nur so kann das Kind es nicht abschalten oder löschen. Telefon und SMS bleiben immer nutzbar, auch wenn die Handyzeit vorbei ist; die Notfallkontakte legst du beim Kind unter „Regeln“ fest.")</p>
+        <p>@T("PaCo wird fest im Handy eingerichtet („Geräteverwaltung“). Nur so kann das Kind PaCo nicht abschalten oder löschen.")</p>
+        <p>@T("Telefonieren und SMS gehen immer – auch wenn die Handyzeit vorbei ist. Wen das Kind immer anrufen darf, legst du beim Kind unter „Regeln“ → „Im Notfall immer erreichbar“ fest.")</p>
+        <p class="small text-muted"><a href="?help=phone#phone-help">@T("Hilfe zum Handy: was das Kind sieht, Alarme in Chats einschalten, wenn etwas nicht klappt")</a></p>
         @if (!Model.PhoneAppAvailable)
         {
             <div class="alert alert-warning mb-0">@T("Die Handy-App ist auf dem Server noch nicht vorhanden. Bitte den Server-Betreiber fragen.")</div>
@@ -84,30 +86,38 @@
         {
             <div class="row g-4">
                 <div class="col-md-6">
-                    <h3 class="section-title">@T("Neues oder zurückgesetztes Handy (empfohlen)")</h3>
+                    <h3 class="section-title">@T("Weg 1: Handy zurücksetzen und QR-Code scannen (empfohlen)")</h3>
                     <ol class="steps">
-                        <li>@T("Wichtige Fotos und Chats vorher sichern: das Handy wird dabei auf Werkseinstellungen zurückgesetzt.")</li>
-                        <li>@T("Handy zurücksetzen und einschalten. Auf dem ersten Bildschirm („Willkommen“) 6-mal schnell auf dieselbe Stelle tippen.")</li>
-                        <li>@T("Mit dem WLAN verbinden, wenn das Handy danach fragt, und diesen QR-Code scannen.")</li>
-                        <li>@T("Den Schritten am Handy folgen. PaCo verbindet sich danach von selbst mit diesem Server.")</li>
-                        <li>@T("Für die Alarm-Stichwörter in Chats: in PaCo unter „Für die Eltern“ auf „Benachrichtigungen freigeben“ tippen und PaCo einschalten. Sperrt Android den Schalter: App-Info von PaCo → ⋮ → „Eingeschränkte Einstellungen zulassen“.")</li>
+                        <li>
+                            @T("Fotos, Chats und Kontakte vom Handy sichern. Beim Zurücksetzen wird alles auf dem Handy gelöscht.")
+                            <details class="small text-muted mt-1"><summary>@T("Wie setze ich das Handy zurück?")</summary>@T("Meist: Einstellungen → System → Zurücksetzen → „Alle Daten löschen (Werkseinstellungen)“. Bei Samsung: Einstellungen → Allgemeine Verwaltung → Zurücksetzen. Danach brauchst du eventuell das Google-Konto (E-Mail und Passwort), das vorher auf dem Handy war.")</details>
+                        </li>
+                        <li>@T("Das Handy startet neu und zeigt „Willkommen“ oder „Hallo“. Jetzt 6-mal schnell hintereinander auf dieselbe Stelle tippen, z. B. auf das Wort „Willkommen“.")</li>
+                        <li>@T("Das Handy fragt nach dem WLAN: verbinden. Danach öffnet sich die Kamera – damit diesen QR-Code scannen.")</li>
+                        <li>@T("Den Schritten am Handy folgen und „Weiter“ bzw. „Zustimmen“ tippen. Am Ende öffnet sich PaCo und verbindet sich von selbst.")</li>
+                        <li>@Html.Raw(F("Zum Schluss einmal die Alarme in Chats einschalten – so wie unter {0} beschrieben (dauert 1 Minute).", "<a href=\"?help=phone#phone-help\">" + Html.Encode(T("Hilfe zum Handy")) + "</a>"))</li>
                     </ol>
                     <div class="qr qr-lg"><img src="@Model.PhoneQr" alt="@T("QR-Code zum Einrichten des Handys")" /></div>
                     @if (Model.PhoneChildName is { } who) { <div class="small text-muted mt-1">@F("Das Handy wird {0} zugeordnet.", who)</div> }
                 </div>
                 <div class="col-md-6">
-                    <h3 class="section-title">@T("Ohne Zurücksetzen (per USB vom PC)")</h3>
+                    <h3 class="section-title">@T("Weg 2: Ohne Zurücksetzen, mit USB-Kabel am Windows-PC")</h3>
+                    <p class="small text-muted">@T("Fotos und Apps bleiben auf dem Handy. Etwas mehr Schritte – und die Alarme in Chats sind danach gleich eingeschaltet.")</p>
                     <ol class="steps">
-                        <li>@T("Am Handy die Entwickleroptionen und „USB-Debugging“ einschalten und das Handy per USB mit einem Windows-PC verbinden.")</li>
-                        <li>@T("Vorübergehend alle Konten (z. B. Google) vom Handy entfernen – Android verlangt das. Sie können gleich danach wieder hinzugefügt werden.")</li>
                         <li>
-                            @T("Das Einrichtungs-Skript herunterladen, mit der rechten Maustaste anklicken und „Mit PowerShell ausführen“ wählen.")
+                            @T("Am Handy „USB-Debugging“ einschalten.")
+                            <details class="small text-muted mt-1"><summary>@T("Wie geht das?")</summary>@T("Einstellungen → Über das Telefon (bei Samsung: → Softwareinformationen) → 7-mal auf „Build-Nummer“ tippen, bis „Du bist jetzt Entwickler“ erscheint. Dann Einstellungen → System → Entwickleroptionen → „USB-Debugging“ einschalten.")</details>
+                        </li>
+                        <li>@T("Am Handy alle Konten entfernen, z. B. Google (Einstellungen → Konten oder „Passwörter und Konten“). Android verlangt das. Gleich danach kannst du sie wieder hinzufügen – Fotos und Daten bleiben.")</li>
+                        <li>@T("Das Handy mit dem USB-Kabel an den PC stecken. Fragt das Handy „USB-Debugging zulassen?“, auf „Zulassen“ tippen.")</li>
+                        <li>
+                            @T("Am PC das Einrichtungs-Skript herunterladen. Dann mit der rechten Maustaste darauf klicken und „Mit PowerShell ausführen“ wählen. Ein blaues Fenster zeigt, was passiert.")
                             <form method="post" asp-page-handler="PhoneScript" class="mt-1">
                                 <input type="hidden" name="code" value="@Model.PhoneCode" />
                                 <button class="btn btn-sm btn-outline-primary"><span class="ico ico-download" aria-hidden="true"></span>@T("Skript herunterladen")</button>
                             </form>
                         </li>
-                        <li>@T("PaCo öffnet sich auf dem Handy mit Server-Adresse und Kopplungscode – auf „Verbinden“ tippen. Falls nötig, von Hand eintippen:")</li>
+                        <li>@T("PaCo öffnet sich auf dem Handy, Adresse und Code sind schon eingetragen. Auf „Verbinden“ tippen. Sind die Felder leer, das hier abtippen:")</li>
                     </ol>
                     <div>@T("Serveradresse:") <code>@Model.ServerUrl</code></div>
                     <div>@T("Kopplungscode (24 h gültig):") <span class="code-box">@Model.PhoneCode</span></div>
@@ -115,6 +125,44 @@
                 </div>
             </div>
         }
+    </div>
+</details>
+
+<details class="card mb-4 @(Model.Devices.Any(d => d.IsPhone && !d.Revoked) ? "order-last" : "")" id="phone-help" open="@(Request.Query["help"] == "phone")">
+    <summary class="card-header"><span class="head-ico" aria-hidden="true"><span class="ico ico-phone" aria-hidden="true"></span></span><span>@T("Hilfe zum Handy")</span></summary>
+    <div class="card-body">
+        <h3 class="section-title">@T("Was das Kind auf dem Handy sieht")</h3>
+        <ul>
+            <li>@T("Die App „PaCo“ zeigt, wie viel Handyzeit heute noch übrig ist.")</li>
+            <li>@T("Ist die Zeit um, hält PaCo die Apps an. Telefonieren, SMS und die Notfallkontakte gehen weiter.")</li>
+            <li>@T("Hast du Übungen eingestellt, steht in PaCo der Knopf „★ Übung“. Geschafft = Extra-Minuten.")</li>
+            <li>@T("Mit einem Freischaltcode von dir (Übersicht → beim Kind) gibt es sofort mehr Zeit. Das Kind tippt ihn in PaCo ein.")</li>
+            <li>@T("Neue Apps bleiben angehalten, bis du sie erlaubst (Geräte → beim Handy → „Apps auf dem Handy erlauben oder sperren“).")</li>
+        </ul>
+
+        <h3 class="section-title mt-4">@T("Alarme in Chats einschalten (einmal nötig)")</h3>
+        <p class="small text-muted">@T("Android lässt PaCo Chat-Nachrichten erst lesen, wenn du es am Handy einmal erlaubst. Wurde das Handy per USB-Kabel eingerichtet, ist das schon erledigt.")</p>
+        <ol class="steps">
+            <li>@T("Hier auf der Website: Kinder → Regeln → „Alarme bei bedenklichen Stichwörtern“ → „Alarme einschalten“ und speichern.")</li>
+            <li>@T("Das Handy des Kindes nehmen und die App „PaCo“ öffnen. Nach unten scrollen bis „Für die Eltern“.")</li>
+            <li>@T("Auf „Benachrichtigungen freigeben“ tippen. Bei „PaCo“ den Schalter einschalten und „Zulassen“ tippen. Mit der Zurück-Taste zurück zu PaCo.")</li>
+            <li>@T("Nur wenn du auch den Text auf dem Bildschirm prüfen lässt: auf „Bedienungshilfen öffnen“ tippen → „PaCo“ antippen (manchmal unter „Installierte Apps“) → einschalten → „Zulassen“. Zurück zu PaCo.")</li>
+            <li>@T("Fertig, wenn „Für die Eltern“ in PaCo verschwunden ist.")</li>
+        </ol>
+
+        <h3 class="section-title mt-4">@T("Der Schalter ist grau oder Android meldet „Eingeschränkte Einstellung“")</h3>
+        <ol class="steps">
+            <li>@T("Die Meldung mit „OK“ schließen.")</li>
+            <li>@T("In PaCo unter „Für die Eltern“ auf „App-Info öffnen“ tippen.")</li>
+            <li>@T("Oben rechts auf die drei Punkte ⋮ tippen → „Eingeschränkte Einstellungen zulassen“ → die PIN oder das Muster des Handys eingeben.")</li>
+            <li>@T("Zurück zu PaCo und den Schalter noch einmal einschalten.")</li>
+        </ol>
+
+        <h3 class="section-title mt-4">@T("Warnung „Alarm-Prüfung aus“")</h3>
+        <p>@T("Am Handy ist die Erlaubnis wieder aus – zum Beispiel, weil sie jemand in den Einstellungen abgeschaltet hat. Dann erkennt PaCo keine Alarm-Stichwörter in Chats. Mach einfach die Schritte unter „Alarme in Chats einschalten“ noch einmal.")</p>
+
+        <h3 class="section-title mt-4">@T("Das Handy meldet sich nicht mehr")</h3>
+        <p class="mb-0">@T("Ist es aus oder ohne Internet, ist alles in Ordnung: Die Regeln gelten trotzdem, und das Handy meldet sich, sobald es wieder online ist. Sonst: Handy einmal neu starten.")</p>
     </div>
 </details>
 
@@ -195,7 +243,7 @@
                     </ul>
                     @if (sec.Any(x => x.Fixable && x.Severity >= SecuritySeverity.Info))
                     {
-                        <div class="small text-muted mt-1">@T("Automatische Korrektur: PaCo-Setup auf dem PC im Admin-Konto erneut starten → „Aktualisieren“, oder Einrichtung neu durchlaufen.")</div>
+                        <div class="small text-muted mt-1">@T("So behebst du es: Am PC mit dem Administrator-Konto anmelden, PaCo-Setup noch einmal starten und „Aktualisieren“ wählen – PaCo repariert das dann selbst.")</div>
                     }
                 </details>
             }
@@ -227,7 +275,7 @@
                                         {
                                             <div class="small @(a.ChildId is null ? "text-muted" : "text-danger fw-semibold")">
                                                 @if (a.ChildId is not null) { <span class="ico ico-alert ico-sm" aria-hidden="true"></span> }
-                                                @(a.ChildId is null ? T("Administrator") : T("Administrator – Kinderkonten müssen Standardkonten sein!"))
+                                                @(a.ChildId is null ? T("Administrator") : T("Administrator (darf alles ändern) – Kinderkonten müssen normale Konten (Standardkonten) sein!"))
                                             </div>
                                         }
                                     </td>
@@ -256,7 +304,7 @@
                         <input id="silent-@d.Id" name="days" type="number" min="0" max="@SilentDevices.MaxDays" step="1" inputmode="numeric" value="@d.SilentAlertDays" class="form-control form-control-sm w-auto" required aria-describedby="silent-help-@d.Id" />
                         <button class="btn btn-sm btn-outline-primary">@T("Speichern")</button>
                     </div>
-                    <div class="form-text" id="silent-help-@d.Id">@T("Push-Nachricht an die Eltern, wenn dieser PC so lange keinen Kontakt zum Server hatte – z. B. weil PaCo abgeschaltet wurde. Ein ausgeschalteter oder verreister PC meldet sich natürlich auch nicht.")</div>
+                    <div class="form-text" id="silent-help-@d.Id">@T("Du bekommst eine Nachricht aufs Handy, wenn sich dieser PC so viele Tage nicht meldet – z. B. weil jemand PaCo abgeschaltet hat. Ein PC, der aus ist oder mit auf Reisen, meldet sich natürlich auch nicht.")</div>
                 </form>
                 @if (Model.LanWatch && !d.IsPhone)
                 {
@@ -264,12 +312,12 @@
                         <input type="hidden" name="deviceId" value="@d.Id" />
                         <input type="hidden" name="enabled" value="@(d.LanAlert ? "false" : "true")" />
                         <div class="d-flex flex-wrap gap-2 align-items-center">
-                            <span class="small fw-semibold"><span class="ico ico-wifi ico-sm" aria-hidden="true"></span>@T("Warnen, wenn der PC im Heimnetz an ist, PaCo sich aber nicht meldet")</span>
+                            <span class="small fw-semibold"><span class="ico ico-wifi ico-sm" aria-hidden="true"></span>@T("Warnen, wenn der PC zu Hause an ist, PaCo sich aber nicht meldet")</span>
                             @if (d.LanAlert) { <span class="pill pill-ok">@T("aktiv")</span> } else { <span class="pill pill-muted">@T("Aus")</span> }
                             <button class="btn btn-sm btn-outline-primary">@(d.LanAlert ? T("Ausschalten") : T("Einschalten"))</button>
                         </div>
                         <div class="form-text">
-                            @F("Der Server sieht die Geräte in seinem eigenen Netzwerk. Ist dieser PC dort {0} Minuten lang eingeschaltet, ohne dass PaCo sich meldet, bekommen die Eltern eine Push-Nachricht.", Model.LanMinutes)
+                            @F("Der PaCo-Server sieht, welche Geräte bei euch zu Hause im Netz sind. Ist dieser PC {0} Minuten lang an, ohne dass PaCo sich meldet, bekommst du eine Nachricht aufs Handy.", Model.LanMinutes)
                             @if (d.LanSeenUtc is not null) { <span>@F("Im Heimnetz gesehen: {0}", Format.Ago(d.LanSeenUtc, Model.Now))</span> }
                         </div>
                     </form>

@@ -90,7 +90,7 @@ locally, only a hit with a short snippet goes to the server, with the help hint 
   including the messages of grouped chat notifications. Always on while alarms are on.
 - **Screen text** (`ScreenText`, an accessibility service): the visible text of the app in front and what the child
   types (searches, messages), every 8 seconds at most while something changes; password fields are skipped. Only when
-  the parents switch on "Auch sichtbaren Text im aktiven Fenster prüfen".
+  the parents switch on "Auch den Text auf dem Bildschirm prüfen".
 
 Android lets no app – not even the device owner – grant these two to itself. The USB setup script grants both via
 adb; on the QR path the parents tap them on once (PaCo shows the buttons "für die Eltern" on its screen; Android 13+

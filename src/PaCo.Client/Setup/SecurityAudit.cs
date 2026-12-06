@@ -88,11 +88,11 @@ internal static class SecurityAudit
         using var k = Registry.LocalMachine.OpenSubKey(UacKey);
         var lua = k?.GetValue("EnableLUA") as int? ?? 1;
         if (lua == 0)
-            f.Add(Finding("uac-off", SecuritySeverity.Critical, LocText.Of("Die Benutzerkontensteuerung (UAC) ist ausgeschaltet."), true));
+            f.Add(Finding("uac-off", SecuritySeverity.Critical, LocText.Of("Die Windows-Sicherheitsabfrage (Benutzerkontensteuerung, UAC) ist ausgeschaltet – Programme können ohne Nachfrage alles ändern."), true));
         var user = k?.GetValue("ConsentPromptBehaviorUser") as int? ?? 3;
         f.Add(user == 0
             ? Finding("uac-user-deny", SecuritySeverity.Ok, LocText.Of("Standardkonten bekommen keine Admin-Passwortabfrage (sicherste Einstellung)."))
-            : Finding("uac-user-prompt", SecuritySeverity.Info, LocText.Of("Kinder können bei Admin-Aktionen ein Admin-Passwort eingeben. Empfehlung: Abfrage für Standardkonten ganz abschalten."), true));
+            : Finding("uac-user-prompt", SecuritySeverity.Info, LocText.Of("Bei geschützten Aktionen fragt Windows Kinder nach dem Administrator-Passwort – sie könnten es erraten. Empfehlung: Diese Abfrage für normale Konten ganz abschalten."), true));
     }
 
     private static void CheckAntivirus(List<SecurityFinding> f)

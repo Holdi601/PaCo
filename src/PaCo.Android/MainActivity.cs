@@ -81,10 +81,14 @@ public sealed class MainActivity : Activity
         _ui.Post(() => { if (_visible && _exercise is null && CurrentFocus is not EditText) Render(); });
     }
 
+    private ScrollView? _scroll;
+
     private void Render()
     {
         _lastRender = DateTime.UtcNow;
-        var scroll = new ScrollView(this) { FillViewport = true };
+        // A refresh keeps the place on the page (parents scroll down to "Für die Eltern" while the time ticks).
+        var keepY = _exercise is null ? _scroll?.ScrollY ?? 0 : 0;
+        var scroll = _scroll = new ScrollView(this) { FillViewport = true };
         _col = new LinearLayout(this) { Orientation = Orientation.Vertical };
         _col.SetPadding(Dp(24), Dp(32), Dp(24), Dp(24));
         scroll.AddView(_col);
@@ -95,6 +99,7 @@ public sealed class MainActivity : Activity
         else if (_exercise is not null) RenderExercise(g.Child, _exercise);
         else RenderChild(g.Child);
         SetContentView(scroll);
+        if (keepY > 0) scroll.Post(() => scroll.ScrollTo(0, keepY));
     }
 
     // ---------- setup ----------
@@ -102,7 +107,7 @@ public sealed class MainActivity : Activity
     private void RenderNotOwner()
     {
         Heading(L.T("PaCo einrichten"));
-        Text(L.T("Damit PaCo dieses Handy schützen kann, muss es als Geräteverwaltung eingerichtet werden. Das geht einmalig per USB vom PC aus oder nach dem Zurücksetzen des Handys per QR-Code. Die Anleitung steht auf der PaCo-Website unter „Geräte“ → „Handy hinzufügen“."));
+        Text(L.T("Damit PaCo dieses Handy schützen kann, muss PaCo fest im Handy eingerichtet werden („Geräteverwaltung“). Das geht auf zwei Wegen: einmal per USB-Kabel vom PC aus oder nach dem Zurücksetzen des Handys mit einem QR-Code. Die Anleitung steht auf der PaCo-Website unter „Geräte“ → „Handy des Kindes hinzufügen“."));
         RenderEmergency(null);
     }
 
@@ -319,6 +324,7 @@ public sealed class MainActivity : Activity
         AddButton(L.In(lang, "Zurück"), () =>
         {
             _exercise = null;
+            _scroll = null; // back to the top of the normal view
             Render();
             return Task.CompletedTask;
         });
@@ -340,17 +346,35 @@ public sealed class MainActivity : Activity
         var (notifications, screen) = ChatAccess.Status(this);
         var wantScreen = child.Alerts.ScanWindowText;
         if (notifications && (screen || !wantScreen)) return;
+        // Written for parents who are not technical: one action per line, the exact words Android shows.
         Header(L.T("Für die Eltern"));
+        Text(L.T("Damit PaCo Alarm-Stichwörter in Chats erkennt, musst du es einmal erlauben. Das dauert 1 Minute."));
         if (!notifications)
         {
-            Text(L.T("Damit PaCo Alarm-Stichwörter in Chats erkennt, braucht es Zugriff auf die Benachrichtigungen."));
+            Text("1. " + L.T("Auf „Benachrichtigungen freigeben“ tippen."));
+            Text("2. " + L.T("Bei „PaCo“ den Schalter einschalten und „Zulassen“ tippen."));
+            Text("3. " + L.T("Mit der Zurück-Taste hierher zurück."));
             AddButton(L.T("Benachrichtigungen freigeben"), () => { StartActivity(ChatAccess.NotificationSettings(this)); return Task.CompletedTask; });
         }
         if (wantScreen && !screen)
         {
-            Text(L.T("Für den Text auf dem Bildschirm: unter „Bedienungshilfen“ PaCo einschalten."));
+            Text(L.T("Für den Text auf dem Bildschirm:"));
+            Text("1. " + L.T("Auf „Bedienungshilfen öffnen“ tippen."));
+            Text("2. " + L.T("„PaCo“ antippen (manchmal unter „Installierte Apps“) und einschalten."));
+            Text("3. " + L.T("„Zulassen“ tippen und mit der Zurück-Taste hierher zurück."));
             AddButton(L.T("Bedienungshilfen öffnen"), () => { StartActivity(ChatAccess.ScreenSettings()); return Task.CompletedTask; });
         }
+        if (Build.VERSION.SdkInt >= BuildVersionCodes.Tiramisu)
+        {
+            // Android 13+ may block both switches for apps not from a store ("restricted settings").
+            Text(L.T("Ist der Schalter grau oder meldet Android „Eingeschränkte Einstellung“? Meldung schließen, auf „App-Info öffnen“ tippen, oben rechts ⋮ → „Eingeschränkte Einstellungen zulassen“ – dann noch einmal versuchen.")).SetTextColor(Color.Gray);
+            AddButton(L.T("App-Info öffnen"), () =>
+            {
+                StartActivity(new Intent(global::Android.Provider.Settings.ActionApplicationDetailsSettings, global::Android.Net.Uri.Parse("package:" + PackageName)));
+                return Task.CompletedTask;
+            });
+        }
+        Text(L.T("Wenn alles erlaubt ist, verschwindet dieser Teil.")).SetTextColor(Color.Gray);
     }
 
     /// <summary>Phone time over, but learning apps may still be used (if the parents allowed learning after the time).</summary>
