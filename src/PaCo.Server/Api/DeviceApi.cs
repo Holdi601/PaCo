@@ -145,7 +145,7 @@ public static class DeviceApi
                 WindowTitle = r.WindowTitle is null ? null : Trim(r.WindowTitle, 200), Snippet = Trim(r.Snippet, 300), Source = Trim(r.Source, 40),
             };
             db.Alerts.Add(e);
-            if (family.NtfyTopic is { } topic) notifier.Enqueue(AlertTexts.ForAlert(topic, children[r.ChildId], e, baseUrl, pushLang));
+            if (family.NtfyTopic is { } topic && family.Pushes(AlertTexts.Kind(e.Category))) notifier.Enqueue(AlertTexts.ForAlert(topic, children[r.ChildId], e, baseUrl, pushLang));
         }
     }
 
@@ -173,6 +173,8 @@ public static class DeviceApi
             OsVersion = Trim(req.OsVersion, 100),
             LastSeenUtc = now,
         };
+        // A phone goes everywhere with the child: its position is reported every minute unless the parents switch it off.
+        if (device.IsPhone) device.LocationMode = LocationMode.Continuous;
         db.Devices.Add(device);
         foreach (var acc in req.Accounts.Where(a => !string.IsNullOrWhiteSpace(a.Sid)).DistinctBy(a => a.Sid).Take(50))
         {
@@ -260,11 +262,13 @@ public static class DeviceApi
         if (req.InstalledApps is { } installed)
         {
             // Comes from the PC: names only, bounded – shown to the parents as a pick list for learning apps/aids.
+            // Phones send package names, which are case-sensitive (Windows process names are not).
+            var phone = req.OsVersion?.StartsWith("Android", StringComparison.Ordinal) == true;
             device.InstalledAppsJson = PaCoJson.Serialize(installed
                 .Where(a => a is not null && !string.IsNullOrWhiteSpace(a.Process))
                 .Select(a => new InstalledApp
                 {
-                    Process = Trim(new string(a.Process.ToLowerInvariant().Where(ch => char.IsLetterOrDigit(ch) || ch is '_' or '-' or '.' or ' ').ToArray()), 80),
+                    Process = Trim(new string((phone ? a.Process : a.Process.ToLowerInvariant()).Where(ch => char.IsLetterOrDigit(ch) || ch is '_' or '-' or '.' or ' ').ToArray()), 80),
                     Name = Trim(string.IsNullOrWhiteSpace(a.Name) ? a.Process : a.Name, 120),
                     Description = string.IsNullOrWhiteSpace(a.Description) ? null : Trim(a.Description, 120),
                 })
@@ -275,6 +279,12 @@ public static class DeviceApi
         }
         device.ClientVersion = Trim(req.ClientVersion, 40);
         device.OsVersion = Trim(req.OsVersion, 100);
+        if (req.Battery is { } battery)
+        {
+            device.BatteryPercent = Math.Clamp(battery.Percent, 0, 100);
+            device.BatteryCharging = battery.Charging;
+            device.BatteryUtc = now;
+        }
         device.ClockSkewSeconds = (long)(req.ClientUtcNow - now).TotalSeconds;
         device.ActiveChildrenJson = PaCoJson.Serialize(req.ActiveChildren.Take(20).ToArray());
         device.LockedChildrenJson = PaCoJson.Serialize(req.LockedChildren.Take(20).ToArray());
@@ -294,8 +304,11 @@ public static class DeviceApi
         {
             await UpsertAccountsAsync(db, device, req.Accounts, now, ct);
             await UpsertUsageAsync(db, device, req.Usage, now, ct);
+            await FinishTasksAsync(db, device, req.Usage, notifier, options.Value.PublicUrl?.TrimEnd('/'), ct);
             await StoreEventsAsync(db, device, req.Events, notifier, ct);
             await StoreAlertsAsync(db, device, req.Alerts, notifier, options.Value.PublicUrl?.TrimEnd('/'), ct);
+            if (device.IsPhone && (req.InstalledApps is not null || !device.PhoneAppsBaselineDone))
+                await UpdatePhoneAppsAsync(db, device, notifier, options.Value.PublicUrl?.TrimEnd('/'), now, ct);
         }
 
         // Public IP history (one row per change) and location fixes.
@@ -420,6 +433,72 @@ public static class DeviceApi
         }
     }
 
+    /// <summary>
+    /// The parents decide about every app on the child's phone. Apps there at setup (first app list after the phone
+    /// was given to a child) are allowed; apps that appear later wait – paused on the phone – until a parent allows
+    /// them on the website (push message with a link), unless the parents chose "allow new apps automatically".
+    /// </summary>
+    private static async Task UpdatePhoneAppsAsync(PaCoDb db, Device device, Notifier notifier, string? baseUrl, DateTimeOffset now, CancellationToken ct)
+    {
+        var childId = await db.DeviceAccounts.IgnoreQueryFilters()
+            .Where(a => a.DeviceId == device.Id && a.FamilyId == device.FamilyId && a.ChildId != null)
+            .Select(a => a.ChildId).FirstOrDefaultAsync(ct);
+        if (childId is null) return;
+        var child = await db.Children.IgnoreQueryFilters().SingleOrDefaultAsync(c => c.Id == childId && c.FamilyId == device.FamilyId, ct);
+        if (child is null) return;
+        var apps = child.GetPhoneApps() ?? new Dictionary<string, PhoneAppDecision>(StringComparer.Ordinal);
+        apps = new Dictionary<string, PhoneAppDecision>(apps, StringComparer.Ordinal);
+        var baseline = !device.PhoneAppsBaselineDone;
+        var added = new List<string>();
+        foreach (var a in device.GetInstalledApps())
+        {
+            if (apps.TryGetValue(a.Process, out var known))
+            {
+                // A pending app present at setup counts as part of the phone the parents handed over.
+                if (baseline && known.State == PhoneAppState.Pending) apps[a.Process] = known with { State = PhoneAppState.Allowed, DecidedUtc = now };
+                continue;
+            }
+            if (apps.Count >= 1000) break;
+            var state = baseline || child.PhoneAppsAutoAllow ? PhoneAppState.Allowed : PhoneAppState.Pending;
+            apps[a.Process] = new PhoneAppDecision { Name = a.Name, State = state, SeenUtc = now, DecidedUtc = state == PhoneAppState.Allowed ? now : null };
+            if (!baseline) added.Add(a.Name);
+        }
+        device.PhoneAppsBaselineDone = true;
+        var json = PaCoJson.Serialize(apps);
+        if (json != child.PhoneAppsJson) child.PhoneAppsJson = json;
+        if (added.Count == 0) return;
+
+        var family = await db.Families.SingleAsync(f => f.Id == device.FamilyId, ct);
+        if (family.NtfyTopic is not { } topic || !family.Pushes(PushKinds.Apps)) return;
+        var lang = await AlertTexts.PushLanguageAsync(db, device.FamilyId, ct);
+        var names = string.Join(", ", added.Take(5)) + (added.Count > 5 ? " …" : "");
+        var url = baseUrl is null ? null : $"{baseUrl}/Children/PhoneApps/{child.Id}";
+        notifier.Enqueue(child.PhoneAppsAutoAllow
+            ? new PushMessage(topic, Ui.In(lang, "Neue App auf dem Handy von {0}", child.Name), Ui.In(lang, "{0} wurde installiert.", names), 3, url, "iphone")
+            : new PushMessage(topic, Ui.In(lang, "{0} möchte eine neue App benutzen", child.Name),
+                Ui.In(lang, "{0} – bleibt pausiert, bis du sie auf der PaCo-Website erlaubst.", names), 4, url, "iphone"));
+    }
+
+    /// <summary>A task's code was typed in on this device: the task ends on all of the child's devices; the parents get a push.</summary>
+    private static async Task FinishTasksAsync(PaCoDb db, Device device, IReadOnlyList<UsageReport> usage, Notifier notifier, string? baseUrl, CancellationToken ct)
+    {
+        var done = usage.Where(u => u.TasksDone is { Count: > 0 }).SelectMany(u => u.TasksDone!.Select(t => (u.ChildId, Task: t))).ToList();
+        if (done.Count == 0) return;
+        var ids = done.Select(d => d.ChildId).Distinct().ToList();
+        var children = await db.Children.IgnoreQueryFilters().Where(c => c.FamilyId == device.FamilyId && ids.Contains(c.Id)).ToListAsync(ct);
+        foreach (var child in children)
+        {
+            if (child.GetTask() is not { } task || !done.Contains((child.Id, task.Id))) continue;
+            child.SetTask(null);
+            var family = await db.Families.SingleAsync(f => f.Id == device.FamilyId, ct);
+            if (family.NtfyTopic is not { } topic || !family.Pushes(PushKinds.Task)) continue;
+            var lang = await AlertTexts.PushLanguageAsync(db, device.FamilyId, ct);
+            notifier.Enqueue(new PushMessage(topic, Ui.In(lang, "Aufgabe erledigt: {0}", task.Title),
+                Ui.In(lang, "{0} hat den Code auf {1} eingegeben – die Geräte sind wieder frei.", child.Name, device.Name), 3,
+                baseUrl is null ? null : $"{baseUrl}/Dashboard", "white_check_mark"));
+        }
+    }
+
     private static async Task UpsertUsageAsync(PaCoDb db, Device device, IReadOnlyList<UsageReport> usage, DateTimeOffset now, CancellationToken ct)
     {
         if (usage.Count == 0) return;
@@ -485,7 +564,7 @@ public static class DeviceApi
         {
             device.UninstalledUtc ??= DateTimeOffset.UtcNow;
             var fam = await db.Families.SingleAsync(f => f.Id == device.FamilyId, ct);
-            if (fam.NtfyTopic is { } topic)
+            if (fam.NtfyTopic is { } topic && fam.Pushes(PushKinds.Uninstalled))
             {
                 var lang = await AlertTexts.PushLanguageAsync(db, device.FamilyId, ct);
                 notifier.Enqueue(new PushMessage(topic, Ui.In(lang, "PaCo wurde deinstalliert"), Ui.In(lang, "Auf {0} wurde PaCo entfernt.", device.Name), 4, null));

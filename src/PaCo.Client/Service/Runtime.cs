@@ -141,7 +141,7 @@ internal sealed class Runtime
             key => (Guid.ParseExact(key[..key.IndexOf('|')], "N"), DateOnly.ParseExact(key[(key.IndexOf('|') + 1)..], "yyyy-MM-dd")),
             ClientState.Key);
         if (merged > 0)
-            State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Nutzung an einem „zukünftigen“ Tag (vorgestellte Uhr) wurde dem echten Tag angerechnet."));
+            State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Die Uhr war in die Zukunft gestellt. Die Zeit wurde dem richtigen Tag angerechnet."));
         if (!wasVerified) Log.Info($"Zeit vom Server bestätigt: {serverUtc:u}");
         MarkDirty();
     }

@@ -26,6 +26,13 @@
         }
     }, true);
 
+    // Print buttons: <button data-print>
+    document.addEventListener("click", function (e) {
+        if (!e.target.closest("[data-print]")) return;
+        // Inside the PaCo parent app (Android WebView) printing goes through the app.
+        if (window.PaCoApp && window.PaCoApp.print) window.PaCoApp.print(); else window.print();
+    });
+
     // Copy buttons: <button data-copy="#elementId">
     document.addEventListener("click", function (e) {
         var el = e.target.closest("[data-copy]");

@@ -87,26 +87,6 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
     public string? AddGroupPreset { get; set; }
 
     // Preset names are form values (German key) and translated for display.
-    // i18n-keys:start server
-    private const string PresetSocial = "Soziale Netzwerke";
-    private const string PresetVideo = "Video-Plattformen (außer YouTube)";
-    private const string PresetYouTube = "YouTube komplett";
-    private const string PresetGames = "Online-Spiele im Browser";
-    private const string PresetGambling = "Glücksspiel";
-    private const string PresetChats = "Anonyme Chats";
-    // i18n-keys:end
-
-    /// <summary>Preset site lists parents can add with one click.</summary>
-    public static readonly IReadOnlyDictionary<string, string[]> SitePresets = new Dictionary<string, string[]>
-    {
-        [PresetSocial] = ["tiktok.com", "instagram.com", "snapchat.com", "facebook.com", "x.com", "twitter.com", "threads.net", "bsky.app"],
-        [PresetVideo] = ["twitch.tv", "kick.com", "dailymotion.com", "vimeo.com"],
-        [PresetYouTube] = ["youtube.com", "youtu.be", "youtube-nocookie.com"],
-        [PresetGames] = ["poki.com", "crazygames.com", "miniclip.com", "y8.com", "friv.com", "kizi.com"],
-        [PresetGambling] = ["bet365.com", "tipico.de", "bwin.de", "interwetten.com", "pokerstars.de", "stake.com", "lottoland.com"],
-        [PresetChats] = ["omegle.com", "chatroulette.com", "ome.tv", "chathub.cam", "emeraldchat.com"],
-    };
-
     /// <summary>Browsers our policies do not cover – blocking them closes the loophole.</summary>
     public static readonly string[] OtherBrowsers = ["opera", "opera_gx", "brave", "vivaldi", "waterfox", "librewolf", "chromium", "tor", "yandex", "maxthon", "palemoon"];
 
@@ -148,14 +128,29 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
     [BindProperty]
     public string? BlockedApps { get; set; }
 
+    /// <summary>"Name: number" per line, see <see cref="PaCo.Shared.EmergencyContacts.Parse"/>.</summary>
+    [BindProperty]
+    public string? EmergencyContacts { get; set; }
+
     [BindProperty]
     public bool BlockOtherBrowsers { get; set; }
 
     [BindProperty]
     public string? BlockedSites { get; set; }
 
+    /// <summary>Blocked topics (ids from <see cref="WebTopics"/>).</summary>
     [BindProperty]
-    public List<string> AddPresets { get; set; } = [];
+    public List<string> Topics { get; set; } = [];
+
+    /// <summary>The form had the topic switches (older forms keep the saved topics).</summary>
+    [BindProperty]
+    public bool TopicsForm { get; set; }
+
+    [BindProperty]
+    public bool LockAlarm { get; set; }
+
+    [BindProperty]
+    public bool IsAdult { get; set; }
 
     [BindProperty]
     public bool ForceSafeSearch { get; set; }
@@ -220,6 +215,9 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
     /// <summary>Programs the child used in the last 30 days (process, display name) – blocked or allowed with a switch.</summary>
     public IReadOnlyList<(string Process, string Name)> KnownApps { get; private set; } = [];
 
+    /// <summary>Null = the child has no phone; otherwise the number of phone apps waiting for approval.</summary>
+    public int? PhoneAppsPending { get; private set; }
+
     /// <summary>Programs installed on the child's PCs (Start menu) – pick list for learning apps and aids.</summary>
     public IReadOnlyList<InstalledApp> InstalledApps { get; private set; } = [];
 
@@ -283,6 +281,9 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         if (!string.IsNullOrEmpty(ChildLanguage) && !Languages.IsSupported(ChildLanguage))
             ModelState.AddModelError(nameof(ChildLanguage), Ui.T("Bitte eine Sprache aus der Liste wählen."));
         await LoadKnownAppsAsync(id);
+        var (contacts, invalidContacts) = PaCo.Shared.EmergencyContacts.Parse(EmergencyContacts);
+        if (invalidContacts.Count > 0)
+            ModelState.AddModelError(nameof(EmergencyContacts), Ui.F("Diese Zeilen sind keine Telefonnummer: {0}", string.Join(" · ", invalidContacts)));
         if (!ModelState.IsValid) return Page();
 
         child.Name = Name.Trim();
@@ -290,6 +291,8 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         if (!string.IsNullOrEmpty(ChildLanguage)) child.Language = CanonicalLanguage(ChildLanguage);
         child.ExpiryAction = ExpiryAction;
         child.LearningAfterExpiry = LearningAfterExpiry;
+        child.LockAlarm = LockAlarm;
+        child.IsAdult = IsAdult;
         child.LearningOutsideWindow = LearningAfterExpiry && LearningOutsideWindow;
         child.LearningMinutesPerDay = LearningMinutesPerDay;
         child.Paused = Paused;
@@ -310,12 +313,18 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         if (BlockOtherBrowsers) apps.AddRange(OtherBrowsers);
         else apps.RemoveAll(a => OtherBrowsers.Contains(a));
         child.SetBlockedApps(apps.Distinct(StringComparer.OrdinalIgnoreCase).Take(200));
+        child.SetEmergencyContacts(contacts);
 
-        var sites = SplitLines(BlockedSites).Select(NormalizeSite).Where(s => s.Length > 0).ToList();
-        foreach (var p in AddPresets.Where(SitePresets.ContainsKey)) sites.AddRange(SitePresets[p]);
+        var topics = TopicsForm
+            ? WebTopics.All.Where(t => Topics.Contains(t.Id)).Select(t => t.Id).ToList()
+            : child.GetWeb().BlockedTopics.ToList();
+        // A topic's sites come with the topic (and open with a topic code) – not also in the list of single sites.
+        var topicSites = WebTopics.All.Where(t => topics.Contains(t.Id)).SelectMany(t => t.Sites).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var sites = SplitLines(BlockedSites).Select(NormalizeSite).Where(s => s.Length > 0 && !topicSites.Contains(s)).ToList();
         child.SetWeb(new WebFilterPolicy
         {
             BlockedSites = sites.Distinct(StringComparer.OrdinalIgnoreCase).Take(1000).ToArray(),
+            BlockedTopics = topics,
             ForceSafeSearch = ForceSafeSearch,
             YouTubeRestricted = YouTubeRestricted,
             BlockPrivateBrowsing = BlockPrivateBrowsing,
@@ -395,7 +404,7 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
         }
 
         await db.SaveChangesAsync();
-        TempData["Message"] = Ui.F("Regeln für {0} gespeichert. Online-PCs übernehmen sie innerhalb von 30 Sekunden.", child.Name);
+        TempData["Message"] = Ui.F("Regeln für {0} gespeichert. Geräte mit Internet übernehmen sie innerhalb von 30 Sekunden.", child.Name);
         return AddGroupPreset is null ? RedirectToPage(new { id }) : Redirect(Url.Page("./Edit", new { id }) + "#sec-groups");
     }
 
@@ -435,13 +444,21 @@ public sealed class EditModel(PaCoDb db, PaCo.Server.Services.ExerciseBank bank)
             From = d.WindowStart ?? new TimeOnly(7, 0),
             To = d.WindowEnd ?? new TimeOnly(20, 0),
         }).ToList();
+        EmergencyContacts = PaCo.Shared.EmergencyContacts.Format(c.GetEmergencyContacts());
+        PhoneAppsPending = c.GetPhoneApps()?.Count(a => a.Value.State == PhoneAppState.Pending);
         var apps = c.GetBlockedApps();
         BlockOtherBrowsers = OtherBrowsers.All(b => apps.Contains(b, StringComparer.OrdinalIgnoreCase));
         var knownSet = KnownApps.Select(k => k.Process).ToHashSet(StringComparer.OrdinalIgnoreCase);
         BlockedKnownApps = apps.Where(knownSet.Contains).ToList();
         BlockedApps = string.Join("\n", apps.Where(a => !OtherBrowsers.Contains(a, StringComparer.OrdinalIgnoreCase) && !knownSet.Contains(a)));
         var web = c.GetWeb();
-        BlockedSites = string.Join("\n", web.BlockedSites);
+        // Topics; older rules had a topic's sites copied into the list – shown as the topic now.
+        Topics = WebTopics.All.Where(t => web.BlockedTopics.Contains(t.Id)
+            || (t.Sites.Count > 0 && t.Sites.All(site => web.BlockedSites.Contains(site, StringComparer.OrdinalIgnoreCase)))).Select(t => t.Id).ToList();
+        var shownTopicSites = WebTopics.All.Where(t => Topics.Contains(t.Id)).SelectMany(t => t.Sites).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        BlockedSites = string.Join("\n", web.BlockedSites.Where(site => !shownTopicSites.Contains(site)));
+        LockAlarm = c.LockAlarm;
+        IsAdult = c.IsAdult;
         ForceSafeSearch = web.ForceSafeSearch;
         YouTubeRestricted = web.YouTubeRestricted;
         BlockPrivateBrowsing = web.BlockPrivateBrowsing;

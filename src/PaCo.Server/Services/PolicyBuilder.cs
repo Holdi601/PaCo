@@ -86,6 +86,9 @@ public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider 
                 Name = c.Name,
                 Paused = c.Paused,
                 LockedByParent = c.LockedByParent,
+                Task = c.GetTask()?.ToPolicy(),
+                LockAlarm = c.LockAlarm,
+                Adult = c.IsAdult,
                 ExpiryAction = c.ExpiryAction,
                 LearningAfterExpiry = c.LearningAfterExpiry,
                 LearningOutsideWindow = c.LearningOutsideWindow,
@@ -93,6 +96,8 @@ public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider 
                 Practice = c.GetPractice(),
                 PracticeBank = banks.GetValueOrDefault(c.Id) ?? [],
                 Days = timeLimitHere ? c.GetDays() : Enumerable.Repeat(DayRule.Unrestricted, 7).ToArray(),
+                EmergencyContacts = c.GetEmergencyContacts(),
+                AllowedPhoneApps = c.AllowedPhoneApps(),
                 BlockedApps = c.GetBlockedApps()
                     .Concat(c.BlockedToolProcesses())
                     .Concat(c.BlockStore ? [Child.StoreApp] : [])
@@ -160,6 +165,7 @@ public sealed class PolicyBuilder(PaCoDb db, SigningKeyStore keys, TimeProvider 
         Name = c.Name,
         Paused = c.Paused,
         LockedByParent = c.LockedByParent,
+        Task = c.GetTask()?.ToPolicy(),
         ExpiryAction = c.ExpiryAction,
         Days = c.GetDays(),
         Grants = grants.Where(g => g.ChildId == c.Id).Select(g => new TimeGrant { Id = g.Id, Day = g.Day, Minutes = g.Minutes }).ToList(),

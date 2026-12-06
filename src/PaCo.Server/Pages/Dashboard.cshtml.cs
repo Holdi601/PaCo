@@ -7,7 +7,7 @@ using PaCo.Shared;
 
 namespace PaCo.Server.Pages;
 
-public sealed record Warning(string Level, string Text, string? Link = null);
+public sealed record Warning(string Level, string Text, string? Link = null, string? LinkText = null);
 
 public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvider clock) : PageModel
 {
@@ -47,8 +47,8 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         await actions.GrantAsync(child, minutes, User);
         var name = (await actions.FindChildAsync(child))?.Name;
         TempData["Message"] = minutes == 0
-            ? Ui.F("{0} darf heute unbegrenzt an den PC. Ist der PC online, gilt das in wenigen Sekunden.", name)
-            : Ui.F("{0} hat {1} Minuten mehr bekommen. Ist der PC online, gilt das in wenigen Sekunden.", name, minutes);
+            ? Ui.F("{0} hat heute keine Zeitgrenze. Geräte mit Internet bekommen das in wenigen Sekunden.", name)
+            : Ui.F("{0} hat {1} Minuten mehr bekommen. Geräte mit Internet bekommen das in wenigen Sekunden.", name, minutes);
         return RedirectToPage();
     }
 
@@ -65,7 +65,7 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         await actions.SetLockedAsync(child, locked);
         var name = (await actions.FindChildAsync(child))?.Name;
         TempData["Message"] = locked
-            ? Ui.F("{0} ist jetzt gesperrt. Ist der PC online, erscheint der Sperrbildschirm in wenigen Sekunden.", name)
+            ? Ui.F("{0} ist jetzt gesperrt. Geräte mit Internet sperren sich in wenigen Sekunden.", name)
             : Ui.F("Sperre für {0} aufgehoben.", name);
         return RedirectToPage();
     }
@@ -92,12 +92,51 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         return RedirectToPage("/Children/Screenshot", new { id = shot.Id });
     }
 
-    public async Task<IActionResult> OnPostCodeAsync(Guid child, int minutes)
+    public async Task<IActionResult> OnPostCodeAsync(Guid child, int minutes, string? topic)
     {
         var c = await actions.FindChildAsync(child);
         if (c is null) return NotFound();
+        if (!string.IsNullOrEmpty(topic))
+        {
+            // A topic code: opens one blocked topic (e.g. after a task is done) – time stays as it is.
+            if (WebTopics.Find(topic) is not { } t) return BadRequest();
+            try
+            {
+                NewCode = await actions.CreateTopicCodeAsync(child, topic, minutes, User);
+                NewCodeInfo = minutes == 0
+                    ? Ui.F("Code für {0}: „{1}“ ist heute für den Rest des Tages offen", c.Name, Ui.S(t.Name))
+                    : Ui.F("Code für {0}: „{1}“ ist {2} Minuten lang offen", c.Name, Ui.S(t.Name), minutes);
+            }
+            catch (InvalidOperationException ex)
+            {
+                TempData["Error"] = ex.Message;
+            }
+            return RedirectToPage();
+        }
         NewCode = await actions.CreateUnlockCodeAsync(child, minutes, User);
         NewCodeInfo = Ui.F("Freischaltcode für {0}: {1}", c.Name, Format.Grant(minutes));
+        return RedirectToPage();
+    }
+
+    /// <summary>Task with code: the child's devices stay locked until the code is typed in. Opens the page to print the code.</summary>
+    public async Task<IActionResult> OnPostTaskAsync(Guid child, string? title, bool alarm)
+    {
+        if (string.IsNullOrWhiteSpace(title) || title.Trim().Length > 80)
+        {
+            TempData["Error"] = Ui.T("Bitte die Aufgabe kurz beschreiben (höchstens 80 Zeichen).");
+            return RedirectToPage();
+        }
+        if (await actions.FindChildAsync(child) is null) return NotFound();
+        await actions.CreateTaskAsync(child, title, alarm);
+        return RedirectToPage("/Children/Task", new { id = child });
+    }
+
+    public async Task<IActionResult> OnPostEndTaskAsync(Guid child)
+    {
+        var c = await actions.FindChildAsync(child);
+        if (c is null) return NotFound();
+        await actions.EndTaskAsync(child);
+        TempData["Message"] = Ui.F("Aufgabe für {0} beendet – die Geräte sind wieder frei.", c.Name);
         return RedirectToPage();
     }
 
@@ -109,7 +148,7 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
             .Where(a => a.ChildId != null && a.IsAdmin).ToListAsync();
         foreach (var a in adminKids)
             list.Add(new Warning("danger",
-                Ui.F("Das Windows-Konto „{0}“ ({1}) auf {2} hat Administratorrechte – damit könnte PaCo umgangen werden. Bitte in ein Standardkonto umwandeln.",
+                Ui.F("Das Windows-Konto „{0}“ ({1}) auf {2} hat Administratorrechte – damit darf es alles am PC ändern, auch PaCo abschalten. Bitte in ein normales Konto ändern: Windows-Einstellungen → Konten → Andere Benutzer → beim Konto „Kontotyp ändern“ → „Standardbenutzer“.",
                     a.UserName, a.Child?.Name, a.Device?.Name),
                 "/Devices/Index"));
         foreach (var d in devices.Where(d => d.LastSeenUtc is { } s && Now - s > TimeSpan.FromDays(2)))
@@ -124,11 +163,14 @@ public sealed class DashboardModel(ParentActions actions, PaCoDb db, TimeProvide
         var serious = new[]
         {
             DeviceEventKind.ClockTampering, DeviceEventKind.PolicyRejected, DeviceEventKind.AgentFailure, DeviceEventKind.Uninstalled,
-            DeviceEventKind.SafeMode, DeviceEventKind.OfflineUsage, DeviceEventKind.AgentCrashed,
+            DeviceEventKind.SafeMode, DeviceEventKind.OfflineUsage, DeviceEventKind.AgentCrashed, DeviceEventKind.AlertsOff,
         };
         var events = await db.DeviceEvents.Where(e => e.TimeUtc > since && serious.Contains(e.Kind)).OrderByDescending(e => e.TimeUtc).Take(5).ToListAsync();
         foreach (var e in events)
-            list.Add(new Warning("warning", $"{Format.Ago(e.TimeUtc, Now)}: {e.Text()}", "/Devices/Index"));
+            list.Add(e.Kind == DeviceEventKind.AlertsOff
+                // Phone: the parents have to switch the access on again by hand – link straight to the steps.
+                ? new Warning("warning", $"{Format.Ago(e.TimeUtc, Now)}: {e.Text()}", "/Devices/Index?help=phone#phone-help", Ui.T("So schaltest du es wieder ein"))
+                : new Warning("warning", $"{Format.Ago(e.TimeUtc, Now)}: {e.Text()}", "/Devices/Index"));
 
         // Report: attempts to open blocked sites/programs (and AI chatbots, if the parents want to know) per child.
         var attempts = await db.DeviceEvents

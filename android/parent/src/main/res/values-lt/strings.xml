@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Tėvams</string>
+    <string name="pair_title">Prisijunkite prie savo PaCo serverio</string>
+    <string name="pair_hint">Atidarykite PaCo svetainėje „Telefono pranešimai“, paspauskite „Susieti telefoną“ ir nuskenuokite QR kodą fotoaparatu – arba čia įveskite serverio adresą bei kodą.</string>
+    <string name="server_url">Serverio adresas (https://…)</string>
+    <string name="pair_code">Kodas (pvz., K7QX-M2PA)</string>
+    <string name="pin_new">Nauja programėlės PIN (mažiausiai 6 skaitmenys)</string>
+    <string name="pin_repeat">Pakartokite programėlės PIN kodą</string>
+    <string name="pin_explain">Programėlės PIN kodas apsaugo „PaCo“ net jei kas nors žino telefono atrakinimo kodą. Prašome nenaudoti telefono PIN kodo.</string>
+    <string name="connect">Prisijungti</string>
+    <string name="connecting">Jungiamasi…</string>
+    <string name="pin_too_short">PIN kodas turi būti ne trumpesnis nei 6 skaitmenys.</string>
+    <string name="pin_mismatch">Abu PIN kodai nesutampa.</string>
+    <string name="pin_trivial">Šis PIN kodas per lengvai atspėjamas (pvz., 123456 arba 111111).</string>
+    <string name="pair_failed">Nepavyko prisijungti: %1$s</string>
+    <string name="pair_code_invalid">Kodas neteisingas, jau panaudotas arba pasibaigęs. Prašome svetainėje sugeneruoti naują.</string>
+    <string name="locked_title">„PaCo“ yra užblokuotas</string>
+    <string name="enter_pin">Programėlės PIN kodas</string>
+    <string name="unlock">Atrakinti</string>
+    <string name="use_fingerprint">Su piršto atspaudu / veidu</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Neteisingas PIN kodas. Liko %1$d bandymai, po kurių programa bus atstatyta.</item>
+        <item quantity="few">Neteisingas PIN kodas. Liko dar %1$d bandymai, po kurių programa bus atstatyta.</item>
+        <item quantity="many">Neteisingas PIN kodas. Liko %1$d bandymai, po kurių programa bus atstatyta.</item>
+        <item quantity="one">Neteisingas PIN kodas. Liko dar %1$d bandymas, po kurio programa bus atstatyta.</item>
+    </plurals>
+    <string name="wait_seconds">Per daug neteisingų bandymų – prašome palaukti %1$d sekundžių.</string>
+    <string name="wiped">Programėlė buvo atstatyta dėl per daug neteisingų PIN kodų. Prašome iš naujo prisijungti per PaCo svetainę.</string>
+    <string name="biometric_title">Atrakinti PaCo</string>
+    <string name="biometric_cancel">Naudoti programėlės PIN kodą</string>
+    <string name="biometric_changed">Šiame telefone buvo pridėtas piršto atspaudas arba veidas. Saugumo sumetimais prašome vieną kartą įvesti programėlės PIN kodą.</string>
+    <string name="biometric_offer">Atrakinti net naudojant piršto atspaudą ar veido atpažinimą? (Tik saugi biometrija, niekada ne telefono PIN kodas.)</string>
+    <string name="yes">Taip</string>
+    <string name="no">Ne</string>
+    <string name="channel_alarm">Signalai</string>
+    <string name="channel_info">Informacija</string>
+    <string name="channel_service">Ryšys</string>
+    <string name="service_text">Prisijungta prie %1$s – signalai gaunami nedelsiant.</string>
+    <string name="service_offline">Nėra ryšio su serveriu – bandykite dar kartą.</string>
+    <string name="public_alarm">PaCo: naujas įspėjimas</string>
+    <string name="removed">Šis telefonas buvo pašalintas PaCo svetainėje. Norėdami gauti įspėjimus, prisijunkite iš naujo.</string>
+    <string name="battery_hint">Kad signalai visada būtų pristatyti, leiskite PaCo veikti fone be akumuliatoriaus apribojimų.</string>
+    <string name="open_settings">Atidaryti nustatymus</string>
+</resources>

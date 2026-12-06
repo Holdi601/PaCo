@@ -9,7 +9,9 @@ import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
 import android.view.View
+import android.print.PrintManager
 import android.webkit.CookieManager
+import android.webkit.JavascriptInterface
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -164,6 +166,8 @@ class MainActivity : AppCompatActivity() {
                     return true
                 }
             }
+            // "Drucken" on the website (e.g. a task's code to hang up): WebView has no window.print().
+            w.addJavascriptInterface(PrintBridge(), "PaCoApp")
             web = w
             w.loadUrl(server)
         }
@@ -177,6 +181,18 @@ class MainActivity : AppCompatActivity() {
             showingWeb = true
         }
         w.visibility = View.VISIBLE
+    }
+
+    /** Only pages of the family's own server are ever loaded here (others open in the browser). */
+    private inner class PrintBridge {
+        @JavascriptInterface
+        fun print() {
+            runOnUiThread {
+                val w = web ?: return@runOnUiThread
+                val pm = getSystemService(PrintManager::class.java) ?: return@runOnUiThread
+                pm.print("PaCo", w.createPrintDocumentAdapter("PaCo"), null)
+            }
+        }
     }
 
     private fun sameOrigin(u: Uri, origin: Uri) =

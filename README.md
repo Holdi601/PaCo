@@ -16,7 +16,21 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
 - Ein Tipp für **+15 / +30 / +60 Minuten** oder „heute unbegrenzt“. Ist der PC online, wirkt das nach wenigen Sekunden.
 - **Jetzt sperren** (einzeln oder alle Kinder)
 - **Freischaltcodes** (z. B. „30 Minuten“). Sie funktionieren auch, wenn der Kinder-PC **offline** ist, und gelten nur
-  für dieses Kind, nur heute und nur einmal.
+  für dieses Kind, nur heute und nur einmal. Eingeben lässt sich ein Code am Sperrbildschirm, über das PaCo-Symbol im
+  Infobereich („Code eingeben …“) oder in der PaCo-App am Handy.
+- **Aufgaben mit Code** (z. B. „Müll runterbringen“): Alle Geräte des Kindes bleiben gesperrt, bis der Code der Aufgabe
+  eingegeben wird. Den Code druckt man aus und hängt ihn dort auf, wo die Aufgabe erledigt wird; er gilt nur einmal.
+  Eltern sehen sofort, auf welchem Gerät die Aufgabe als erledigt gemeldet wurde.
+- **Alarm bei Sperre** (optional, pro Kind oder pro Aufgabe): Bleibt ein gesperrtes Gerät 30 Sekunden lang an und wird
+  benutzt, spielt PaCo einen unangenehmen Ton – PC und Handy werden dafür auf volle Lautstärke gestellt, Leiserdrehen
+  hilft nicht. Er hört auf, sobald der Code eingegeben, eine Übung gelöst oder Zeit gegeben wird, oder wenn das Gerät
+  ausgeschaltet bzw. sein Bildschirm gesperrt wird. Nie während eines Telefonats; danach kommt die alte Lautstärke zurück.
+- **Ganze Themen sperren** (Soziale Netzwerke, Videos, YouTube, Online-Spiele, Glücksspiel, anonyme Chats,
+  Pornografie) – die passenden Seiten am PC und am Handy, dazu am Handy die passenden Apps. Pornografie sperrt PaCo zusätzlich über einen
+  Familien-Filter (DNS von Cloudflare for Families) im Browser am PC und auf dem ganzen Handy. Mit einem **Themen-Code**
+  lässt sich ein gesperrtes Thema für eine Weile öffnen, z. B. als Belohnung nach einer erledigten Aufgabe (gedacht auch
+  für Therapien). Pornografie und Glücksspiel lassen sich nur für Profile öffnen, die als **volljährig** markiert sind.
+- **Akkustand** jedes Geräts (PC und Handy) mit Zeitpunkt der letzten Meldung auf der Übersicht und bei den Geräten
 - Wochenplan: Minuten pro Tag und erlaubter Zeitraum (z. B. 14:00–19:00), mit Kopieren auf andere Tage
 - Mehrere PCs: Tageszeit für alle PCs zusammen oder pro PC; einzelne PCs (z. B. Schul-Laptop) ohne Zeitlimit
 - **Zeitlimits für Apps, Webseiten und Kategorien** (z. B. „Spiele 60 Min“, „Videos 30 Min“) – gezählt wird nur, was im
@@ -40,14 +54,16 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
   Suchen, Fenstertiteln und Chats werden **lokal** erkannt. Gemeldet wird nur der Treffer mit kurzem Ausschnitt,
   **sofort als Push aufs Handy** über die **PaCo-Eltern-App für Android** (direkt vom eigenen Server, ohne Google-Dienste; eigene App-PIN, damit ein Kind, das den Handy-Code kennt, sie nicht öffnen kann) oder alternativ ein selbst gehostetes [ntfy](https://ntfy.sh). Bei Suizid-Stichwörtern sieht das
   Kind ein Hilfsangebot.
-- **Bildschirmfoto auf Knopfdruck**: verschlüsselt gespeichert, nur für die eigene Familie sichtbar, nach 7 Tagen gelöscht.
+- **Bildschirmfoto auf Knopfdruck**: verschlüsselt gespeichert, nur für die eigene Familie sichtbar, standardmäßig nach 7 Tagen gelöscht.
   Das Kind wird optional informiert.
 - **Familie**: Eltern laden weitere Elternteile in ihre Familie ein.
 - **Sicherheits-Check** des Kinder-PCs (beim Einrichten und täglich): Standardkonto, Admin-Passwort, UAC,
   Virenschutz, Firewall, SmartScreen, Gastkonto, Auto-Login. Wo möglich mit automatischer Korrektur.
 - **Auto-Update** der PCs auf Knopfdruck. Updates kommen nur über den eigenen Server und nur signiert.
 - **Standort** pro Gerät (aus / auf Anforderung / alle 15 Minuten) über den Windows-Ortungsdienst, mit Karte
-  (OpenStreetMap) und IP-Verlauf. Funktioniert auch am Anmeldebildschirm, z. B. bei Diebstahl. Speicherung 30 Tage.
+  (OpenStreetMap) und IP-Verlauf. Funktioniert auch am Anmeldebildschirm, z. B. bei Diebstahl. Speicherung standardmäßig 30 Tage.
+- **Aufbewahrung nach Wunsch der Familie** (Familie → Datenschutz): Standortverlauf, Bildschirmfotos, Alarme,
+  Geräteprotokoll und Nutzungsstatistik werden nach beliebig vielen Tagen automatisch gelöscht – oder für immer behalten.
 
 - **39 Sprachen**: alle EU-Amtssprachen, weitere europäische Sprachen (u. a. Norwegisch, Isländisch, Ukrainisch,
   Türkisch, Serbisch) sowie Chinesisch (vereinfacht und traditionell/Taiwan), Japanisch und Koreanisch. Jedes
@@ -63,6 +79,18 @@ kein Abo, und die Kinderdaten verlassen das eigene Netz nicht.
 - Ein einziges Installationsprogramm mit eingebauter .NET-Laufzeit. Es braucht keine Vorinstallation (Windows 10/11, x64).
 - Das Programm von der Website laden, im Admin-Konto starten und die Kinderkonten ankreuzen. Fertig.
 - Warnungen 10 / 5 / 1 Minute vor Ablauf, Restzeit im Infobereich
+
+**Auf dem Kinder-Handy (Android, [Details](src/PaCo.Android/README.md))**
+- PaCo wird als Geräteverwaltung eingerichtet (QR-Code beim Einrichten des Handys) und lässt sich vom Kind nicht
+  entfernen. Telefon, SMS und die Notfallkontakte der Eltern gehen immer.
+- Handyzeit, Zeitgruppen und Lern-Apps wie am PC; neue Apps warten auf das OK der Eltern
+- **Webfilter für alle Apps**: gesperrte Seiten und Themen, SafeSearch, YouTube-Jugendschutz und der Familien-Filter
+  laufen über einen Namensfilter (DNS) als dauerhaftes VPN, das das Kind nicht abschalten kann. Chrome, Edge und Brave
+  bekommen zusätzlich die Browser-Regeln (auch einzelne Seiten, keine Inkognito-Tabs). Aufrufe gesperrter Seiten und
+  KI-Chatbots erscheinen in den Ereignissen wie beim PC.
+- **Alarme** wie am PC: Stichwörter in eingehenden Benachrichtigungen (Chat-Nachrichten) und – wenn eingeschaltet – im
+  Text auf dem Bildschirm. Ist der Zugriff darauf aus, kommt eine Warnung „Alarm-Prüfung aus“.
+- **Übungen** für Extra-Zeit wie am PC, direkt auf dem Sperrbildschirm des Handys (auch „erst üben, dann spielen“).
 
 ## Aufbau
 

@@ -20,6 +20,9 @@ public sealed class ScreenshotModel(PaCoDb db, ScreenshotStore store, ParentActi
 
     public TimeZoneInfo Tz { get; private set; } = TimeZoneInfo.Utc;
 
+    /// <summary>How long the family keeps screenshots (Familie → Datenschutz).</summary>
+    public int? KeepDays { get; private set; } = 7;
+
     public async Task<IActionResult> OnGetAsync(Guid id)
     {
         var shot = await db.Screenshots.FirstOrDefaultAsync(s => s.Id == id);
@@ -29,6 +32,7 @@ public sealed class ScreenshotModel(PaCoDb db, ScreenshotStore store, ParentActi
         Shot = shot;
         Child = child;
         (Tz, _, _) = await actions.FamilyNowAsync();
+        KeepDays = (await db.Families.SingleAsync(f => f.Id == shot.FamilyId)).GetRetention().ScreenshotDays;
         History = await db.Screenshots.Where(s => s.ChildId == shot.ChildId && s.Status == ScreenshotStatus.Done && s.Id != id)
             .OrderByDescending(s => s.RequestedUtc).Take(12).ToListAsync();
         return Page();

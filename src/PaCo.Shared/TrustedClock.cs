@@ -40,7 +40,7 @@ public sealed class TrustedClock
         if (lastTrusted != default && candidate < lastTrusted)
         {
             if (lastTrusted - candidate > JumpTolerance)
-                notices?.Add(I18n.LocText.Of("Die Uhr steht vor dem letzten bekannten Zeitpunkt (Uhr zurückgestellt?) – PaCo rechnet ab {0} weiter.", lastTrusted.ToString("u", System.Globalization.CultureInfo.InvariantCulture)));
+                notices?.Add(I18n.LocText.Of("Die Uhr wurde zurückgestellt – PaCo rechnet ab {0} weiter.", lastTrusted.ToString("u", System.Globalization.CultureInfo.InvariantCulture)));
             start = lastTrusted;
         }
         _anchor = start;
@@ -84,7 +84,7 @@ public sealed class TrustedClock
                 undone = true;
             }
             if (back - undo > JumpTolerance)
-                notices?.Add(I18n.LocText.Of("Windows-Uhr wurde um {0} Minuten zurückgestellt – wird ignoriert.", (int)(back - undo).TotalMinutes));
+                notices?.Add(I18n.LocText.Of("Jemand hat die Uhr am PC um {0} Minuten zurückgestellt – PaCo lässt sich davon nicht täuschen.", (int)(back - undo).TotalMinutes));
         }
         _lastRaw = r;
         _lastMono = m;

@@ -734,6 +734,13 @@ details > summary:focus-visible { outline: none; box-shadow: var(--paco-ring); b
   background: var(--paco-surface); border: 1px solid var(--paco-info-line); box-shadow: var(--paco-shadow-sm);
 }
 .alert .code-box:not(.my-2) { font-size: 1.35rem; display: inline-block; letter-spacing: .1em; }
+/* Open task on the child's card, and its printable notice. */
+.task-box { border: 2px dashed var(--paco-warn-line); background: var(--paco-warn-soft); border-radius: var(--r-md); padding: .75rem 1rem; }
+.task-box .code-box { font-size: 1.5rem; letter-spacing: .1em; }
+.task-print { text-align: center; padding: 2rem 1rem; border: 3px dashed var(--paco-border); border-radius: var(--r-md); }
+.task-print .task-title { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); font-weight: 800; }
+.task-print .code-box { font-size: clamp(2.6rem, 1.8rem + 4vw, 4.6rem); }
+@media print { .task-print { border-color: #000; } .print-hide { display: none !important; } }
 
 .top-apps li { padding: .2rem 0; }
 .card-actions { display: flex; flex-wrap: wrap; gap: .5rem; padding-top: 1rem; border-top: 1px solid var(--paco-border); }
@@ -833,6 +840,7 @@ details.card > summary.card-header::after { margin-left: auto; }
 /* QR codes & recovery codes */
 .qr { display: inline-block; padding: .6rem; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--paco-border); box-shadow: var(--paco-shadow); }
 .qr img { display: block; width: 220px; max-width: 100%; height: auto; aspect-ratio: 1; image-rendering: pixelated; border-radius: var(--r-sm); background: #fff; padding: 0; }
+.qr.qr-lg img { width: 340px; } /* Android setup code: much more data than a link */
 .recovery-codes {
   font-family: var(--paco-mono); font-size: 1rem; font-weight: 600; letter-spacing: .04em;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1.25rem;

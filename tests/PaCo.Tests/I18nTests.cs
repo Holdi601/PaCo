@@ -89,12 +89,12 @@ public partial class I18nTests
 
     private static readonly Dictionary<string, (string[] Dirs, (Regex Re, bool RazorOnly)[] Patterns)> Rules = new()
     {
-        ["client"] = (["src/PaCo.Client"],
+        ["client"] = (["src/PaCo.Client", "src/PaCo.Android"],
         [
             (new Regex(@"\bL\.(?:T|F)\(\s*(" + Concat + ")"), false),
             (new Regex(@"\bL\.In\([^,()]+,\s*(" + Concat + ")"), false),
         ]),
-        ["shared"] = (["src/PaCo.Shared", "src/PaCo.Client", "src/PaCo.Server"],
+        ["shared"] = (["src/PaCo.Shared", "src/PaCo.Client", "src/PaCo.Server", "src/PaCo.Android"],
         [
             (new Regex(@"\bLocText\.Of\(\s*(" + Concat + ")"), false),
             (new Regex(@"\bSharedText\.(?:T|F)\([^,()]+,\s*(" + Concat + ")"), false),

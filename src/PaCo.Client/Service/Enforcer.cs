@@ -103,6 +103,13 @@ internal sealed class Enforcer : BackgroundService
         public DateOnly BrowserRestartDay;
         public HashSet<Guid> BrowserRestartedFor = [];
         public TimeSpan LastLearningNotice = Mono.Never;
+        /// <summary>The lock alarm is playing in this session.</summary>
+        public bool AlarmOn;
+        /// <summary>Since when the parents want the alarm for this lock – its grace counts from here, so a task set while
+        /// the PC is already locked still leaves time to sign out.</summary>
+        public DateTimeOffset? AlarmWantedSince;
+        /// <summary>Blocked topics opened with a code at the last check (null = not checked yet).</summary>
+        public HashSet<string>? OpenTopics;
     }
 
     /// <summary>Groups of the current foreground app/site (empty if unknown or stale).</summary>
@@ -289,9 +296,17 @@ internal sealed class Enforcer : BackgroundService
             }
             if (exhausted.Any(g => g.Sites.Count > 0) && s.Active && !s.Locked) RestartBrowsersFor(s, child, track, exhausted, eval.Day);
             // Sites the parents blocked for good (reported when opened) – plus AI chatbots if the parents chose so.
-            var forbidden = child.Web.AiChatbots == AiChatbotMode.Block
-                ? child.Web.BlockedSites.Concat(AiChatbots.Sites).Distinct(StringComparer.OrdinalIgnoreCase).ToList() : child.Web.BlockedSites;
-            var web = child.Web with { BlockedSites = exhausted.Count == 0 ? forbidden
+            // Blocked topics (unless opened with a topic code right now): their sites, adult content via the family DNS filter.
+            IReadOnlyList<WebTopic> topics;
+            lock (_rt.Gate) topics = WebTopics.Blocked(child, _rt.State.UsageFor(child.ChildId, eval.Day), _rt.Now());
+            var childWeb = WebTopics.Apply(child.Web, topics);
+            var openTopics = child.Web.BlockedTopics.Where(id => topics.All(t => t.Id != id)).ToHashSet();
+            if (track.OpenTopics is { } wasOpen && wasOpen.Except(openTopics).ToList() is { Count: > 0 } closedAgain)
+                CloseBrowsersAfterTopic(s, child, closedAgain);
+            track.OpenTopics = openTopics;
+            var forbidden = childWeb.AiChatbots == AiChatbotMode.Block
+                ? childWeb.BlockedSites.Concat(AiChatbots.Sites).Distinct(StringComparer.OrdinalIgnoreCase).ToList() : childWeb.BlockedSites;
+            var web = childWeb with { BlockedSites = exhausted.Count == 0 ? forbidden
                 : forbidden.Concat(exhausted.SelectMany(g => g.Sites)).Distinct(StringComparer.OrdinalIgnoreCase).ToList() };
             // Learning mode: only learning sites and the single pages/videos the parents allowed open in the browser.
             if (track.Learning) web = web with { AllowOnlySites = TimeGroups.LearningAllowList(child) };
@@ -406,6 +421,7 @@ internal sealed class Enforcer : BackgroundService
 
         if (eval.Allowed)
         {
+            await AlarmAsync(s, child, track, connected, on: false);
             if (track.Learning)
             {
                 track.Learning = false;
@@ -420,6 +436,7 @@ internal sealed class Enforcer : BackgroundService
                 lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.Unlocked, SourceText(eval.Source), child.ChildId);
             }
             track.BlockedSince = null;
+            track.AlarmWantedSince = null;
             track.LogoffAt = null;
             track.ExpiredDuringUse = false;
             bool restore;
@@ -447,6 +464,13 @@ internal sealed class Enforcer : BackgroundService
             Log.Info($"{child.Name}: gesperrt ({eval.Reason}), Aktion {child.ExpiryAction}, während Nutzung={track.ExpiredDuringUse}");
         }
         track.WasAllowed = false;
+
+        // Lock alarm (if the parents want it): after a short grace, while the lock screen is up in an active, unlocked
+        // session – Win+L, signing out or switching off ends it, as does time coming back.
+        if (AlarmSound.Wanted(child, eval)) track.AlarmWantedSince ??= now; else track.AlarmWantedSince = null;
+        var alarm = track.AlarmWantedSince is not null && s.Active && !s.Locked && agent?.LockShown == true && !track.Learning
+            && now - track.AlarmWantedSince >= TimeSpan.FromSeconds(AlarmSound.GraceSeconds);
+        await AlarmAsync(s, child, track, connected, alarm);
 
         // Disconnected (fast user switching) or Win+L: nobody can use it; act when it becomes active again.
         if (!s.Active || s.Locked) return;
@@ -484,8 +508,8 @@ internal sealed class Enforcer : BackgroundService
             lock (_rt.Gate) { _rt.State.AudioMutedByPaCo = true; _rt.MarkDirty(); }
         }
 
-        // "Erst üben": always the lock screen (with the exercise button), never a sign-out.
-        if (child.ExpiryAction == ExpiryAction.LockScreen || eval.Reason == BlockReason.PracticeFirst)
+        // "Erst üben" and tasks: always the lock screen (exercise button, code field), never a sign-out.
+        if (child.ExpiryAction == ExpiryAction.LockScreen || eval.Reason is BlockReason.PracticeFirst or BlockReason.TaskOpen)
         {
             if (connected && !track.LockRequested)
             {
@@ -493,15 +517,15 @@ internal sealed class Enforcer : BackgroundService
                 track.LockRequested = true;
                 track.LockRequestedAt = Mono.Now;
                 track.LockResent = false;
-                track.LockLearning = learning + "|" + practice;
+                track.LockLearning = learning + "|" + practice + "|" + title;
                 lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.Locked, EventText(eval.Reason, logoff: false), child.ChildId);
             }
-            else if (connected && track.LockRequested && agent?.LockShown == true && track.LockLearning != learning + "|" + practice)
+            else if (connected && track.LockRequested && agent?.LockShown == true && track.LockLearning != learning + "|" + practice + "|" + title)
             {
                 // Parents switched learning mode on/off (or changed the learning groups) while the lock screen is up.
                 Log.Info($"{child.Name}: Sperrbildschirm aktualisiert (Lernen: {learning ?? "-"})");
                 await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.ShowLock, Lang = lang, Title = title, Text = text, Learning = learning, Practice = practice });
-                track.LockLearning = learning + "|" + practice;
+                track.LockLearning = learning + "|" + practice + "|" + title;
             }
             else if (connected && track.LockRequested && agent?.LockShown != true && !track.LockResent && Mono.Since(track.LockRequestedAt) > LockResendAfter)
             {
@@ -550,6 +574,18 @@ internal sealed class Enforcer : BackgroundService
         if (!connected) deadline = Max(deadline, track.BlockedSince.Value + AgentGrace);
         if (now >= deadline)
             await ForceLogoffAsync(s, child, track, EventText(eval.Reason, logoff: true), failure: false);
+    }
+
+    /// <summary>Starts or stops the lock alarm in the session (the session program plays it at full volume).</summary>
+    private async Task AlarmAsync(UserSession s, ChildPolicy child, Track track, bool connected, bool on)
+    {
+        // A new session program never plays on its own.
+        if (!connected) { track.AlarmOn = false; return; }
+        if (track.AlarmOn == on) return;
+        track.AlarmOn = on;
+        await _agents.SendAsync(s.SessionId, new IpcMessage { Type = IpcMessage.Alarm, Flag = on });
+        Log.Info($"{child.Name}: Alarm {(on ? "an" : "aus")}");
+        if (on) lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.Locked, LocText.Of("Alarm: das gesperrte Gerät blieb an"), child.ChildId);
     }
 
     private async Task ForceLogoffAsync(UserSession s, ChildPolicy child, Track track, LocText message, bool failure)
@@ -800,6 +836,24 @@ internal sealed class Enforcer : BackgroundService
         });
     }
 
+    /// <summary>
+    /// A topic opened with a code is blocked again: close the browsers, so no tab of it stays open (and Firefox, which
+    /// reads its rules only at start, gets them again).
+    /// </summary>
+    private void CloseBrowsersAfterTopic(UserSession s, ChildPolicy child, IReadOnlyList<string> topicIds)
+    {
+        var names = string.Join(", ", topicIds.Select(WebTopics.Find).OfType<WebTopic>().Select(t => SharedText.T(child.Language, t.Name)));
+        Log.Info($"{child.Name}: Thema wieder gesperrt ({string.Join(", ", topicIds)})");
+        lock (_rt.Gate) _rt.State.AddEvent(DeviceEventKind.SiteBlocked, LocText.Of("Mit Code geöffnetes Thema wieder gesperrt: {0}", string.Join(", ", topicIds.Select(WebTopics.Find).OfType<WebTopic>().Select(t => t.Name))), child.ChildId);
+        if (Sessions.SidOf(s.SessionId) is { } sid) LearningEnforcer.KillBrowsers(s.SessionId, sid);
+        _ = _agents.SendAsync(s.SessionId, new IpcMessage
+        {
+            Type = IpcMessage.Notify,
+            Title = L.In(child.Language, "„{0}“ ist wieder gesperrt", names),
+            Text = L.In(child.Language, "Die Zeit vom Code ist vorbei. Der Browser wurde geschlossen – du kannst ihn wieder öffnen."),
+        });
+    }
+
     /// <summary>During the allowed time: once a day, tell the child that learning apps now count as PC time.</summary>
     private async Task LearningUsedUpNoticeAsync(UserSession s, ChildPolicy child, Evaluation eval, Track track, long? learningLeft)
     {
@@ -930,7 +984,7 @@ internal sealed class Enforcer : BackgroundService
             var streak = 0;
             if (passed)
             {
-                if (!_rt.State.PracticeStreaks.TryGetValue(child.ChildId, out var st)) _rt.State.PracticeStreaks[child.ChildId] = st = new PracticeStreak();
+                if (!_rt.State.PracticeStreaks.TryGetValue(child.ChildId, out var st)) _rt.State.PracticeStreaks[child.ChildId] = st = new PaCo.Shared.Exercises.PracticeStreak();
                 streak = st.Passed(day);
             }
             var streakText = streak >= 2 ? "  🔥 " + L.In(child.Language, "{0} Tage in Folge geübt!", streak) : "";
@@ -1115,30 +1169,47 @@ internal sealed class Enforcer : BackgroundService
 
             var day = FamilyClock.Day(now, FamilyClock.Resolve(policy.TimeZoneId));
             var key = string.IsNullOrEmpty(child.UnlockKey) ? _rt.Device.UnlockKeyBytes : Convert.FromBase64String(child.UnlockKey);
-            if (!UnlockCodes.TryValidate(key, child.ChildId, day, code, out var decoded))
+            var usage = _rt.State.UsageFor(child.ChildId, day);
+            var r = CodeRedeemer.Redeem(key, child, usage, day, now, code);
+            var lang = child.Language;
+            if (r.Outcome == RedeemOutcome.Wrong)
             {
                 throttle.RegisterFailure(now);
                 _rt.State.AddEvent(DeviceEventKind.UnlockFailed, LocText.Of("Falscher Freischaltcode eingegeben"), child.ChildId);
                 _rt.SaveIfNeeded(force: true);
                 var left = UnlockThrottle.FreeAttempts - throttle.FailedAttempts;
-                return (false, left > 0 ? L.In(child.Language, "Der Code stimmt nicht. Noch {0} Versuch(e).", left) : L.In(child.Language, "Der Code stimmt nicht. Eingabe vorübergehend gesperrt."));
+                return (false, left > 0 ? L.In(lang, "Der Code stimmt nicht. Noch {0} Versuch(e).", left) : L.In(lang, "Der Code stimmt nicht. Eingabe vorübergehend gesperrt."));
             }
+            if (r.Outcome == RedeemOutcome.AlreadyUsed) return (false, L.In(lang, "Dieser Code wurde schon benutzt."));
+            if (r.Outcome == RedeemOutcome.NotAllowed) return (false, L.In(lang, "Dieses Thema kann nicht mit einem Code geöffnet werden."));
 
-            var usage = _rt.State.UsageFor(child.ChildId, day);
-            if (usage.Codes.Any(c => c.Nonce == decoded.Nonce))
-                return (false, L.In(child.Language, "Dieser Code wurde schon benutzt."));
-
-            usage.Codes.Add(new RedeemedCode { Nonce = decoded.Nonce, Minutes = decoded.Minutes, RedeemedUtc = now });
             throttle.RegisterSuccess();
-            _rt.State.AddEvent(DeviceEventKind.Unlocked, decoded.Minutes == 0
-                ? LocText.Of("Freischaltcode eingelöst: für den Rest des Tages")
-                : LocText.Of("Freischaltcode eingelöst: für {0} Minuten", decoded.Minutes), child.ChildId);
+            _rt.State.AddEvent(DeviceEventKind.Unlocked, CodeEvent(r), child.ChildId);
+            _rt.MarkDirty();
             _rt.SaveIfNeeded(force: true);
-            return (true, decoded.Minutes == 0
-                ? L.In(child.Language, "Freigeschaltet für den Rest des Tages!")
-                : L.In(child.Language, "Freigeschaltet für {0} Minuten!", decoded.Minutes));
+            return (true, CodeText(lang, r));
         }
     }
+
+    /// <summary>For the parents' log (translated on the website).</summary>
+    internal static LocText CodeEvent(Redeemed r) => r.Outcome switch
+    {
+        RedeemOutcome.Task => LocText.Of("Aufgabe erledigt (Code eingegeben): {0}", r.TaskTitle ?? ""),
+        RedeemOutcome.Topic when r.Minutes == 0 => LocText.Of("Thema mit Code geöffnet: {0} – für den Rest des Tages", r.Topic!.Name),
+        RedeemOutcome.Topic => LocText.Of("Thema mit Code geöffnet: {0} – für {1} Minuten", r.Topic!.Name, r.Minutes),
+        _ when r.Minutes == 0 => LocText.Of("Freischaltcode eingelöst: für den Rest des Tages"),
+        _ => LocText.Of("Freischaltcode eingelöst: für {0} Minuten", r.Minutes),
+    };
+
+    /// <summary>For the child.</summary>
+    internal static string CodeText(string lang, Redeemed r) => r.Outcome switch
+    {
+        RedeemOutcome.Task => L.In(lang, "Aufgabe erledigt – danke! Alles ist wieder frei."),
+        RedeemOutcome.Topic when r.Minutes == 0 => L.In(lang, "„{0}“ ist für den Rest des Tages offen.", SharedText.T(lang, r.Topic!.Name)),
+        RedeemOutcome.Topic => L.In(lang, "„{0}“ ist jetzt {1} Minuten lang offen.", SharedText.T(lang, r.Topic!.Name), r.Minutes),
+        _ when r.Minutes == 0 => L.In(lang, "Freigeschaltet für den Rest des Tages!"),
+        _ => L.In(lang, "Freigeschaltet für {0} Minuten!", r.Minutes),
+    };
 
     private void HandleRevoked(PolicyDocument policy)
     {
@@ -1161,6 +1232,8 @@ internal sealed class Enforcer : BackgroundService
         return eval.Reason switch
         {
             BlockReason.LockedByParent => (L.In(l, "Der PC ist gerade gesperrt"), L.In(l, "{0}, deine Eltern haben den PC gesperrt.", child.Name)),
+            BlockReason.TaskOpen => (L.In(l, "Aufgabe: {0}", child.Task?.Title ?? ""),
+                L.In(l, "{0}, erledige zuerst deine Aufgabe. Danach gib den Code der Aufgabe hier ein.", child.Name)),
             BlockReason.PracticeFirst => (L.In(l, "Erst üben, dann geht's los"), L.In(l, "{0}, löse zuerst eine Übung – danach beginnt deine PC-Zeit.", child.Name)),
             BlockReason.OutsideWindow => (L.In(l, "Jetzt ist keine PC-Zeit"),
                 rule.WindowStart is { } a && rule.WindowEnd is { } b
@@ -1176,6 +1249,7 @@ internal sealed class Enforcer : BackgroundService
         (BlockReason.LockedByParent, false) => LocText.Of("Von den Eltern gesperrt – Sperrbildschirm"),
         (BlockReason.LockedByParent, true) => LocText.Of("Von den Eltern gesperrt – abgemeldet."),
         (BlockReason.PracticeFirst, _) => LocText.Of("Erst Übungen lösen – Sperrbildschirm"),
+        (BlockReason.TaskOpen, _) => LocText.Of("Aufgabe offen – Sperrbildschirm"),
         (BlockReason.OutsideWindow, false) => LocText.Of("Außerhalb der PC-Zeit – Sperrbildschirm"),
         (BlockReason.OutsideWindow, true) => LocText.Of("Außerhalb der PC-Zeit – abgemeldet."),
         (_, false) => LocText.Of("Bildschirmzeit aufgebraucht – Sperrbildschirm"),

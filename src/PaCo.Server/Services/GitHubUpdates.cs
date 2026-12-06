@@ -11,7 +11,7 @@ namespace PaCo.Server.Services;
 /// "PaCo-Setup.exe" and "PaCo-Setup.exe.sha256" (both produced by the release workflow).
 /// Devices never talk to GitHub: they only install builds this server has verified and signed.
 /// </summary>
-public sealed class GitHubUpdates(IHttpClientFactory http, ClientPackage client, IOptions<ServerOptions> options, ILogger<GitHubUpdates> log)
+public sealed class GitHubUpdates(IHttpClientFactory http, ClientPackage client, PhoneApp phoneApp, IOptions<ServerOptions> options, ILogger<GitHubUpdates> log)
 {
     private const long MaxSize = 150 * 1024 * 1024;
 
@@ -40,8 +40,9 @@ public sealed class GitHubUpdates(IHttpClientFactory http, ClientPackage client,
         var tag = release.GetProperty("tag_name").GetString() ?? "";
         var version = tag.TrimStart('v', 'V');
         if (!Version.TryParse(version, out _)) return new(false, Ui.F("Release-Tag „{0}“ ist keine gültige Version.", tag));
+        var phoneNote = await FetchPhoneAppAsync(gh, release, version, ct);
         if (!UpdateManifest.IsNewer(version, client.Version))
-            return new(true, Ui.F("Kein Update nötig: Version {0} ist aktuell (neuestes Release: {1}).", client.Version, version), client.Version);
+            return new(true, phoneNote ?? Ui.F("Kein Update nötig: Version {0} ist aktuell (neuestes Release: {1}).", client.Version, version), client.Version);
 
         string? exeUrl = null, shaUrl = null, sigUrl = null;
         foreach (var a in release.GetProperty("assets").EnumerateArray())
@@ -95,7 +96,67 @@ public sealed class GitHubUpdates(IHttpClientFactory http, ClientPackage client,
             }
             File.Move(tmp, Path.Combine(client.UpdatesDir, $"PaCo-Setup-{version}.exe"), overwrite: true);
             log.LogInformation("Client-Update {Version} von GitHub geladen und geprüft ({Sha})", version, actual);
-            return new(true, Ui.F("Version {0} von GitHub geladen und geprüft. Sie kann jetzt an die Geräte verteilt werden.", version), version);
+            return new(true, Ui.F("Version {0} von GitHub geladen und geprüft. Sie kann jetzt an die Geräte verteilt werden.", version)
+                + (phoneNote is null ? "" : " " + phoneNote), version);
+        }
+        finally
+        {
+            if (File.Exists(tmp)) File.Delete(tmp);
+        }
+    }
+
+    /// <summary>
+    /// PaCo for the child's phone (PaCo-Kind.apk) from the same release – only with the offline signature (signed as
+    /// version "android-&lt;version&gt;"), because this server hands it to new phones in the setup QR code.
+    /// Null = nothing new; otherwise a short note for the result message.
+    /// </summary>
+    private async Task<string?> FetchPhoneAppAsync(HttpClient gh, JsonElement release, string version, CancellationToken ct)
+    {
+        if (phoneApp.Current is { } have && !UpdateManifest.IsNewer(version, have.Version)) return null;
+        string? apkUrl = null, sigUrl = null;
+        foreach (var a in release.GetProperty("assets").EnumerateArray())
+        {
+            var name = a.GetProperty("name").GetString();
+            if (name == "PaCo-Kind.apk") apkUrl = a.GetProperty("browser_download_url").GetString();
+            if (name == "PaCo-Kind.apk.sig") sigUrl = a.GetProperty("browser_download_url").GetString();
+        }
+        if (apkUrl is null || sigUrl is null) return null;
+        Directory.CreateDirectory(phoneApp.UpdatesDir);
+        var tmp = Path.Combine(phoneApp.UpdatesDir, $"download-{Guid.NewGuid():N}.tmp");
+        try
+        {
+            using (var resp = await gh.GetAsync(apkUrl, HttpCompletionOption.ResponseHeadersRead, ct))
+            {
+                resp.EnsureSuccessStatusCode();
+                if (resp.Content.Headers.ContentLength > MaxSize) return Ui.T("Handy-App: Datei ist zu groß.");
+                await using var src = await resp.Content.ReadAsStreamAsync(ct);
+                await using var dst = File.Create(tmp);
+                var buffer = new byte[81920];
+                long total = 0;
+                int n;
+                while ((n = await src.ReadAsync(buffer, ct)) > 0)
+                {
+                    total += n;
+                    if (total > MaxSize) return Ui.T("Handy-App: Datei ist zu groß.");
+                    await dst.WriteAsync(buffer.AsMemory(0, n), ct);
+                }
+            }
+            string actual;
+            await using (var fs = File.OpenRead(tmp)) actual = Convert.ToHexStringLower(await SHA256.HashDataAsync(fs, ct));
+            var signature = await gh.GetStringAsync(sigUrl, ct);
+            var publicKey = string.IsNullOrWhiteSpace(options.Value.ReleasePublicKey) ? ServerOptions.BuiltInReleasePublicKey : options.Value.ReleasePublicKey;
+            if (!ReleaseSignature.Verify(publicKey, "android-" + version, actual, signature))
+            {
+                log.LogError("Handy-App {Version}: Signatur ungültig – verworfen", version);
+                return Ui.T("Handy-App: Signatur ungültig – verworfen.");
+            }
+            File.Move(tmp, Path.Combine(phoneApp.UpdatesDir, $"PaCo-Kind-{version}.apk"), overwrite: true);
+            log.LogInformation("Handy-App {Version} von GitHub geladen und geprüft ({Sha})", version, actual);
+            return Ui.F("Handy-App {0} geladen und geprüft.", version);
+        }
+        catch (HttpRequestException ex)
+        {
+            return Ui.F("Handy-App nicht geladen: {0}", ex.Message);
         }
         finally
         {

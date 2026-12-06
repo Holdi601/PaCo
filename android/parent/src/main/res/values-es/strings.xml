@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Padres</string>
+    <string name="pair_title">Conectar con vuestro servidor PaCo</string>
+    <string name="pair_hint">Abra la página «Notificaciones del teléfono» en el sitio web de PaCo, pulse «Conectar teléfono» y escanee el código QR con la cámara; o bien introduzca aquí la dirección del servidor y el código.</string>
+    <string name="server_url">Dirección del servidor (https://…)</string>
+    <string name="pair_code">Código (p. ej., K7QX-M2PA)</string>
+    <string name="pin_new">Nueva PIN de la aplicación (mínimo 6 dígitos)</string>
+    <string name="pin_repeat">Repetir PIN de la aplicación</string>
+    <string name="pin_explain">El PIN de la aplicación protege a PaCo incluso frente a quien conozca el código de desbloqueo del teléfono. Por favor, no utilice el PIN del móvil.</string>
+    <string name="connect">Conectar</string>
+    <string name="connecting">Conectando…</string>
+    <string name="pin_too_short">El PIN debe tener al menos 6 dígitos.</string>
+    <string name="pin_mismatch">Los dos PIN no coinciden.</string>
+    <string name="pin_trivial">Esta PIN es demasiado fácil de adivinar (p. ej., 123456 o 111111).</string>
+    <string name="pair_failed">Error al conectar: %1$s</string>
+    <string name="pair_code_invalid">El código es incorrecto, ya se ha utilizado o ha caducado. Por favor, genere uno nuevo en el sitio web.</string>
+    <string name="locked_title">PaCo está bloqueado</string>
+    <string name="enter_pin">PIN de la aplicación</string>
+    <string name="unlock">Desbloquear</string>
+    <string name="use_fingerprint">Con huella dactilar / rostro</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN incorrecta. Aún quedan %1$d intentos antes de que la aplicación se restablezca.</item>
+        <item quantity="one">PIN incorrecta. Queda %1$d intento; después, la aplicación se restablecerá.</item>
+        <item quantity="many">PIN incorrecta. Aún quedan %1$d intentos antes de que la aplicación se restablezca.</item>
+    </plurals>
+    <string name="wait_seconds">Demasiados intentos fallidos: espere %1$d segundos.</string>
+    <string name="wiped">La aplicación se ha restablecido tras demasiados PIN incorrectos. Vuelva a conectarla a través del sitio web de PaCo.</string>
+    <string name="biometric_title">Desbloquear PaCo</string>
+    <string name="biometric_cancel">Usar PIN de la aplicación</string>
+    <string name="biometric_changed">Se ha añadido una huella dactilar o un rostro en este teléfono. Por seguridad, introduzca la PIN de la aplicación.</string>
+    <string name="biometric_offer">¿Desbloquear también con huella dactilar o reconocimiento facial? (Solo biometría segura, nunca el PIN del teléfono.)</string>
+    <string name="yes">Sí</string>
+    <string name="no">No</string>
+    <string name="channel_alarm">Alarma</string>
+    <string name="channel_info">Información</string>
+    <string name="channel_service">Conexión</string>
+    <string name="service_text">Conectado con %1$s: las alarmas llegan al instante.</string>
+    <string name="service_offline">No hay conexión con el servidor: inténtelo de nuevo.</string>
+    <string name="public_alarm">PaCo: nueva alarma</string>
+    <string name="removed">Este teléfono móvil se ha eliminado del sitio web de PaCo. Vuelva a conectarlo para recibir alarmas.</string>
+    <string name="battery_hint">Para que las alarmas lleguen siempre, permite que PaCo se ejecute en segundo plano sin restricciones de batería.</string>
+    <string name="open_settings">Abrir ajustes</string>
+</resources>

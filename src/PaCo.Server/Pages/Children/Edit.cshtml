@@ -11,6 +11,12 @@
         </div>
     </div>
     <div class="d-flex gap-2">
+        @if (Model.PhoneAppsPending is { } pendingApps)
+        {
+            <a asp-page="./PhoneApps" asp-route-id="@Model.Id" class="btn btn-sm @(pendingApps > 0 ? "btn-warning" : "btn-outline-secondary")">
+                <span class="ico ico-phone" aria-hidden="true"></span>@T("Handy-Apps")@if (pendingApps > 0) { <span class="badge text-bg-light ms-1">@F("{0} neu", pendingApps)</span> }
+            </a>
+        }
         <a asp-page="./Stats" asp-route-id="@Model.Id" class="btn btn-outline-secondary btn-sm"><span class="ico ico-chart" aria-hidden="true"></span>@T("Statistik")</a>
         <a asp-page="/Dashboard" class="btn btn-outline-secondary btn-sm"><span class="ico ico-back" aria-hidden="true"></span>@T("Übersicht")</a>
     </div>
@@ -22,7 +28,7 @@
     <section class="card mb-3" aria-labelledby="sec-week">
         <div class="card-header" id="sec-week"><span class="head-ico" aria-hidden="true"><span class="ico ico-calendar" aria-hidden="true"></span></span>@T("Bildschirmzeit pro Tag")</div>
         <div class="card-body">
-            <p class="small text-muted">@T("Pro Tag: wie viele Minuten insgesamt (60 = 1 Stunde, 120 = 2 Stunden) und in welchem Zeitraum der PC benutzt werden darf. Zusatzzeit von der Übersicht oder per Freischaltcode gilt auch außerhalb des Zeitraums.")</p>
+            <p class="small text-muted">@T("Für jeden Tag: wie viele Minuten insgesamt (60 = 1 Stunde, 120 = 2 Stunden) und von wann bis wann dein Kind an den PC oder das Handy darf. Extra-Zeit, die du gibst (Übersicht oder Freischaltcode), gilt auch außerhalb dieser Uhrzeiten.")</p>
             <div class="table-days">
                 <div class="row g-2 d-none d-md-flex small text-muted fw-semibold pb-1" aria-hidden="true">
                     <div class="col-md-2">@T("Tag")</div>
@@ -86,7 +92,7 @@
             {
                 <fieldset class="mt-3">
                     <legend class="form-label fw-semibold fs-6">@T("Auf welchen PCs gilt das Zeitlimit?")</legend>
-                    <p class="form-text mt-0">@T("Ausgeschaltet = keine Zeitbegrenzung und keine erlaubten Uhrzeiten auf diesem PC (z. B. Schul-Laptop). Programm- und Webseiten-Sperren und Alarme gelten dort trotzdem.")</p>
+                    <p class="form-text mt-0">@T("Schalter aus = auf diesem PC gibt es kein Zeitlimit und keine festen Uhrzeiten (gut für einen Schul-Laptop). Gesperrte Programme, gesperrte Webseiten und Alarme gelten dort trotzdem.")</p>
                     @foreach (var (devId, devName) in Model.ChildDevices)
                     {
                         <div class="form-check form-switch mb-2">
@@ -114,6 +120,11 @@
                 </div>
             </fieldset>
             <div class="form-check form-switch mb-1">
+                <input asp-for="LockAlarm" class="form-check-input" role="switch" aria-describedby="alarm-help" />
+                <label asp-for="LockAlarm" class="form-check-label">@T("Alarm: lauter Ton, wenn das gesperrte Gerät an bleibt und benutzt wird")</label>
+            </div>
+            <div class="form-text mb-3" id="alarm-help">@F("Wird ein gesperrtes Gerät weiter benutzt, spielt PaCo nach {0} Sekunden einen lauten, unangenehmen Ton. Er hört auf, sobald es wieder Zeit gibt (Freischaltcode, Übung, Extra-Zeit) oder das Gerät aus bzw. sein Bildschirm gesperrt ist. Nie während eines Telefonats. Für Aufgaben wählst du den Alarm beim Stellen der Aufgabe.", AlarmSound.GraceSeconds)</div>
+            <div class="form-check form-switch mb-1">
                 <input asp-for="LearningAfterExpiry" class="form-check-input" role="switch" />
                 <label asp-for="LearningAfterExpiry" class="form-check-label">@T("Lernmodus: Lern-Apps, Lern-Websites und Hilfsmittel bleiben nutzbar, wenn die Zeit aufgebraucht ist")</label>
             </div>
@@ -130,12 +141,12 @@
                     </div>
                 </div>
                 <span asp-validation-for="LearningMinutesPerDay" class="text-danger small col-12"></span>
-                <div class="form-text col-12 mt-0" id="learn-min-help">@T("Leer = unbegrenzt. Lern-Apps und Lern-Websites zählen bis zu dieser Zeit nicht als PC-Zeit, danach ganz normal; der Lernmodus nach Ablauf endet, wenn sie verbraucht ist. Gilt für alle PCs zusammen.")</div>
+                <div class="form-text col-12 mt-0" id="learn-min-help">@T("Bis zu so vielen Minuten pro Tag zählen Lern-Apps und Lern-Webseiten nicht zur Bildschirmzeit. Danach zählen sie ganz normal, und der Lernmodus endet. Gilt für alle PCs zusammen. Leer lassen = keine Grenze.")</div>
             </div>
-            <div class="form-text mb-3">@T("Was dazu gehört, legst du unten unter „Zeitlimits für Apps und Webseiten“ in Gruppen der Art „Lernzeit“ fest – z. B. den Taschenrechner, eine Lern-Website oder einzelne Seiten und Videos. Auf dem Sperrbildschirm erscheint dann der Knopf „Lernen“; alles andere wird geschlossen. Gesperrt von den Eltern heißt immer: ganz gesperrt.")</div>
+            <div class="form-text mb-3">@T("Welche Apps und Webseiten zum Lernen zählen, legst du weiter unten fest: bei „Zeitlimits für Apps und Webseiten“ eine Gruppe der Art „Lernzeit“ anlegen – z. B. mit dem Taschenrechner, einer Lern-Webseite oder einzelnen Videos. Auf dem Sperrbildschirm erscheint dann der Knopf „Lernen“, alles andere bleibt zu. Sperrst du dein Kind selbst, ist alles gesperrt – auch das Lernen.")</div>
             <div class="form-check form-switch">
                 <input asp-for="Paused" class="form-check-input" role="switch" />
-                <label asp-for="Paused" class="form-check-label">@T("Überwachung pausieren (z. B. in den Ferien) – nichts wird gesperrt, die Nutzung wird weiter erfasst")</label>
+                <label asp-for="Paused" class="form-check-label">@T("Pause (z. B. in den Ferien) – nichts wird gesperrt, PaCo zählt nur weiter mit")</label>
             </div>
         </div>
     </section>
@@ -150,7 +161,7 @@
             }
             else
             {
-                <p class="form-text mt-0">@T("Ist die Zeit aufgebraucht, kann das Kind auf dem Sperrbildschirm eine Übung lösen. Jede Übung ist neu erzeugt. Hat es genug richtig (siehe „Geschafft ab“), bekommt es die eingestellten Minuten dazu. Keine Auswahl = keine Übungen.")</p>
+                <p class="form-text mt-0">@T("Ist die Zeit aufgebraucht, kann das Kind eine Übung lösen – am PC auf dem Sperrbildschirm, am Handy in der App „PaCo“. Jede Übung ist neu erzeugt. Hat es genug richtig (siehe „Geschafft ab“), bekommt es die eingestellten Minuten dazu. Keine Auswahl = keine Übungen.")</p>
                 <fieldset class="mb-3">
                     <legend class="form-label">@T("Themen")</legend>
                     @foreach (var subject in Model.PracticeCurriculum.Subjects)
@@ -192,7 +203,7 @@
                         <input asp-for="PracticePass" class="form-control" type="number" min="50" max="100" step="5" inputmode="numeric" />
                     </div>
                     <div class="col-6 col-md-3">
-                        <label asp-for="PracticeFirst" class="form-label">@T("Erst üben: Übungen vor der PC-Zeit (0 = aus)")</label>
+                        <label asp-for="PracticeFirst" class="form-label">@T("Erst üben: so viele Übungen vor der Bildschirmzeit (0 = aus)")</label>
                         <input asp-for="PracticeFirst" class="form-control" type="number" min="0" max="20" inputmode="numeric" />
                     </div>
                     <div class="col-12 col-md-3">
@@ -202,7 +213,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="form-text">@T("Stufe 1–2: Hauptsachen, 3–4: einzelne Angaben, 5–6: wer hat was getan, wo genau, warum, 7–8: Nebensachen und Verwechslungen, 9–10: Antworten selbst schreiben. Passt sich an: ab 80 % richtig eine Stufe höher, unter 50 % eine niedriger – die eingestellte Stufe ist der Start.")</div>
+                <div class="form-text">@T("Schwierigkeit: 1 = ganz leicht, 10 = sehr schwer. Ist „Schwierigkeit passt sich an“ eingeschaltet, wird es nach einer guten Übung (ab 80 % richtig) eine Stufe schwerer und nach einer schwachen (unter 50 %) eine Stufe leichter – die Zahl oben ist nur der Start.")</div>
             }
         </div>
     </section>
@@ -210,10 +221,10 @@
     <section class="card mb-3" aria-labelledby="sec-web">
         <div class="card-header" id="sec-web"><span class="head-ico" aria-hidden="true"><span class="ico ico-globe" aria-hidden="true"></span></span>@T("Internet")</div>
         <div class="card-body">
-            <p class="small text-muted">@T("Gilt für Microsoft Edge, Google Chrome und Firefox im Windows-Konto des Kindes.")</p>
+            <p class="small text-muted">@T("Gilt am PC für Microsoft Edge, Google Chrome und Firefox im Windows-Konto des Kindes – und auf dem Handy für alle Apps.")</p>
             <div class="form-check form-switch">
                 <input asp-for="ForceSafeSearch" class="form-check-input" role="switch" />
-                <label asp-for="ForceSafeSearch" class="form-check-label">@T("SafeSearch bei Google und Bing erzwingen (filtert Erwachsenen-Inhalte in Suchergebnissen)")</label>
+                <label asp-for="ForceSafeSearch" class="form-check-label">@T("SafeSearch bei Google und Bing immer an (keine Erwachsenen-Inhalte in den Suchergebnissen)")</label>
             </div>
             <div class="form-check form-switch">
                 <input asp-for="YouTubeRestricted" class="form-check-input" role="switch" />
@@ -221,11 +232,11 @@
             </div>
             <div class="form-check form-switch">
                 <input asp-for="BlockPrivateBrowsing" class="form-check-input" role="switch" />
-                <label asp-for="BlockPrivateBrowsing" class="form-check-label">@T("Privates Surfen (InPrivate/Inkognito) und Gastmodus sperren")</label>
+                <label asp-for="BlockPrivateBrowsing" class="form-check-label">@T("Privates Surfen (Inkognito, InPrivate) und Gastmodus sperren – dabei merkt sich der Browser nichts")</label>
             </div>
             <div class="form-check form-switch mb-2">
                 <input asp-for="BlockDevTools" class="form-check-input" role="switch" />
-                <label asp-for="BlockDevTools" class="form-check-label">@T("Entwicklertools im Browser (F12) sperren – damit lassen sich Sperren umgehen")</label>
+                <label asp-for="BlockDevTools" class="form-check-label">@T("Entwickler-Werkzeuge im Browser sperren (öffnen sich mit der Taste F12 – damit kann man Sperren umgehen)")</label>
             </div>
             <div class="form-check form-switch mb-3">
                 <input asp-for="BlockOtherBrowsers" class="form-check-input" role="switch" />
@@ -238,23 +249,23 @@
                     <option value="@AiChatbotMode.Allow">@T("Erlaubt – nicht berichten")</option>
                     <option value="@AiChatbotMode.Block">@T("Gesperrt (Websites, Apps und Copilot in Edge)")</option>
                 </select>
-                <div class="form-text">@T("KI-Chatbots können beim Lernen helfen, aber auch Inhaltsfilter umgehen und Hausaufgaben erledigen. Die Übungen auf dem Sperrbildschirm sind sicher: Solange er angezeigt wird, lässt sich am PC nichts anderes bedienen.")</div>
+                <div class="form-text">@T("KI-Chatbots sind Programme, die wie ein Mensch schreiben und antworten. Sie können beim Lernen helfen – aber auch ganze Hausaufgaben erledigen oder Dinge zeigen, die sonst gesperrt sind. Die Übungen von PaCo sind sicher: Währenddessen ist alles andere gesperrt.")</div>
             </div>
 
             <fieldset class="mb-3">
-                <legend class="form-label fs-6 mb-1">@T("Ganze Gruppen sperren")</legend>
-                <div class="small text-muted mb-1">@T("Ankreuzen und speichern – die Webseiten erscheinen danach in der Liste darunter.")</div>
+                <legend class="form-label fs-6 mb-1">@T("Ganze Themen sperren")</legend>
+                <input type="hidden" name="TopicsForm" value="true" />
+                <div class="small text-muted mb-1">@T("Ein gesperrtes Thema kannst du für eine Weile öffnen: auf der Übersicht einen Themen-Code erstellen und deinem Kind geben – z. B. als Belohnung. Auf dem Handy hält PaCo auch die passenden Apps an.")</div>
                 <div class="d-flex flex-wrap column-gap-3">
-                    @{ var presetNo = 0; }
-                    @foreach (var p in PaCo.Server.Pages.Children.EditModel.SitePresets.Keys)
+                    @foreach (var t in WebTopics.All)
                     {
-                        presetNo++;
                         <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="AddPresets" value="@p" id="preset-@presetNo" />
-                            <label class="form-check-label" for="preset-@presetNo">@T(p)</label>
+                            <input class="form-check-input" type="checkbox" name="Topics" value="@t.Id" id="topic-@t.Id" checked="@Model.Topics.Contains(t.Id)" />
+                            <label class="form-check-label" for="topic-@t.Id">@S(t.Name)</label>
                         </div>
                     }
                 </div>
+                <div class="form-text">@T("„Pornografie und Erwachseneninhalte“ sperrt fast alle solchen Seiten – mit einem Familien-Filter, der sie gar nicht erst findet. Das gilt im Browser am PC und auf dem ganzen Handy. Erwachseneninhalte und Glücksspiel lassen sich nur bei volljährigen Personen mit einem Code öffnen.")</div>
             </fieldset>
 
             <label asp-for="BlockedSites" class="form-label">@T("Gesperrte Webseiten")</label>
@@ -268,16 +279,16 @@
         <div class="card-body">
             <fieldset class="mb-4">
                 <legend class="form-label fw-semibold fs-6">@T("Windows-Werkzeuge")</legend>
-                <p class="form-text mt-0">@T("Eingeschaltet = gesperrt. Gesperrte Werkzeuge kann dein Kind nicht öffnen – Windows zeigt dann einen Hinweis. Zum Erlauben einfach ausschalten und speichern.")</p>
+                <p class="form-text mt-0">@T("Das sind Windows-Programme für Fachleute. Mit ihnen könnte ein Kind PaCo umgehen. Schalter an = gesperrt: Dein Kind kann sie nicht öffnen. Zum Erlauben den Schalter ausschalten und speichern.")</p>
                 <input type="hidden" name="ToolsForm" value="true" />
                 @{
                     var toolLabels = new (string Id, string Label)[]
                     {
-                        ("powershell", T("PowerShell")),
-                        ("cmd", T("Eingabeaufforderung (cmd)")),
-                        ("regedit", T("Registry-Editor")),
-                        ("scripts", T("Skript-Programme (VBScript, JScript, HTA) – werden oft von Schadsoftware genutzt")),
-                        ("winget", T("Paketverwaltung winget (installiert Programme)")),
+                        ("powershell", T("PowerShell (Befehle für Fachleute)")),
+                        ("cmd", T("Eingabeaufforderung „cmd“ (Befehle für Fachleute)")),
+                        ("regedit", T("Registry-Editor (ändert tiefe Windows-Einstellungen)")),
+                        ("scripts", T("Kleine Befehls-Dateien (VBScript, JScript, HTA) – werden oft von Viren benutzt")),
+                        ("winget", T("winget (installiert Programme ohne den Store)")),
                     };
                 }
                 @foreach (var (toolId, toolLabel) in toolLabels)
@@ -302,7 +313,7 @@
                 }
                 else
                 {
-                    <p class="form-text mt-0">@T("Programme der letzten 30 Tage. Eingeschaltet = gesperrt.")</p>
+                    <p class="form-text mt-0">@T("Programme, die dein Kind in den letzten 30 Tagen benutzt hat. Schalter an = gesperrt.")</p>
                     @foreach (var (process, appName) in Model.KnownApps)
                     {
                         <div class="form-check form-switch mb-2">
@@ -322,8 +333,8 @@
     <section class="card mb-3" aria-labelledby="sec-groups">
         <div class="card-header" id="sec-groups"><span class="head-ico" aria-hidden="true"><span class="ico ico-clock" aria-hidden="true"></span></span>@T("Zeitlimits für Apps und Webseiten")</div>
         <div class="card-body">
-            <p class="form-text mt-0">@T("Eigene Limits für einzelne Programme, Webseiten oder ganze Kategorien – kürzer als die Tageszeit. Gezählt wird nur, solange die App oder Webseite im Vordergrund ist. Ist die Zeit um, werden die Programme geschlossen und die Webseiten bis Mitternacht gesperrt.")</p>
-            <p class="form-text">@T("Lernzeit: Solange eine Lern-App oder Lern-Webseite im Vordergrund ist, wird keine PC-Zeit verbraucht.") @T("Lern-Apps zählen nur mit ihrer echten Programmbeschreibung (aus der Installation oder der Nutzung) – so wird ein umbenanntes Spiel nicht zur Lern-App.")</p>
+            <p class="form-text mt-0">@T("Hier gibst du einzelnen Programmen, Webseiten oder ganzen Bereichen (z. B. Spiele) eine eigene, kürzere Zeit pro Tag. Gezählt wird nur, solange dein Kind sie gerade benutzt. Ist die Zeit um, schließt PaCo die Programme und sperrt die Webseiten bis Mitternacht.")</p>
+            <p class="form-text">@T("Lernzeit: Solange dein Kind gerade eine Lern-App oder Lern-Webseite benutzt, wird keine Bildschirmzeit verbraucht.") @T("PaCo erkennt eine Lern-App an ihrem echten Programmnamen, nicht am Dateinamen. So wird ein Spiel nicht zur Lern-App, nur weil jemand es umbenennt.")</p>
             <input type="hidden" name="GroupsForm" value="true" />
             @for (var gi = 0; gi < Model.Groups.Count; gi++)
             {
@@ -340,7 +351,7 @@
                             <label class="form-label small" for="g-kind-@gi">@T("Art")</label>
                             <select class="form-select" id="g-kind-@gi" name="Groups[@gi].Kind">
                                 <option value="Limit" selected="@(Model.Groups[gi].Kind == TimeGroupKind.Limit)">@T("Eigenes Tageslimit")</option>
-                                <option value="Free" selected="@(Model.Groups[gi].Kind == TimeGroupKind.Free)">@T("Lernzeit – zählt nicht als PC-Zeit")</option>
+                                <option value="Free" selected="@(Model.Groups[gi].Kind == TimeGroupKind.Free)">@T("Lernzeit – zählt nicht als Bildschirmzeit")</option>
                             </select>
                         </div>
                         <div class="col-6 col-md-3">
@@ -355,7 +366,7 @@
                             <textarea class="form-control font-monospace" id="g-apps-@gi" name="Groups[@gi].Apps" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false">@Model.Groups[gi].Apps</textarea>
                             @if (Model.InstalledApps.Count > 0)
                             {
-                                <label class="form-label small mt-2 mb-1" for="g-add-@gi">@T("Installierte Programme hinzufügen (mehrere mit Strg/Cmd)")</label>
+                                <label class="form-label small mt-2 mb-1" for="g-add-@gi">@T("Installierte Programme hinzufügen (mehrere: Strg-Taste gedrückt halten und anklicken)")</label>
                                 <select class="form-select form-select-sm" id="g-add-@gi" name="Groups[@gi].AddApps" multiple size="5">
                                     @foreach (var app in Model.InstalledApps)
                                     {
@@ -392,17 +403,29 @@
         </div>
     </section>
 
+    <section class="card mb-3" aria-labelledby="sec-emergency">
+        <div class="card-header" id="sec-emergency"><span class="head-ico" aria-hidden="true"><span class="ico ico-phone" aria-hidden="true"></span></span>@T("Im Notfall immer erreichbar (Handy)")</div>
+        <div class="card-body">
+            <p class="small text-muted">@T("Diese Personen kann das Kind auf dem Handy immer anrufen und ihnen SMS schreiben – auch wenn die Zeit um ist oder das Handy gesperrt wurde. Notrufnummern wie 112 und 110 funktionieren immer, auch ohne Eintrag.")</p>
+            <label asp-for="EmergencyContacts" class="form-label">@T("Notfallkontakte")</label>
+            <textarea asp-for="EmergencyContacts" class="form-control" rows="4" placeholder="@T("Mama: 0170 1234567")" autocomplete="off" spellcheck="false" aria-describedby="emergency-help"></textarea>
+            <div id="emergency-help" class="form-text">@T("Eine Person pro Zeile: Name, Doppelpunkt, Telefonnummer. Zum Beispiel Eltern, Großeltern, Paten, Nachbarn.")</div>
+            <span asp-validation-for="EmergencyContacts" class="text-danger small"></span>
+        </div>
+    </section>
+
     <section class="card mb-3" aria-labelledby="sec-alerts">
         <div class="card-header" id="sec-alerts"><span class="head-ico" aria-hidden="true"><span class="ico ico-bell" aria-hidden="true"></span></span>@T("Alarme bei bedenklichen Stichwörtern")</div>
         <div class="card-body">
-            <p class="small text-muted">@Html.Raw(F("PaCo prüft auf dem PC <strong>lokal</strong>, ob bestimmte Wörter auftauchen, und meldet nur den Treffer mit kurzem Ausschnitt – sofort aufs Handy, wenn <a href=\"{0}\">Handy-Benachrichtigungen</a> eingerichtet sind.", Url.Page("/Notifications")))</p>
+            <p class="small text-muted">@Html.Raw(F("PaCo prüft auf dem PC und dem Handy des Kindes <strong>direkt auf dem Gerät</strong>, ob bestimmte Wörter auftauchen. Du bekommst nur den Treffer mit einem kurzen Ausschnitt – nie den ganzen Chat. Sofort auf dein Handy, wenn <a href=\"{0}\">Handy-Benachrichtigungen</a> eingerichtet sind.", Url.Page("/Notifications")))</p>
             <div class="form-check form-switch">
                 <input asp-for="AlertsEnabled" class="form-check-input" role="switch" />
                 <label asp-for="AlertsEnabled" class="form-check-label">@T("Alarme einschalten")</label>
             </div>
             <div class="form-check form-switch">
                 <input asp-for="ScanWindowText" class="form-check-input" role="switch" />
-                <label asp-for="ScanWindowText" class="form-check-label">@T("Auch sichtbaren Text im aktiven Fenster prüfen (Chats, Webseiten) – sonst nur Fenstertitel und Suchen")</label>
+                <label asp-for="ScanWindowText" class="form-check-label">@T("Auch den Text auf dem Bildschirm prüfen (Chats, Webseiten) – sonst nur Suchen und Fenster-Überschriften")</label>
+                <div class="form-text">@T("Am Handy heißt das: PaCo liest auch, was auf dem Bildschirm steht und was das Kind tippt. Chat-Nachrichten, die als Benachrichtigung ankommen, prüft PaCo auch ohne diesen Schalter.") <a href="@(Url.Page("/Devices/Index", new { help = "phone" }))#phone-help">@T("Am Handy muss das einmal erlaubt werden – so geht’s")</a></div>
             </div>
             <div class="form-check form-switch mb-3">
                 <input asp-for="ShowHelpToChild" class="form-check-input" role="switch" />
@@ -424,7 +447,7 @@
             </fieldset>
             <label asp-for="CustomKeywords" class="form-label">@T("Eigene Stichwörter")</label>
             <textarea asp-for="CustomKeywords" class="form-control font-monospace" rows="3" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="kw-help"></textarea>
-            <div id="kw-help" class="form-text">@Html.Raw(F("Eins pro Zeile. Ein {0} am Ende findet auch Wortanfänge, z. B. {1}.", "<code>*</code>", "<code>casino*</code>"))</div>
+            <div id="kw-help" class="form-text">@Html.Raw(F("Ein Wort pro Zeile. Mit {0} am Ende zählt jedes Wort, das so anfängt, z. B. {1}.", "<code>*</code>", "<code>casino*</code>"))</div>
         </div>
     </section>
 
@@ -437,31 +460,36 @@
                 <span asp-validation-for="Name" class="text-danger small"></span>
             </div>
             <div class="mb-3">
-                <label asp-for="ChildLanguage" class="form-label">@T("Sprache am PC des Kindes")</label>
+                <label asp-for="ChildLanguage" class="form-label">@T("Sprache des Kindes (PC und Handy)")</label>
                 <select asp-for="ChildLanguage" class="form-select" aria-describedby="lang-help">
                     @foreach (var l in PaCo.Server.Pages.Children.EditModel.LanguageOptions)
                     {
                         <option value="@l.Code" lang="@l.Code">@l.NativeName</option>
                     }
                 </select>
-                <div id="lang-help" class="form-text">@T("Sperrbildschirm und Hinweise auf dem PC des Kindes erscheinen in dieser Sprache. Zusätzlich werden die Alarm-Stichwörter dieser Sprache geprüft.")</div>
+                <div id="lang-help" class="form-text">@T("In dieser Sprache sieht dein Kind PaCo auf dem PC und dem Handy (Sperrbildschirm, Hinweise, Übungen). Außerdem achtet PaCo auf die Alarm-Stichwörter dieser Sprache.")</div>
                 <span asp-validation-for="ChildLanguage" class="text-danger small"></span>
             </div>
             <div class="form-check form-switch">
                 <input asp-for="NotifyChildOnScreenshot" class="form-check-input" role="switch" />
                 <label asp-for="NotifyChildOnScreenshot" class="form-check-label">@T("Kind kurz informieren, wenn ein Bildschirmfoto gemacht wird (empfohlen – Vertrauen)")</label>
             </div>
+            <div class="form-check form-switch">
+                <input asp-for="IsAdult" class="form-check-input" role="switch" aria-describedby="adult-help" />
+                <label asp-for="IsAdult" class="form-check-label">@T("Diese Person ist volljährig")</label>
+            </div>
+            <div id="adult-help" class="form-text">@T("Z. B. Erwachsene, die PaCo mit einer Vertrauensperson oder in einer Therapie nutzen. Nur dann lassen sich Erwachseneninhalte und Glücksspiel mit einem Themen-Code öffnen.")</div>
         </div>
     </section>
 
     <div class="sticky-actions d-flex flex-wrap align-items-center gap-2">
         <button type="submit" class="btn btn-primary btn-lg"><span class="ico ico-check" aria-hidden="true"></span>@T("Speichern")</button>
         <a asp-page="/Dashboard" class="btn btn-link">@T("Abbrechen")</a>
-        <span class="small text-muted d-none d-sm-inline">@T("Online-PCs übernehmen die Regeln innerhalb von 30 Sekunden.")</span>
+        <span class="small text-muted d-none d-sm-inline">@T("Geräte mit Internet übernehmen die Regeln innerhalb von 30 Sekunden.")</span>
     </div>
 </form>
 
 <form method="post" asp-page-handler="Delete" asp-route-id="@Model.Id" class="mt-5 pt-3 border-top">
-    <div class="small text-muted mb-2">@T("Kind wird nicht mehr gebraucht? Dabei werden Statistik und Regeln gelöscht, und zugeordnete Windows-Konten werden nicht mehr überwacht.")</div>
+    <div class="small text-muted mb-2">@T("Soll PaCo dieses Kind nicht mehr betreuen? Beim Löschen gehen seine Statistik und Regeln verloren, und seine Geräte werden nicht mehr überwacht.")</div>
     <button class="btn btn-sm btn-outline-danger" data-confirm="@F("{0} wirklich löschen? Statistik und Regeln gehen verloren.", Model.Name)"><span class="ico ico-trash" aria-hidden="true"></span>@T("Kind löschen")</button>
 </form>

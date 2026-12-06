@@ -29,7 +29,9 @@
                 break;
             case ScreenshotStatus.Done:
                 <div class="small text-muted mb-2">
-                    @F("Aufgenommen {0} · wird nach 7 Tagen automatisch gelöscht", TimeZoneInfo.ConvertTime(Model.Shot.CompletedUtc ?? Model.Shot.RequestedUtc, Model.Tz).ToString("G"))
+                    @(Model.KeepDays is { } keep
+                        ? F("Aufgenommen {0} · wird nach {1} automatisch gelöscht", TimeZoneInfo.ConvertTime(Model.Shot.CompletedUtc ?? Model.Shot.RequestedUtc, Model.Tz).ToString("G"), Format.Days(keep))
+                        : F("Aufgenommen {0}", TimeZoneInfo.ConvertTime(Model.Shot.CompletedUtc ?? Model.Shot.RequestedUtc, Model.Tz).ToString("G")))
                 </div>
                 <a asp-page-handler="Image" asp-route-id="@Model.Shot.Id" target="_blank" rel="noopener">
                     <img src="@Url.Page("./Screenshot", "Image", new { id = Model.Shot.Id })" alt="@F("Bildschirmfoto vom PC von {0}", Model.Child.Name)" class="img-fluid rounded border shot-img" />
@@ -68,7 +70,7 @@
 
 @if (Model.History.Count > 0)
 {
-    <h2 class="h6 stat-label">@T("Frühere Bildschirmfotos (7 Tage)")</h2>
+    <h2 class="h6 stat-label">@T("Frühere Bildschirmfotos")</h2>
     <div class="row g-2">
         @foreach (var h in Model.History)
         {

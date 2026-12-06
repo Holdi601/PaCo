@@ -57,6 +57,7 @@ public sealed class AlertsModel(PaCoDb db, ParentActions actions, TimeProvider c
     {
         "Fenstertitel" => Ui.T("Fenstertitel"),
         "Bildschirmtext" => Ui.T("Bildschirmtext"),
+        "Benachrichtigung" => Ui.T("Benachrichtigung"),
         _ => source,
     };
 }

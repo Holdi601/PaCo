@@ -26,6 +26,8 @@ internal sealed record IpcMessage
     public const string CloseTab = "closeTab";
     /// <summary>Learning mode on/off (Flag); while on, the agent reports the programs with visible windows.</summary>
     public const string LearningMode = "learningMode";
+    /// <summary>Lock alarm on/off (Flag): loud sound at full volume while the locked session stays in use.</summary>
+    public const string Alarm = "alarm";
     /// <summary>An exercise to solve on the lock screen (Text = JSON, without answers).</summary>
     public const string ShowExercise = "showExercise";
     /// <summary>Result of the checked exercise (Flag = minutes earned, Text = message).</summary>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Starši</string>
+    <string name="pair_title">Povežite se s svojim strežnikom PaCo</string>
+    <string name="pair_hint">Odprite stran „Obvestila telefona“ na spletni strani PaCo, pritisnite „Poveži telefon“ in s kamero skenirajte QR kodo – ali pa tukaj vnesite naslov strežnika in kodo.</string>
+    <string name="server_url">Naslov strežnika (https://…)</string>
+    <string name="pair_code">Koda (npr. K7QX-M2PA)</string>
+    <string name="pin_new">Nova PIN aplikacije (najmanj 6 števk)</string>
+    <string name="pin_repeat">Ponovite PIN aplikacije</string>
+    <string name="pin_explain">PIN aplikacije ščiti PaCo tudi pred osebo, ki pozna odklepno kodo telefona. Prosimo, ne uporabljajte PIN-a telefona.</string>
+    <string name="connect">Poveži</string>
+    <string name="connecting">Povezovanje …</string>
+    <string name="pin_too_short">PIN mora vsebovati vsaj 6 številk.</string>
+    <string name="pin_mismatch">Vneseni PIN-i se ne ujemajo.</string>
+    <string name="pin_trivial">Ta PIN je prelahko uganljiva (npr. 123456 ali 111111).</string>
+    <string name="pair_failed">Povezava ni uspela: %1$s</string>
+    <string name="pair_code_invalid">Koda je napačna, že uporabljena ali pa je potekla. Prosim, ustvarite novo kodo na spletnem mestu.</string>
+    <string name="locked_title">PaCo je blokiran</string>
+    <string name="enter_pin">PIN aplikacije</string>
+    <string name="unlock">Odkleni</string>
+    <string name="use_fingerprint">S prstnim odtisom / obrazom</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Napačna PIN koda. Še %1$d poskusov, nato se aplikacija ponastavi.</item>
+        <item quantity="two">Napačna PIN koda. Še %1$d poskusa, nato se aplikacija ponastavi.</item>
+        <item quantity="few">Napačna PIN koda. Še %1$d poskusi, nato se aplikacija ponastavi.</item>
+        <item quantity="one">Napačna PIN koda. Ostala je še %1$d poskus, nato se aplikacija ponastavi.</item>
+    </plurals>
+    <string name="wait_seconds">Preveč napačnih poskusov – prosimo, počakajte %1$d sekund.</string>
+    <string name="wiped">Aplikacija je bila ponastavljena zaradi prevelikega števila napačnih PIN-ov. Prosimo, da se znova povežete prek spletnega mesta PaCo.</string>
+    <string name="biometric_title">Odkleni PaCo</string>
+    <string name="biometric_cancel">Uporaba PIN za aplikacijo</string>
+    <string name="biometric_changed">Na tem telefonu je bil dodan prstni odtis ali obraz. Za varnost prosimo, da enkrat vnesete PIN aplikacije.</string>
+    <string name="biometric_offer">Ali odkleniti tudi s prstnim odtisom ali obrazom? (Samo varna biometrija, nikoli PIN telefona.)</string>
+    <string name="yes">Da</string>
+    <string name="no">Ne</string>
+    <string name="channel_alarm">Alarmi</string>
+    <string name="channel_info">Informacije</string>
+    <string name="channel_service">Povezava</string>
+    <string name="service_text">Povezano z %1$s – alarmi bodo prejeli takoj.</string>
+    <string name="service_offline">Ni povezave s strežnikom – poskusite znova.</string>
+    <string name="public_alarm">PaCo: nov alarm</string>
+    <string name="removed">Ta telefon je bil odstranjen s spletne strani PaCo. Za prejemanje opozoril se znova povežite.</string>
+    <string name="battery_hint">Da alarmi vedno prispeli, dovolite aplikaciji PaCo delovati v ozadju brez omejitev baterije.</string>
+    <string name="open_settings">Odpri nastavitve</string>
+</resources>

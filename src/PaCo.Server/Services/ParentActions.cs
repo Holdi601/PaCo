@@ -18,7 +18,10 @@ public sealed record DeviceView(
     ChildLiveStatus? Live,
     long UsedTodaySeconds,
     IReadOnlyList<string> WindowsUsers,
-    bool NoTimeLimit = false);
+    bool NoTimeLimit = false,
+    int? BatteryPercent = null,
+    bool BatteryCharging = false,
+    DateTimeOffset? BatteryUtc = null);
 
 public sealed record ChildStatus(
     Child Child,
@@ -85,7 +88,7 @@ public sealed class ParentActions(PaCoDb db, IFamilyContext family, TimeProvider
                     ? new DeviceView(d.Name, d.IsOnline(now), d.LastSeenUtc,
                         d.IsOnline(now) ? d.GetLive().FirstOrDefault(l => l.ChildId == c.Id) : null,
                         usage.Where(x => x.ChildId == c.Id && x.DeviceId == d.Id).Sum(x => x.TotalSeconds),
-                        g.Select(a => a.UserName).ToList(), !c.TimeLimitOn(d.Id))
+                        g.Select(a => a.UserName).ToList(), !c.TimeLimitOn(d.Id), d.BatteryPercent, d.BatteryCharging, d.BatteryUtc)
                     : null)
                 .Where(v => v is not null).Select(v => v!).OrderBy(v => v.Name).ToList();
             return new ChildStatus(c, policy.RuleFor(FamilyClock.ToLocal(now, tz).DayOfWeek), u, eval,
@@ -145,7 +148,7 @@ public sealed class ParentActions(PaCoDb db, IFamilyContext family, TimeProvider
         var fam = await GetFamilyAsync(ct);
         var (_, today, _) = await FamilyNowAsync(ct);
 
-        var used = (await db.UnlockCodes.Where(c => c.ChildId == child.Id && c.Day == today).Select(c => c.Nonce).ToListAsync(ct)).ToHashSet();
+        var used = (await db.UnlockCodes.Where(c => c.ChildId == child.Id && c.Day == today && c.Topic == null).Select(c => c.Nonce).ToListAsync(ct)).ToHashSet();
         if (used.Count > 900) throw new InvalidOperationException("Für heute wurden zu viele Codes erzeugt.");
         int nonce;
         do nonce = RandomNumberGenerator.GetInt32(0, UnlockCodes.MaxNonce + 1); while (used.Contains(nonce));
@@ -155,12 +158,69 @@ public sealed class ParentActions(PaCoDb db, IFamilyContext family, TimeProvider
         return UnlockCodes.Generate(UnlockCodes.ChildKey(fam.UnlockKey, child.Id), child.Id, today, minutes, nonce);
     }
 
+    /// <summary>
+    /// A task for the child: all of the child's devices stay locked until its code is typed in (one code, valid until
+    /// the task is done – it may be printed and hung up where the task is done). Replaces an open task.
+    /// </summary>
+    public async Task<OpenTask> CreateTaskAsync(Guid childId, string title, bool alarm, CancellationToken ct = default)
+    {
+        title = title.Trim();
+        if (title.Length is 0 or > 80) throw new ArgumentOutOfRangeException(nameof(title));
+        var child = await FindChildAsync(childId, ct) ?? throw new KeyNotFoundException();
+        var fam = await GetFamilyAsync(ct);
+        var id = Guid.NewGuid();
+        var code = SpecialCodes.GenerateTask(UnlockCodes.ChildKey(fam.UnlockKey, child.Id), child.Id, id, RandomNumberGenerator.GetInt32(0, 100_000));
+        var task = new OpenTask { Id = id, Title = title, Alarm = alarm, Code = code, CreatedUtc = clock.GetUtcNow() };
+        child.SetTask(task);
+        await db.SaveChangesAsync(ct);
+        return task;
+    }
+
+    /// <summary>The parents end the task themselves (e.g. done, or set by mistake).</summary>
+    public async Task EndTaskAsync(Guid childId, CancellationToken ct = default)
+    {
+        var child = await FindChildAsync(childId, ct) ?? throw new KeyNotFoundException();
+        child.SetTask(null);
+        await db.SaveChangesAsync(ct);
+    }
+
+    /// <summary>One-time code that opens a blocked topic today for the given minutes (0 = rest of the day).</summary>
+    public async Task<string> CreateTopicCodeAsync(Guid childId, string topicId, int minutes, ClaimsPrincipal user, CancellationToken ct = default)
+    {
+        if (!UnlockCodes.AllowedMinutes.Contains(minutes)) throw new ArgumentOutOfRangeException(nameof(minutes));
+        var topic = WebTopics.Find(topicId) ?? throw new ArgumentOutOfRangeException(nameof(topicId));
+        var child = await FindChildAsync(childId, ct) ?? throw new KeyNotFoundException();
+        if (!child.GetWeb().BlockedTopics.Contains(topic.Id)) throw new InvalidOperationException(Ui.T("Dieses Thema ist nicht gesperrt."));
+        // Adult content and gambling are never opened for minors – not even with a code.
+        if (topic.AdultsOnly && !child.IsAdult) throw new InvalidOperationException(Ui.T("Dieses Thema kann nur für volljährige Personen freigeschaltet werden."));
+        var fam = await GetFamilyAsync(ct);
+        var (_, today, _) = await FamilyNowAsync(ct);
+        // Stored as 1000 + topic × 100 + nonce, so topic codes never collide with time codes (0–999) in the unique index.
+        var offset = 1000 + topic.Number * 100;
+        var used = (await db.UnlockCodes.Where(c => c.ChildId == child.Id && c.Day == today && c.Topic == topic.Id).Select(c => c.Nonce - offset).ToListAsync(ct)).ToHashSet();
+        if (used.Count > SpecialCodes.MaxTopicNonce - 10) throw new InvalidOperationException(Ui.T("Für heute wurden zu viele Codes erzeugt."));
+        int nonce;
+        do nonce = RandomNumberGenerator.GetInt32(0, SpecialCodes.MaxTopicNonce + 1); while (used.Contains(nonce));
+        db.UnlockCodes.Add(new UnlockCodeIssue { FamilyId = FamilyId, ChildId = child.Id, Day = today, Nonce = offset + nonce, Minutes = minutes, Topic = topic.Id, CreatedBy = UserId(user) });
+        await db.SaveChangesAsync(ct);
+        return SpecialCodes.GenerateTopic(UnlockCodes.ChildKey(fam.UnlockKey, child.Id), child.Id, today, topic, minutes, nonce);
+    }
+
     public static Guid UserId(ClaimsPrincipal user) =>
         Guid.TryParse(user.FindFirstValue(ClaimTypes.NameIdentifier), out var id) ? id : Guid.Empty;
 }
 
 public static class Format
 {
+    /// <summary>A number of days for texts: "1 Tag", "30 Tage", "1 Jahr", "2 Jahre".</summary>
+    public static string Days(int days) => days switch
+    {
+        1 => Ui.T("1 Tag"),
+        365 => Ui.T("1 Jahr"),
+        _ when days % 365 == 0 => Ui.F("{0} Jahre", days / 365),
+        _ => Ui.F("{0} Tage", days),
+    };
+
     public static string Duration(long seconds)
     {
         if (seconds < 60) return seconds <= 0 ? Ui.T("0 Min") : Ui.T("< 1 Min");
@@ -188,6 +248,16 @@ public static class Format
         return days == 1 ? Ui.T("vor 1 Tag") : Ui.F("vor {0} Tagen", days);
     }
 
+    /// <summary>"Akku 54 % (lädt)" – with the time of the report when it is not fresh.</summary>
+    public static string Battery(int percent, bool charging, DateTimeOffset? reported, DateTimeOffset now)
+    {
+        var text = charging ? Ui.F("Akku {0} % (lädt)", percent) : Ui.F("Akku {0} %", percent);
+        return reported is { } r && now - r > TimeSpan.FromMinutes(5) ? text + " · " + Ago(r, now) : text;
+    }
+
+    /// <summary>Low and not charging: shown in red.</summary>
+    public static bool BatteryLow(int percent, bool charging) => percent <= 15 && !charging;
+
     public static string Grant(int minutes) => minutes == 0 ? Ui.T("unbegrenzt (heute)") : Ui.F("+{0} Min", minutes);
 
     public static string Event(DeviceEventKind k) => k switch
@@ -210,6 +280,7 @@ public static class Format
         DeviceEventKind.Silent => Ui.T("Nicht gemeldet"),
         DeviceEventKind.SiteBlocked => Ui.T("Gesperrte Website"),
         DeviceEventKind.AiChatbot => Ui.T("KI-Chatbot"),
+        DeviceEventKind.AlertsOff => Ui.T("Alarm-Prüfung aus"),
         _ => Ui.T("Info"),
     };
 
@@ -219,6 +290,7 @@ public static class Format
         DeviceEventKind.ClockTampering, DeviceEventKind.UnlockFailed, DeviceEventKind.AppBlocked, DeviceEventKind.PolicyRejected,
         DeviceEventKind.SafeMode, DeviceEventKind.OfflineUsage, DeviceEventKind.AgentCrashed, DeviceEventKind.AgentFailure,
         DeviceEventKind.Uninstalled, DeviceEventKind.ChildIsAdmin, DeviceEventKind.Silent, DeviceEventKind.SiteBlocked,
+        DeviceEventKind.AlertsOff,
     ];
 
     /// <summary>What the parents' report on a child shows: attempts to open blocked things or get around PaCo, AI chatbots.</summary>

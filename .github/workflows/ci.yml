@@ -34,3 +34,10 @@ jobs:
           gradle-version: '8.11.1'
       - name: Eltern-App bauen (Debug)
         run: gradle -p android :parent:assembleDebug lintDebug --no-daemon
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Kinder-App bauen (.NET for Android)
+        run: |
+          dotnet workload install android
+          dotnet build src/PaCo.Android -c Release -p:AndroidSdkDirectory="$ANDROID_HOME"

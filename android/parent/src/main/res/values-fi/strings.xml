@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Vanhemmat</string>
+    <string name="pair_title">Yhdistä PaCo-palvelimeen</string>
+    <string name="pair_hint">Avaa PaCo-verkkosivuston „Puhelimen ilmoitukset“ -sivu, paina „Yhdistä puhelin“ ja skannaa QR-koodi kameralla – tai syötä palvelimen osoite ja koodi tähän.</string>
+    <string name="server_url">Palvelinosoite (https://…)</string>
+    <string name="pair_code">Koodi (esim. K7QX-M2PA)</string>
+    <string name="pin_new">Uusi sovelluksen PIN-koodi (vähintään 6 numeroa)</string>
+    <string name="pin_repeat">Toista sovelluksen PIN-koodi</string>
+    <string name="pin_explain">Sovelluksen PIN-koodi suojaa PaCoa myös henkilöiltä, jotka tietävät puhelimen avauskoodin. Älä käytä puhelimen PIN-koodia.</string>
+    <string name="connect">Yhdistä</string>
+    <string name="connecting">Yhdistetään …</string>
+    <string name="pin_too_short">PIN-koodin on oltava vähintään 6 numeroa.</string>
+    <string name="pin_mismatch">Kaksi PIN-koodia eivät ole samat.</string>
+    <string name="pin_trivial">Tämä PIN-koodi on liian helppo arvata (esim. 123456 tai 111111).</string>
+    <string name="pair_failed">Yhteys epäonnistui: %1$s</string>
+    <string name="pair_code_invalid">Koodi on virheellinen, jo käytetty tai vanhentunut. Luo uusi koodi verkkosivustolla.</string>
+    <string name="locked_title">PaCo on estetty</string>
+    <string name="enter_pin">Sovelluksen PIN-koodi</string>
+    <string name="unlock">Avaa</string>
+    <string name="use_fingerprint">Sormenjäljellä / kasvoilla</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Virheellinen PIN-koodi. Vielä %1$d yritystä, sitten sovellus nollautuu.</item>
+        <item quantity="one">Virheellinen PIN-koodi. Vielä %1$d yritys, sitten sovellus nollautuu.</item>
+    </plurals>
+    <string name="wait_seconds">Liian monta virheellistä yritystä – odota %1$d sekuntia.</string>
+    <string name="wiped">Sovellus on nollautunut liian monen virheellisen PIN-koodin vuoksi. Yhdistä uudelleen PaCo-verkkosivuston kautta.</string>
+    <string name="biometric_title">Poista PaCo:n lukitus</string>
+    <string name="biometric_cancel">Käytä sovelluksen PIN-koodia</string>
+    <string name="biometric_changed">Tähän puhelimeen on lisätty sormenjälki tai kasvontunnistus. Syötä sovelluksen PIN-koodi turvallisuuden vuoksi.</string>
+    <string name="biometric_offer">Avaa myös sormenjäljellä tai kasvojentunnistuksella? (Vain turvallinen biometria, ei puhelimen PIN-koodia.)</string>
+    <string name="yes">Kyllä</string>
+    <string name="no">Ei</string>
+    <string name="channel_alarm">Hälytykset</string>
+    <string name="channel_info">Tietoja</string>
+    <string name="channel_service">Yhteys</string>
+    <string name="service_text">Yhdistetty kohteeseen %1$s – hälytykset välittyvät heti.</string>
+    <string name="service_offline">Ei yhteyttä palvelimeen – yritä uudelleen.</string>
+    <string name="public_alarm">PaCo: uusi hälytys</string>
+    <string name="removed">Tämä puhelin on poistettu PaCo-verkkosivustolta. Yhdistä uudelleen saadaksesi hälytyksiä.</string>
+    <string name="battery_hint">Jotta hälytykset saapuvat aina, salli PaCo:n toimia taustalla ilman akun rajoituksia.</string>
+    <string name="open_settings">Avaa asetukset</string>
+</resources>

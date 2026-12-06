@@ -33,6 +33,66 @@ internal static class Audio
         }
     }
 
+    /// <summary>Volume and mute of one playback device, to put it back after the alarm.</summary>
+    public sealed record EndpointLevel(string Id, float Level, bool Muted);
+
+    /// <summary>All playback devices to full volume, unmuted (lock alarm). Returns the levels before.</summary>
+    public static List<EndpointLevel> MaxAll()
+    {
+        var before = new List<EndpointLevel>();
+        ForEachEndpoint((id, vol) =>
+        {
+            var ctx = Guid.Empty;
+            if (vol.GetMasterVolumeLevelScalar(out var level) == 0 && vol.GetMute(out var muted) == 0) before.Add(new EndpointLevel(id, level, muted));
+            vol.SetMute(false, ref ctx);
+            vol.SetMasterVolumeLevelScalar(1f, ref ctx);
+        });
+        return before;
+    }
+
+    /// <summary>Puts volume and mute back as they were before <see cref="MaxAll"/>.</summary>
+    public static void Restore(IReadOnlyList<EndpointLevel> levels)
+    {
+        ForEachEndpoint((id, vol) =>
+        {
+            if (levels.FirstOrDefault(l => l.Id == id) is not { } l) return;
+            var ctx = Guid.Empty;
+            vol.SetMasterVolumeLevelScalar(l.Level, ref ctx);
+            vol.SetMute(l.Muted, ref ctx);
+        });
+    }
+
+    private static void ForEachEndpoint(Action<string, IAudioEndpointVolume> act)
+    {
+        IMMDeviceEnumerator? enumerator = null;
+        try
+        {
+            enumerator = (IMMDeviceEnumerator)new MMDeviceEnumeratorCom();
+            if (enumerator.EnumAudioEndpoints(EDataFlow.Render, DeviceStateActive, out var devices) != 0) return;
+            devices.GetCount(out var count);
+            for (uint i = 0; i < count; i++)
+            {
+                if (devices.Item(i, out var device) != 0) continue;
+                var iid = typeof(IAudioEndpointVolume).GUID;
+                if (device.GetId(out var id) == 0 && device.Activate(ref iid, ClsctxAll, IntPtr.Zero, out var obj) == 0 && obj is IAudioEndpointVolume vol)
+                {
+                    try { act(id, vol); }
+                    finally { Marshal.ReleaseComObject(vol); }
+                }
+                Marshal.ReleaseComObject(device);
+            }
+            Marshal.ReleaseComObject(devices);
+        }
+        catch (COMException)
+        {
+            // audio service busy or restarting – next round
+        }
+        finally
+        {
+            if (enumerator is not null) Marshal.ReleaseComObject(enumerator);
+        }
+    }
+
     /// <summary>
     /// Process ids that are playing sound right now (active audio sessions on any playback device), without Windows'
     /// own system sounds. Learning mode closes those that are not allowed – whatever the program is called.

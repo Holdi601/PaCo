@@ -67,7 +67,7 @@ public partial class WebFlowTests
             Event(db, fam, d1.Id, cMia.Id, now.AddHours(-20), DeviceEventKind.Locked, "Bildschirmzeit aufgebraucht – Sperrbildschirm");
             Event(db, fam, d1.Id, cMia.Id, now.AddHours(-19.8), DeviceEventKind.Unlocked, "Freischaltcode eingelöst: für {0} Minuten", 30);
             Event(db, fam, d1.Id, cMia.Id, now.AddHours(-26), DeviceEventKind.AppBlocked, "Gesperrtes Programm beendet: {0}", "Fortnite");
-            Event(db, fam, d2.Id, cBen.Id, now.AddHours(-6), DeviceEventKind.ClockTampering, "Windows-Uhr wurde um {0} Minuten zurückgestellt – wird ignoriert.", 120);
+            Event(db, fam, d2.Id, cBen.Id, now.AddHours(-6), DeviceEventKind.ClockTampering, "Jemand hat die Uhr am PC um {0} Minuten zurückgestellt – PaCo lässt sich davon nicht täuschen.", 120);
             db.Alerts.Add(new AlertEntity
             {
                 FamilyId = fam, ChildId = cBen.Id, DeviceId = d2.Id, TimeUtc = now.AddHours(-7), Category = AlertCategory.Grooming,

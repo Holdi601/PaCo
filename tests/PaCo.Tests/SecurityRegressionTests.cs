@@ -47,7 +47,7 @@ public partial class WebFlowTests
                 new DeviceEvent { TimeUtc = DateTimeOffset.UtcNow, Kind = DeviceEventKind.ClockTampering, ChildId = child, Message = "b", Template = evil, Args = ["x"] },
                 // Known template, but alignment trick in place of the plain placeholder.
                 new DeviceEvent { TimeUtc = DateTimeOffset.UtcNow, Kind = DeviceEventKind.ClockTampering, ChildId = child, Message = "c",
-                    Template = "Windows-Uhr wurde um {0,999999} Minuten zurückgestellt – wird ignoriert.", Args = ["5"] },
+                    Template = "Jemand hat die Uhr am PC um {0,999999} Minuten zurückgestellt – PaCo lässt sich davon nicht täuschen.", Args = ["5"] },
             ],
             Security = [new SecurityFinding("x", SecuritySeverity.Critical, "kaputt") { Template = "{1}" + evil, Args = ["a"] }],
         }, PaCoJson.Options);
@@ -66,8 +66,8 @@ public partial class WebFlowTests
         Assert.True((await log.Content.ReadAsStringAsync()).Length < 500_000);
 
         // A genuine template is still translated.
-        Assert.True(SharedText.IsSafeTemplate("Windows-Uhr wurde um {0} Minuten zurückgestellt – wird ignoriert.", 1));
-        Assert.False(SharedText.IsSafeTemplate("Windows-Uhr wurde um {0} Minuten zurückgestellt – wird ignoriert.", 0));
+        Assert.True(SharedText.IsSafeTemplate("Jemand hat die Uhr am PC um {0} Minuten zurückgestellt – PaCo lässt sich davon nicht täuschen.", 1));
+        Assert.False(SharedText.IsSafeTemplate("Jemand hat die Uhr am PC um {0} Minuten zurückgestellt – PaCo lässt sich davon nicht täuschen.", 0));
     }
 
     [Fact]

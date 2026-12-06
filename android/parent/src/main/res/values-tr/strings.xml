@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Ebeveyn</string>
+    <string name="pair_title">PaCo sunucusuna bağlanın</string>
+    <string name="pair_hint">PaCo web sitesinde \"Telefon Bildirimleri\" bölümünü açın, \"Telefonu Bağla\" düğmesine basın ve QR kodunu kamerayla tarayın – ya da buraya sunucu adresini ve kodu girin.</string>
+    <string name="server_url">Sunucu adresi (https://…)</string>
+    <string name="pair_code">Kod (ör. K7QX-M2PA)</string>
+    <string name="pin_new">Yeni uygulama PIN’i (en az 6 hane)</string>
+    <string name="pin_repeat">Uygulama PIN kodunu tekrarlayın</string>
+    <string name="pin_explain">Uygulama PIN’i, PaCo’yu telefonun kilidini açma kodunu bilen kişilere karşı da korur. Lütfen telefon PIN’inizi kullanmayın.</string>
+    <string name="connect">Bağlan</string>
+    <string name="connecting">Bağlanıyor…</string>
+    <string name="pin_too_short">PIN en az 6 rakam içermelidir.</string>
+    <string name="pin_mismatch">İki PIN eşleşmiyor.</string>
+    <string name="pin_trivial">Bu PIN kodu çok kolay tahmin edilebilir (örneğin 123456 veya 111111).</string>
+    <string name="pair_failed">Bağlantı kurulamadı: %1$s</string>
+    <string name="pair_code_invalid">Kod hatalı, zaten kullanılmış veya süresi dolmuş. Lütfen web sitesinden yeni bir kod oluşturun.</string>
+    <string name="locked_title">PaCo engellendi</string>
+    <string name="enter_pin">Uygulama PIN\'i</string>
+    <string name="unlock">Kilidi Aç</string>
+    <string name="use_fingerprint">Parmak izi / Yüz ile</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Yanlış PIN. %1$d deneme hakkınız kaldı, ardından uygulama sıfırlanacak.</item>
+        <item quantity="one">Yanlış PIN. Uygulama sıfırlanmadan önce %1$d deneme hakkınız kaldı.</item>
+    </plurals>
+    <string name="wait_seconds">Çok fazla hatalı deneme – lütfen %1$d saniye bekleyin.</string>
+    <string name="wiped">Uygulama, çok fazla yanlış PIN girildiği için sıfırlandı. Lütfen PaCo web sitesi üzerinden yeniden bağlanın.</string>
+    <string name="biometric_title">PaCo kilidini aç</string>
+    <string name="biometric_cancel">Uygulama PIN\'ini kullan</string>
+    <string name="biometric_changed">Bu telefona bir parmak izi veya yüz tanımı eklendi. Güvenlik için lütfen uygulama PIN kodunu girin.</string>
+    <string name="biometric_offer">Parmak izi veya yüz tanıma ile de kilidi açmak ister misiniz? (Yalnızca güvenli biyometrik yöntemler, telefon PIN\'i asla kullanılmaz.)</string>
+    <string name="yes">Evet</string>
+    <string name="no">Hayır</string>
+    <string name="channel_alarm">Alarm</string>
+    <string name="channel_info">Bilgiler</string>
+    <string name="channel_service">Bağlantı</string>
+    <string name="service_text">%1$s ile bağlı – Alarmlar anında ulaşır.</string>
+    <string name="service_offline">Sunucuya bağlantı kurulamadı – lütfen tekrar deneyin.</string>
+    <string name="public_alarm">PaCo: yeni uyarı</string>
+    <string name="removed">Bu telefon PaCo web sitesinden kaldırıldı. Uyarıları alabilmek için lütfen yeniden bağlanın.</string>
+    <string name="battery_hint">Alarmların her zaman ulaşabilmesi için PaCo\'nun pil kısıtlaması olmadan arka planda çalışmasına izin verin.</string>
+    <string name="open_settings">Ayarları aç</string>
+</resources>

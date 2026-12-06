@@ -78,13 +78,61 @@ jobs:
           rm -f "$RUNNER_TEMP/paco.jks"
           gh release upload "$GITHUB_REF_NAME" PaCo-Eltern.apk PaCo-Eltern.apk.sha256 --clobber
 
-  # Ready-made server image for amd64 and arm64: ghcr.io/<owner>/paco-server:<version> and :latest
-  # (used by deploy/easy – no building on the parents' machine).
-  image:
+  # PaCo for the child's Android phone (.NET for Android): PaCo-Kind.apk as release asset and inside the server image
+  # (the setup QR code downloads it from the family's own server). Same APK key as the parent app. The offline
+  # signature (PaCo-Kind.apk.sig) is added with "dotnet run tools/release/sign.cs -- release <version>".
+  child-apk:
     needs: release
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: '17'
+      - name: PaCo-Kind.apk bauen und anhängen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          KEYSTORE_B64: ${{ secrets.PACO_APK_KEYSTORE_B64 }}
+          PACO_APK_KEYSTORE_PASSWORD: ${{ secrets.PACO_APK_KEYSTORE_PASSWORD }}
+          PACO_APK_KEY_ALIAS: ${{ secrets.PACO_APK_KEY_ALIAS }}
+          PACO_APK_KEY_PASSWORD: ${{ secrets.PACO_APK_KEY_PASSWORD }}
+        run: |
+          mkdir -p deploy/android
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "::warning::Kein APK-Signaturschlüssel hinterlegt – PaCo-Kind.apk wird übersprungen."
+            exit 0
+          fi
+          dotnet workload install android
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/paco.jks"
+          V="${GITHUB_REF_NAME#v}"
+          IFS=. read -r MA MI PA <<< "$V"
+          dotnet publish src/PaCo.Android -c Release -f net10.0-android -o out-android             -p:AndroidSdkDirectory="$ANDROID_HOME" -p:AndroidPackageFormat=apk             -p:ApplicationDisplayVersion="$V" -p:ApplicationVersion=$((MA * 10000 + MI * 100 + PA))             -p:AndroidKeyStore=true -p:AndroidSigningKeyStore="$RUNNER_TEMP/paco.jks"             -p:AndroidSigningStorePass=env:PACO_APK_KEYSTORE_PASSWORD -p:AndroidSigningKeyAlias="$PACO_APK_KEY_ALIAS"             -p:AndroidSigningKeyPass=env:PACO_APK_KEY_PASSWORD
+          rm -f "$RUNNER_TEMP/paco.jks"
+          cp out-android/app.paco.child-Signed.apk deploy/android/PaCo-Kind.apk
+          (cd deploy/android && sha256sum PaCo-Kind.apk > PaCo-Kind.apk.sha256 && cat PaCo-Kind.apk.sha256)
+          gh release upload "$GITHUB_REF_NAME" deploy/android/PaCo-Kind.apk deploy/android/PaCo-Kind.apk.sha256 --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paco-kind
+          path: deploy/android/PaCo-Kind.apk
+          if-no-files-found: ignore
+
+  # Ready-made server image for amd64 and arm64: ghcr.io/<owner>/paco-server:<version> and :latest
+  # (used by deploy/easy – no building on the parents' machine).
+  image:
+    needs: [release, child-apk]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v4
+        continue-on-error: true  # no APK key → image without the phone app
+        with:
+          name: paco-kind
+          path: deploy/android
       - uses: docker/setup-buildx-action@v3
       - uses: docker/login-action@v3
         with:

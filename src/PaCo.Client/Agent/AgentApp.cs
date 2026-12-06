@@ -18,6 +18,10 @@ internal sealed class AgentApp : ApplicationContext
     private readonly ForegroundTracker _tracker = new();
     private readonly LockScreen _lock;
     private readonly System.Windows.Forms.Timer _sampleTimer = new() { Interval = 1000 };
+    /// <summary>Lock alarm: the looping sound, the volumes before it, and a timer that keeps the volume up.</summary>
+    private System.Media.SoundPlayer? _alarm;
+    private List<Audio.EndpointLevel>? _alarmBefore;
+    private readonly System.Windows.Forms.Timer _alarmTimer = new() { Interval = 2000 };
     private readonly SynchronizationContext _ui;
     private IpcChannel? _channel;
     private int _tick;
@@ -52,6 +56,11 @@ internal sealed class AgentApp : ApplicationContext
             Visible = true,
         };
         _tray.Click += (_, _) => _tray.ShowBalloonTip(5000, "PaCo", _tray.Text, ToolTipIcon.Info);
+        // Codes also work while the PC is free: e.g. a topic code from the parents.
+        var menu = new ContextMenuStrip();
+        menu.Items.Add(L.T("Code eingeben …"), null, (_, _) => AskCode());
+        _tray.ContextMenuStrip = menu;
+        _alarmTimer.Tick += (_, _) => Audio.MaxAll();
         _lock = new LockScreen(code => Send(new IpcMessage { Type = IpcMessage.Code, Text = code }),
             () => Send(new IpcMessage { Type = IpcMessage.RequestLogoff }),
             () => Send(new IpcMessage { Type = IpcMessage.StartLearning }),
@@ -129,7 +138,11 @@ internal sealed class AgentApp : ApplicationContext
                     Send(new IpcMessage { Type = IpcMessage.LockState, Flag = false });
                     break;
                 case IpcMessage.CodeResult:
-                    _lock.ShowCodeResult(msg.Flag, msg.Text ?? "");
+                    if (_lock.IsShown) _lock.ShowCodeResult(msg.Flag, msg.Text ?? "");
+                    else _tray.ShowBalloonTip(8000, "PaCo", msg.Text ?? "", msg.Flag ? ToolTipIcon.Info : ToolTipIcon.Warning);
+                    break;
+                case IpcMessage.Alarm:
+                    if (msg.Flag) StartAlarm(); else StopAlarm();
                     break;
                 case IpcMessage.Mute:
                     Audio.SetMuteAll(true);
@@ -275,10 +288,55 @@ internal sealed class AgentApp : ApplicationContext
         _ = ch.SendAsync(msg).ContinueWith(t => Log.Warn($"Agent senden: {t.Exception?.GetBaseException().Message}"), TaskContinuationOptions.OnlyOnFaulted);
     }
 
+    /// <summary>The lock alarm at full volume, in a loop – until the service says stop (or this program ends).</summary>
+    private void StartAlarm()
+    {
+        if (_alarm is not null) return;
+        _alarmBefore = Audio.MaxAll();
+        _alarm = new System.Media.SoundPlayer(new MemoryStream(AlarmSound.Wav()));
+        _alarm.PlayLooping();
+        _alarmTimer.Start();
+        Log.Info("Alarm gestartet");
+    }
+
+    private void StopAlarm()
+    {
+        _alarmTimer.Stop();
+        if (_alarm is null) return;
+        _alarm.Stop();
+        _alarm.Dispose();
+        _alarm = null;
+        if (_alarmBefore is { } before) Audio.Restore(before);
+        _alarmBefore = null;
+        Log.Info("Alarm beendet");
+    }
+
+    /// <summary>Small window to type a code from the parents (topic code, or time while the PC is still free).</summary>
+    private void AskCode()
+    {
+        using var form = new Form
+        {
+            Text = "PaCo", FormBorderStyle = FormBorderStyle.FixedDialog, StartPosition = FormStartPosition.CenterScreen,
+            MinimizeBox = false, MaximizeBox = false, TopMost = true, AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink,
+            Padding = new Padding(12),
+        };
+        var panel = new FlowLayoutPanel { FlowDirection = FlowDirection.TopDown, AutoSize = true, Dock = DockStyle.Fill };
+        panel.Controls.Add(new Label { Text = L.T("Code von deinen Eltern:"), AutoSize = true });
+        var box = new TextBox { Width = 220, Font = new Font(FontFamily.GenericMonospace, 14f) };
+        panel.Controls.Add(box);
+        var ok = new Button { Text = L.T("Einlösen"), AutoSize = true, DialogResult = DialogResult.OK };
+        panel.Controls.Add(ok);
+        form.Controls.Add(panel);
+        form.AcceptButton = ok;
+        if (form.ShowDialog() == DialogResult.OK && !string.IsNullOrWhiteSpace(box.Text))
+            Send(new IpcMessage { Type = IpcMessage.Code, Text = box.Text.Trim() });
+    }
+
     private void Shutdown()
     {
         try
         {
+            StopAlarm();
             _scanner.Dispose();
             _lock.Hide();
             _tray.Visible = false;

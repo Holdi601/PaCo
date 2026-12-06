@@ -13,6 +13,47 @@ namespace PaCo.Server.Services;
 public sealed record PushMessage(string Topic, string Title, string Body, int Priority, string? ClickUrl, string Tags = "warning");
 
 /// <summary>
+/// Kinds of push messages the parents can switch on and off (Handy-Benachrichtigungen). Messages about what the server
+/// operator did in the family are not in the list: they always come, so nobody can quietly get access.
+/// </summary>
+public static class PushKinds
+{
+    public const string AlarmUrgent = "alarm-urgent";
+    public const string Alarm = "alarm";
+    public const string Apps = "apps";
+    public const string Task = "task";
+    public const string Uninstalled = "uninstall";
+    public const string Silent = "silent";
+
+    public sealed record Kind(string Id, string Name, string Text, bool Important = false);
+
+    // i18n-keys:start server
+    public static readonly IReadOnlyList<Kind> All =
+    [
+        new(AlarmUrgent, "Alarme zu Suizid, Selbstverletzung und Grooming",
+            "Wenn dein Kind nach so etwas sucht oder jemand im Chat z. B. „sag es niemandem“ schreibt. Kommt mit lautem Alarmton.", true),
+        new(Alarm, "Andere Alarme (z. B. Drogen, Gewalt, Mobbing)",
+            "Wenn eines der Alarm-Wörter auftaucht, die du beim Kind eingestellt hast."),
+        new(Apps, "Neue Apps auf dem Handy des Kindes",
+            "Wenn dein Kind eine App installiert hat – und sie erst benutzen darf, wenn du sie erlaubst."),
+        new(Task, "Aufgabe erledigt",
+            "Wenn dein Kind den Code einer Aufgabe eingetippt hat und die Geräte wieder frei sind."),
+        new(Uninstalled, "PaCo wurde entfernt",
+            "Wenn PaCo von einem PC oder Handy deinstalliert wurde."),
+        new(Silent, "Gerät meldet sich nicht mehr",
+            "Wenn ein Gerät tagelang keinen Kontakt hatte – und wenn es sich wieder meldet. Wie viele Tage, stellst du pro Gerät unter „Geräte“ ein."),
+    ];
+    // i18n-keys:end
+
+    /// <summary>Stored form of the switched-off kinds (unknown ids are dropped).</summary>
+    public static string? Off(IEnumerable<string> off)
+    {
+        var ids = off.Where(id => All.Any(k => k.Id == id)).Distinct().Order().ToList();
+        return ids.Count == 0 ? null : string.Join(',', ids);
+    }
+}
+
+/// <summary>
 /// Sends push notifications through the self-hosted ntfy server. Queued so that a slow/unreachable ntfy never
 /// delays the device API. Topics are secret random names per family; only PaCo holds the publish token.
 /// </summary>
@@ -118,12 +159,14 @@ public sealed class ScreenshotStore(IOptions<ServerOptions> options, IDataProtec
 }
 
 /// <summary>
-/// Housekeeping (every minute): expire screenshot requests, delete old screenshots (7 days) and alerts (90 days),
-/// warn the parents about PCs that stopped contacting the server.
+/// Housekeeping (every minute): expire screenshot requests, delete the children's data after each family's
+/// retention time (<see cref="Retention"/>), warn the parents about PCs that stopped contacting the server.
 /// </summary>
 public sealed class Housekeeping(IServiceScopeFactory scopes, TimeProvider clock, Notifier notifier, IOptions<ServerOptions> options, ILogger<Housekeeping> log) : BackgroundService
 {
     public static readonly TimeSpan ScreenshotRequestTimeout = TimeSpan.FromMinutes(2);
+
+    private DateTimeOffset _lastRetention;
 
     protected override async Task ExecuteAsync(CancellationToken ct)
     {
@@ -140,25 +183,16 @@ public sealed class Housekeeping(IServiceScopeFactory scopes, TimeProvider clock
                 foreach (var s in await db.Screenshots.IgnoreQueryFilters().Where(s => s.Status == ScreenshotStatus.Pending && s.RequestedUtc < stale).ToListAsync(ct))
                     s.Status = ScreenshotStatus.Expired;
 
-                var old = now.AddDays(-7);
-                var oldShots = await db.Screenshots.IgnoreQueryFilters().Where(s => s.RequestedUtc < old).ToListAsync(ct);
-                foreach (var s in oldShots) store.Delete(s.FamilyId, s.Id);
-                db.Screenshots.RemoveRange(oldShots);
-
-                var oldAlerts = now.AddDays(-90);
-                db.Alerts.RemoveRange(await db.Alerts.IgnoreQueryFilters().Where(a => a.TimeUtc < oldAlerts).ToListAsync(ct));
-
-                var oldLocations = now.AddDays(-30);
-                db.Locations.RemoveRange(await db.Locations.IgnoreQueryFilters().Where(l => l.TimeUtc < oldLocations).ToListAsync(ct));
-                db.DeviceIps.RemoveRange(await db.DeviceIps.IgnoreQueryFilters().Where(i => i.LastSeenUtc < oldAlerts).ToListAsync(ct));
+                // The children's data: deleted after the time each family chose (every 10 minutes is plenty).
+                var oldShots = 0;
+                if (now - _lastRetention >= TimeSpan.FromMinutes(10))
+                {
+                    _lastRetention = now;
+                    oldShots = await Retention.ApplyAsync(db, store, now, ct);
+                }
                 await db.AuthSessions.Where(a => a.ExpiresUtc < now).ExecuteDeleteAsync(ct);
-                // Device log: 90 days; usage statistics: 400 days.
-                await db.DeviceEvents.IgnoreQueryFilters().Where(e => e.TimeUtc < oldAlerts).ExecuteDeleteAsync(ct);
-                await db.PracticeResults.IgnoreQueryFilters().Where(e => e.TimeUtc < now.AddDays(-400)).ExecuteDeleteAsync(ct);
-                var oldUsage = DateOnly.FromDateTime(now.UtcDateTime).AddDays(-400);
-                await db.UsageDays.IgnoreQueryFilters().Where(u => u.Day < oldUsage).ExecuteDeleteAsync(ct);
                 await db.SaveChangesAsync(ct);
-                if (oldShots.Count > 0) log.LogInformation("{Count} alte Bildschirmfotos gelöscht", oldShots.Count);
+                if (oldShots > 0) log.LogInformation("{Count} alte Bildschirmfotos gelöscht", oldShots);
 
                 var silent = await SilentDevices.CheckAsync(db, notifier, options.Value.PublicUrl?.TrimEnd('/'), now, ct);
                 if (silent > 0) log.LogWarning("{Count} Gerät(e) ohne Kontakt – Eltern benachrichtigt", silent);
@@ -175,6 +209,9 @@ public sealed class Housekeeping(IServiceScopeFactory scopes, TimeProvider clock
 public static class AlertTexts
 {
     public static int Priority(AlertCategory c) => c is AlertCategory.SelfHarm or AlertCategory.Grooming ? 5 : 4;
+
+    /// <summary>Which switch (<see cref="PushKinds"/>) decides about the push for an alarm of this category.</summary>
+    public static string Kind(AlertCategory c) => Priority(c) == 5 ? PushKinds.AlarmUrgent : PushKinds.Alarm;
 
     /// <summary>Push language of a family: the language most of its parents chose (one shared ntfy topic per family).</summary>
     public static async Task<string> PushLanguageAsync(PaCoDb db, Guid familyId, CancellationToken ct)

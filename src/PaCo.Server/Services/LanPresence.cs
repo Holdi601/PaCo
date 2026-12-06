@@ -25,12 +25,12 @@ public static class LanPresence
     public static readonly TimeSpan PresenceGap = TimeSpan.FromMinutes(5);
 
     // i18n-keys:start shared
-    public const string LanEvent = "Im Heimnetz eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.";
+    public const string LanEvent = "Zu Hause eingeschaltet, aber PaCo meldet sich seit {0} nicht – die Eltern wurden benachrichtigt.";
     // i18n-keys:end
 
     // i18n-keys:start server
     private const string LanTitle = "PaCo: {0} ist an, meldet sich aber nicht";
-    private const string LanText = "{0} ist im Heimnetz eingeschaltet, aber PaCo meldet sich seit {1} nicht. Benutzt gerade ein Erwachsener den PC (z. B. mit einem anderen Betriebssystem)? Sonst wurde PaCo vielleicht abgeschaltet – bitte nachsehen.";
+    private const string LanText = "{0} ist zu Hause eingeschaltet, aber PaCo meldet sich seit {1} nicht. Benutzt gerade ein Erwachsener den PC (z. B. mit einem anderen Windows oder Linux)? Sonst hat vielleicht jemand PaCo abgeschaltet – bitte nachsehen.";
     // i18n-keys:end
 
     public sealed record SeenReport(IReadOnlyList<string>? Macs);
@@ -95,7 +95,7 @@ public static class LanPresence
             var fam = await db.Families.IgnoreQueryFilters().SingleAsync(f => f.Id == d.FamilyId, ct);
             var last = d.LastSeenUtc!.Value;
             db.DeviceEvents.Add(SilentDevices.Event(d, now, DeviceEventKind.Silent, LanEvent, SilentDevices.Stamp(last, fam)));
-            if (fam.NtfyTopic is { } topic)
+            if (fam.NtfyTopic is { } topic && fam.Pushes(PushKinds.Silent))
             {
                 var lang = await AlertTexts.PushLanguageAsync(db, d.FamilyId, ct);
                 var baseUrl = o.PublicUrl?.TrimEnd('/');

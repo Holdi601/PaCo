@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Foreldrar</string>
+    <string name="pair_title">Tengjast PaCo-netþjóninum</string>
+    <string name="pair_hint">Opnaðu „Tilkynningar í síma“ á PaCo vefsíðunni, ýttu á „Tengja síma“ og skannaðu QR-kóðann með myndavélinni – eða sláðu inn netfang þjónsins og kóðann hér.</string>
+    <string name="server_url">Vistfang þjóns (https://…)</string>
+    <string name="pair_code">Kóði (t.d. K7QX-M2PA)</string>
+    <string name="pin_new">Nýr forrits-PIN (minnst 6 tölustafir)</string>
+    <string name="pin_repeat">Endurtaka forrits-PIN</string>
+    <string name="pin_explain">App-PIN verndar PaCo einnig fyrir þeim sem þekkir opnunarkóða símans. Vinsamlegast ekki nota PIN símans.</string>
+    <string name="connect">Tengjast</string>
+    <string name="connecting">Tengist …</string>
+    <string name="pin_too_short">PIN-ið þarf að vera minnst 6 tölustafir.</string>
+    <string name="pin_mismatch">Bæði PIN-númerin eru ekki eins.</string>
+    <string name="pin_trivial">Þessi PIN er of auðveld að giska á (t.d. 123456 eða 111111).</string>
+    <string name="pair_failed">Tenging mistókst: %1$s</string>
+    <string name="pair_code_invalid">Kóðinn er rangur, þegar notaður eða útrunninn. Vinsamlegast búðu til nýjan á vefsíðunni.</string>
+    <string name="locked_title">PaCo er lokað</string>
+    <string name="enter_pin">App-PIN</string>
+    <string name="unlock">Aflæsa</string>
+    <string name="use_fingerprint">Með fingrafari / andliti</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Rang PIN. %1$d tilraunir eftir, síðan stillist forritið aftur.</item>
+        <item quantity="one">Rang PIN. %1$d tilraun í lagi, síðan núllstillist forritið.</item>
+    </plurals>
+    <string name="wait_seconds">Of mörg röng tilraun – vinsamlegast bíðið í %1$d sekúndur.</string>
+    <string name="wiped">Forritið var endurstillt eftir of mörg rangar PIN-tölur. Vinsamlegast tengdu aftur í gegnum PaCo vefsíðuna.</string>
+    <string name="biometric_title">Aflæsa PaCo</string>
+    <string name="biometric_cancel">Nota app PIN</string>
+    <string name="biometric_changed">Á þessu síma var bætt við fingrafari eða andliti. Til öryggis vinsamlegast sláðu inn app PIN-töluna einu sinni.</string>
+    <string name="biometric_offer">Leyfa opnun með fingrafari eða andliti? (Aðeins örugg lífkennitækni, aldrei PIN-númer símans.)</string>
+    <string name="yes">Já</string>
+    <string name="no">Nei</string>
+    <string name="channel_alarm">Áminningar</string>
+    <string name="channel_info">Upplýsingar</string>
+    <string name="channel_service">Tenging</string>
+    <string name="service_text">Tengdur við %1$s – viðvaranir berast strax.</string>
+    <string name="service_offline">Engin tenging við netþjóninn – reyndu aftur.</string>
+    <string name="public_alarm">PaCo: ný viðvörun</string>
+    <string name="removed">Þessi sími hefur verið fjarlægður á PaCo vefsíðunni. Vinsamlegast tengdu aftur til að fá viðvaranir.</string>
+    <string name="battery_hint">Til þess að áminningar berist alltaf skaltu leyfa PaCo að keyra í bakgrunni án takmarkana á rafhlöðu.</string>
+    <string name="open_settings">Opna stillingar</string>
+</resources>

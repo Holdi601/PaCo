@@ -10,7 +10,7 @@ public static class TimeGroupPresets
     public const string Games = "Spiele";
     public const string Videos = "Videos & Streaming";
     public const string Social = "Soziale Netzwerke & Chats";
-    public const string Learning = "Lernen (zählt nicht als PC-Zeit)";
+    public const string Learning = "Lernen (zählt nicht als Bildschirmzeit)";
     public const string Custom = "Eigene Gruppe";
     // i18n-keys:end
 

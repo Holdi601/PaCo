@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Батьківський контроль</string>
+    <string name="pair_title">Підключитися до вашого сервера PaCo</string>
+    <string name="pair_hint">Відкрийте на веб-сайті PaCo розділ «Сповіщення телефону», натисніть «Підключити телефон» і скануйте QR-код за допомогою камери – або введіть тут адресу сервера та код.</string>
+    <string name="server_url">Адреса сервера (https://…)</string>
+    <string name="pair_code">Код (напр. K7QX-M2PA)</string>
+    <string name="pin_new">Новий PIN-код додатка (щонайменше 6 цифр)</string>
+    <string name="pin_repeat">Повторіть PIN-код додатку</string>
+    <string name="pin_explain">PIN-код застосунку захищає PaCo навіть від тих, хто знає код розблокування телефону. Будь ласка, не використовуйте PIN-код телефону.</string>
+    <string name="connect">Підключити</string>
+    <string name="connecting">З’єднання…</string>
+    <string name="pin_too_short">ПІН-код має містити щонайменше 6 цифр.</string>
+    <string name="pin_mismatch">Два PIN-коди не збігаються.</string>
+    <string name="pin_trivial">Цей PIN-код занадто легко вгадати (наприклад, 123456 або 111111).</string>
+    <string name="pair_failed">Не вдалося встановити з’єднання: %1$s</string>
+    <string name="pair_code_invalid">Код невірний, уже використаний або прострочений. Будь ласка, створіть новий код на веб-сайті.</string>
+    <string name="locked_title">PaCo заблоковано</string>
+    <string name="enter_pin">PIN-код додатка</string>
+    <string name="unlock">Розблокувати</string>
+    <string name="use_fingerprint">За відбитком пальця / обличчям</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Невірний PIN-код. Залишилось %1$d спроб, після чого додаток скине налаштування.</item>
+        <item quantity="few">Невірний PIN-код. Залишилось %1$d спроби, після чого додаток скине налаштування.</item>
+        <item quantity="many">Неправильний PIN-код. Залишилося %1$d спроб, після чого додаток скине налаштування.</item>
+        <item quantity="one">Невірний PIN-код. Залишилась %1$d спроба, після чого додаток скине налаштування.</item>
+    </plurals>
+    <string name="wait_seconds">Забагато неправильних спроб – будь ласка, зачекайте %1$d секунд.</string>
+    <string name="wiped">Додаток скинуто після надто великої кількості неправильних PIN-кодів. Будь ласка, підключіться заново через вебсайт PaCo.</string>
+    <string name="biometric_title">Розблокувати PaCo</string>
+    <string name="biometric_cancel">Використовувати PIN-код додатка</string>
+    <string name="biometric_changed">На цьому телефоні додано відбиток пальця або обличчя. З міркувань безпеки, будь ласка, введіть PIN-код додатку.</string>
+    <string name="biometric_offer">Розблокувати також за відбитком пальця або обличчям? (Лише безпечна біометрія, ніколи не PIN-код телефону.)</string>
+    <string name="yes">Так</string>
+    <string name="no">Ні</string>
+    <string name="channel_alarm">Аларми</string>
+    <string name="channel_info">Інформація</string>
+    <string name="channel_service">З’єднання</string>
+    <string name="service_text">Підключено до %1$s – сповіщення надходять миттєво.</string>
+    <string name="service_offline">Немає з’єднання із сервером – продовжуйте спробу.</string>
+    <string name="public_alarm">PaCo: новий сигнал тривоги</string>
+    <string name="removed">Цей телефон було видалено з вебсайту PaCo. Будь ласка, підключіться повторно, щоб отримувати сповіщення.</string>
+    <string name="battery_hint">Щоб сповіщення завжди надходили, дозвольте PaCo працювати у фоновому режимі без обмежень акумулятора.</string>
+    <string name="open_settings">Відкрити налаштування</string>
+</resources>

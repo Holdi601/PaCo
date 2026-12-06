@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Parents</string>
+    <string name="pair_title">Se connecter à votre serveur PaCo</string>
+    <string name="pair_hint">Ouvrez « Notifications du téléphone » sur le site web de PaCo, appuyez sur « Connecter le téléphone » et scannez le code QR avec l’appareil photo – ou saisissez ici l’adresse du serveur et le code.</string>
+    <string name="server_url">Adresse du serveur (https://…)</string>
+    <string name="pair_code">Code (par ex. K7QX-M2PA)</string>
+    <string name="pin_new">Nouveau code PIN d’application (au moins 6 chiffres)</string>
+    <string name="pin_repeat">Confirmer le code PIN de l’application</string>
+    <string name="pin_explain">Le code PIN de l’application protège PaCo même contre les personnes qui connaissent le code de déverrouillage du téléphone. Veuillez ne pas utiliser le code PIN du téléphone.</string>
+    <string name="connect">Connecter</string>
+    <string name="connecting">Connexion…</string>
+    <string name="pin_too_short">Le code PIN doit comporter au moins 6 chiffres.</string>
+    <string name="pin_mismatch">Les deux codes PIN ne sont pas identiques.</string>
+    <string name="pin_trivial">Ce code PIN est trop facile à deviner (par exemple 123456 ou 111111).</string>
+    <string name="pair_failed">Échec de la connexion : %1$s</string>
+    <string name="pair_code_invalid">Le code est incorrect, déjà utilisé ou expiré. Veuillez en générer un nouveau sur le site Web.</string>
+    <string name="locked_title">PaCo est bloqué</string>
+    <string name="enter_pin">Code PIN de l’application</string>
+    <string name="unlock">Déverrouiller</string>
+    <string name="use_fingerprint">Avec empreinte digitale / visage</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Code PIN incorrect. Encore %1$d tentatives, puis l’application sera réinitialisée.</item>
+        <item quantity="one">Code PIN incorrect. Encore %1$d tentative, puis l’application sera réinitialisée.</item>
+        <item quantity="many">Code PIN incorrect. Encore %1$d tentatives, puis l’application sera réinitialisée.</item>
+    </plurals>
+    <string name="wait_seconds">Trop de tentatives incorrectes – veuillez attendre %1$d secondes.</string>
+    <string name="wiped">L’application a été réinitialisée après trop de codes PIN incorrects. Veuillez vous reconnecter via le site web PaCo.</string>
+    <string name="biometric_title">Déverrouiller PaCo</string>
+    <string name="biometric_cancel">Utiliser le code PIN de l\'application</string>
+    <string name="biometric_changed">Une empreinte digitale ou un visage a été ajouté sur ce téléphone. Pour des raisons de sécurité, veuillez saisir le code PIN de l’application.</string>
+    <string name="biometric_offer">Déverrouiller également avec l\'empreinte digitale ou la reconnaissance faciale ? (Uniquement biométrie sécurisée, jamais le code PIN du téléphone.)</string>
+    <string name="yes">Oui</string>
+    <string name="no">Non</string>
+    <string name="channel_alarm">Alarmes</string>
+    <string name="channel_info">Informations</string>
+    <string name="channel_service">Connexion</string>
+    <string name="service_text">Connecté à %1$s – les alarmes arrivent immédiatement.</string>
+    <string name="service_offline">Aucune connexion au serveur – nouvelle tentative en cours.</string>
+    <string name="public_alarm">PaCo : nouvelle alerte</string>
+    <string name="removed">Ce téléphone a été supprimé sur le site web de PaCo. Veuillez vous reconnecter pour recevoir des alertes.</string>
+    <string name="battery_hint">Pour que les alarmes arrivent toujours, autorisez PaCo à fonctionner en arrière-plan sans restriction de batterie.</string>
+    <string name="open_settings">Ouvrir les paramètres</string>
+</resources>

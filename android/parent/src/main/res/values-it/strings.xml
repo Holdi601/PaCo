@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Genitori</string>
+    <string name="pair_title">Connetti al tuo server PaCo</string>
+    <string name="pair_hint">Apri la pagina „Notifiche del telefono“ sul sito web di PaCo, tocca „Collega telefono“ e scansiona il codice QR con la fotocamera – oppure inserisci qui l\'indirizzo del server e il codice.</string>
+    <string name="server_url">Indirizzo del server (https://…)</string>
+    <string name="pair_code">Codice (ad es. K7QX-M2PA)</string>
+    <string name="pin_new">Nuovo PIN dell\'app (almeno 6 cifre)</string>
+    <string name="pin_repeat">Ripeti il PIN dell\'app</string>
+    <string name="pin_explain">Il PIN dell\'app protegge PaCo anche da chi conosce il codice di sblocco del telefono. Si prega di non utilizzare il PIN del telefono.</string>
+    <string name="connect">Connetti</string>
+    <string name="connecting">Connessione in corso…</string>
+    <string name="pin_too_short">Il PIN deve contenere almeno 6 cifre.</string>
+    <string name="pin_mismatch">I due PIN non sono uguali.</string>
+    <string name="pin_trivial">Questo PIN è troppo facile da indovinare (ad es. 123456 o 111111).</string>
+    <string name="pair_failed">Connessione non riuscita: %1$s</string>
+    <string name="pair_code_invalid">Il codice è errato, già utilizzato o scaduto. Si prega di generarne uno nuovo sul sito web.</string>
+    <string name="locked_title">PaCo è bloccato</string>
+    <string name="enter_pin">PIN dell\'app</string>
+    <string name="unlock">Sblocca</string>
+    <string name="use_fingerprint">Con impronta digitale / Riconoscimento facciale</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN errata. %1$d tentativi rimanenti, dopodiché l\'app verrà reimpostata.</item>
+        <item quantity="one">PIN errata. %1$d tentativo rimanente, poi l\'app verrà reimpostata.</item>
+        <item quantity="many">PIN errata. %1$d tentativi rimanenti, dopodiché l\'app verrà reimpostata.</item>
+    </plurals>
+    <string name="wait_seconds">Troppi tentativi errati – attendere %1$d secondi.</string>
+    <string name="wiped">L\'app è stata reimpostata dopo troppi PIN errati. Si prega di riconnettersi tramite il sito web PaCo.</string>
+    <string name="biometric_title">Sblocca PaCo</string>
+    <string name="biometric_cancel">Usa il PIN dell\'app</string>
+    <string name="biometric_changed">Su questo telefono è stata aggiunta un\'impronta digitale o il riconoscimento facciale. Per sicurezza, inserisci una volta il PIN dell\'app.</string>
+    <string name="biometric_offer">Sbloccare anche con impronta digitale o riconoscimento facciale? (Solo biometria sicura, mai il PIN del telefono.)</string>
+    <string name="yes">Sì</string>
+    <string name="no">No</string>
+    <string name="channel_alarm">Allarmi</string>
+    <string name="channel_info">Informazioni</string>
+    <string name="channel_service">Connessione</string>
+    <string name="service_text">Connesso a %1$s – gli allarmi arrivano immediatamente.</string>
+    <string name="service_offline">Nessuna connessione al server – riprova.</string>
+    <string name="public_alarm">PaCo: nuovo allarme</string>
+    <string name="removed">Questo telefono è stato rimosso dal sito web di PaCo. Riconnettersi per ricevere gli avvisi.</string>
+    <string name="battery_hint">Per garantire che gli allarmi vengano sempre ricevuti, consenti a PaCo di funzionare in background senza restrizioni della batteria.</string>
+    <string name="open_settings">Apri impostazioni</string>
+</resources>

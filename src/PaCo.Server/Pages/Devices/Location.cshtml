@@ -25,7 +25,7 @@
             <select id="mode" name="mode" class="form-select form-select-sm">
                 <option value="Off" selected="@(Model.Device.LocationMode == LocationMode.Off)">@T("Aus")</option>
                 <option value="OnRequest" selected="@(Model.Device.LocationMode == LocationMode.OnRequest)">@T("Nur auf Anforderung")</option>
-                <option value="Continuous" selected="@(Model.Device.LocationMode == LocationMode.Continuous)">@T("Dauerhaft (alle 15 Min)")</option>
+                <option value="Continuous" selected="@(Model.Device.LocationMode == LocationMode.Continuous)">@(Model.Device.IsPhone ? T("Dauerhaft (jede Minute)") : T("Dauerhaft (alle 15 Min)"))</option>
             </select>
             <button class="btn btn-sm btn-outline-primary"><span class="ico ico-check" aria-hidden="true"></span>@T("Speichern")</button>
         </form>
@@ -49,9 +49,9 @@
 <nav class="seg-row mb-3 small" aria-label="@T("Zeitraum")">
     @T("Zeitraum:")
     <div class="seg">
-    @foreach (var d in new[] { 1, 7, 30 })
+    @foreach (var d in Model.RangeChoices)
     {
-        <a asp-route-id="@Model.Device.Id" asp-route-days="@d" class="@(Model.Days == d ? "fw-bold" : "")" aria-current="@(Model.Days == d ? "true" : null)">@(d == 1 ? T("24 Stunden") : F("{0} Tage", d))</a>
+        <a asp-route-id="@Model.Device.Id" asp-route-days="@d" class="@(Model.Days == d ? "fw-bold" : "")" aria-current="@(Model.Days == d ? "true" : null)">@(d == 1 ? T("24 Stunden") : Format.Days(d))</a>
     }
     </div>
 </nav>
@@ -158,8 +158,11 @@
                 <ul class="mb-0">
                     <li>@T("Laptops ohne GPS orten über WLAN-Netze in der Nähe – meist auf 20–100 m genau. Ohne WLAN ist keine genaue Ortung möglich.")</li>
                     <li>@T("PaCo ortet auch, wenn niemand angemeldet ist (z. B. ein gestohlener Laptop am Anmeldebildschirm), sofern er online ist.")</li>
-                    <li>@Html.Raw(T("<strong>Diebstahl:</strong> Die IP-Adressen mit Uhrzeit helfen der Polizei, den Internet-Anschluss zu ermitteln. Bitte nicht selbst hinfahren."))</li>
-                    <li>@T("Standorte werden nach 30 Tagen automatisch gelöscht und sind nur für eure Familie sichtbar. Benutzen Erwachsene das Gerät, wird auch ihr Standort erfasst.")</li>
+                    <li>@Html.Raw(T("<strong>Diebstahl:</strong> Die IP-Adressen mit Uhrzeit (eine Art Hausnummer im Internet) helfen der Polizei, den Internet-Anschluss zu finden. Bitte nicht selbst hinfahren."))</li>
+                    <li>@(Model.KeepDays is { } keep
+                        ? F("Standorte werden nach {0} automatisch gelöscht (einstellbar unter „Familie“).", Format.Days(keep))
+                        : T("Standorte werden aufbewahrt, bis ihr sie löscht (einstellbar unter „Familie“)."))
+                        @T("Sie sind nur für eure Familie sichtbar. Benutzen Erwachsene das Gerät, wird auch ihr Standort erfasst.")</li>
                 </ul>
             </div>
         </div>

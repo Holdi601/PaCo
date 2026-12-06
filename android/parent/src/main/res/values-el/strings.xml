@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Γονέων</string>
+    <string name="pair_title">Σύνδεση στον διακομιστή PaCo σας</string>
+    <string name="pair_hint">Ανοίξτε την ενότητα «Ειδοποιήσεις τηλεφώνου» στον ιστότοπο PaCo, πατήστε «Σύνδεση τηλεφώνου» και σαρώστε τον κωδικό QR με την κάμερα – ή εισάγετε εδώ τη διεύθυνση του διακομιστή και τον κωδικό.</string>
+    <string name="server_url">Διεύθυνση διακομιστή (https://…)</string>
+    <string name="pair_code">Κωδικός (π.χ. K7QX-M2PA)</string>
+    <string name="pin_new">Νέο PIN εφαρμογής (τουλάχιστον 6 ψηφία)</string>
+    <string name="pin_repeat">Επαναλάβετε το PIN της εφαρμογής</string>
+    <string name="pin_explain">Ο κωδικός PIN της εφαρμογής προστατεύει το PaCo ακόμα και από κάποιον που γνωρίζει τον κωδικό ξεκλειδώματος του τηλεφώνου. Παρακαλώ μην χρησιμοποιήσετε τον κωδικό PIN του τηλεφώνου.</string>
+    <string name="connect">Σύνδεση</string>
+    <string name="connecting">Σύνδεση…</string>
+    <string name="pin_too_short">Ο κωδικός PIN πρέπει να έχει τουλάχιστον 6 ψηφία.</string>
+    <string name="pin_mismatch">Οι δύο κωδικοί PIN δεν είναι ίδιοι.</string>
+    <string name="pin_trivial">Αυτός ο κωδικός PIN είναι πολύ εύκολο να μαντευτεί (π.χ. 123456 ή 111111).</string>
+    <string name="pair_failed">Η σύνδεση απέτυχε: %1$s</string>
+    <string name="pair_code_invalid">Ο κωδικός είναι λανθασμένος, έχει ήδη χρησιμοποιηθεί ή έχει λήξει. Παρακαλούμε δημιουργήστε έναν νέο στην ιστοσελίδα.</string>
+    <string name="locked_title">Το PaCo είναι μπλοκαρισμένο</string>
+    <string name="enter_pin">PIN εφαρμογής</string>
+    <string name="unlock">Ξεκλείδωμα</string>
+    <string name="use_fingerprint">Με δακτυλικό αποτύπωμα / αναγνώριση προσώπου</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Λανθασμένος κωδικός PIN. Απομένουν %1$d προσπάθειες, στη συνέχεια η εφαρμογή θα επαναφερθεί.</item>
+        <item quantity="one">Λανθασμένος κωδικός PIN. Απομένει %1$d προσπάθεια, στη συνέχεια η εφαρμογή θα επαναφερθεί.</item>
+    </plurals>
+    <string name="wait_seconds">Πάρα πολλές λανθασμένες προσπάθειες – παρακαλώ περιμένετε %1$d δευτερόλεπτα.</string>
+    <string name="wiped">Η εφαρμογή επαναφέρθηκε μετά από πολλούς λανθασμένους κωδικούς PIN. Παρακαλούμε συνδεθείτε ξανά μέσω του ιστότοπου PaCo.</string>
+    <string name="biometric_title">Ξεκλείδωμα PaCo</string>
+    <string name="biometric_cancel">Χρήση PIN εφαρμογής</string>
+    <string name="biometric_changed">Σε αυτήν τη συσκευή προστέθηκε δακτυλικό αποτύπωμα ή αναγνώριση προσώπου. Για λόγους ασφαλείας, εισάγετε τον κωδικό PIN της εφαρμογής.</string>
+    <string name="biometric_offer">Ξεκλείδωμα ακόμα και με δακτυλικό αποτύπωμα ή αναγνώριση προσώπου; (Μόνο ασφαλής βιομετρική επαλήθευση, ποτέ ο κωδικός PIN του τηλεφώνου.)</string>
+    <string name="yes">Ναι</string>
+    <string name="no">Όχι</string>
+    <string name="channel_alarm">Συναγερμοί</string>
+    <string name="channel_info">Πληροφορίες</string>
+    <string name="channel_service">Σύνδεση</string>
+    <string name="service_text">Συνδεδεμένο με %1$s – οι συναγερμοί φτάνουν αμέσως.</string>
+    <string name="service_offline">Δεν υπάρχει σύνδεση με τον διακομιστή – προσπαθώ ξανά.</string>
+    <string name="public_alarm">PaCo: νέος συναγερμός</string>
+    <string name="removed">Αυτή η συσκευή αφαιρέθηκε από τον ιστότοπο PaCo. Συνδεθείτε ξανά για να λαμβάνετε ειδοποιήσεις.</string>
+    <string name="battery_hint">Για να φτάνουν πάντα οι ειδοποιήσεις, επιτρέψτε στο PaCo να εκτελείται στο παρασκήνιο χωρίς περιορισμούς μπαταρίας.</string>
+    <string name="open_settings">Άνοιγμα ρυθμίσεων</string>
+</resources>

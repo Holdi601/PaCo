@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo vanem</string>
+    <string name="pair_title">Ühendamine teie PaCo-serveriga</string>
+    <string name="pair_hint">Ava PaCo veebisaidil „Telefoni teavitused“, vajuta „Ühenda telefon“ ja skanna QR-kood kaameraga – või sisesta siin serveri aadress ja kood.</string>
+    <string name="server_url">Serveri aadress (https://…)</string>
+    <string name="pair_code">Kood (nt K7QX-M2PA)</string>
+    <string name="pin_new">Uus rakenduse PIN-kood (vähemalt 6 numbrit)</string>
+    <string name="pin_repeat">Korrake rakenduse PIN-kood</string>
+    <string name="pin_explain">Rakenduse PIN-kaitseb PaCo-d ka nende eest, kes teavad telefoni avamiskoodi. Palun ärge kasutage telefoni PIN-koodi.</string>
+    <string name="connect">Ühenda</string>
+    <string name="connecting">Ühendamine …</string>
+    <string name="pin_too_short">PIN peab sisaldama vähemalt 6 numbrit.</string>
+    <string name="pin_mismatch">Kahe PIN-koodi ei ole identsed.</string>
+    <string name="pin_trivial">See PIN-kood on liiga lihtne ära arvata (nt 123456 või 111111).</string>
+    <string name="pair_failed">Ühendamine ebaõnnestus: %1$s</string>
+    <string name="pair_code_invalid">Kood on vigane, juba kasutatud või aegunud. Palun looge veebisaidil uus kood.</string>
+    <string name="locked_title">PaCo on blokeeritud</string>
+    <string name="enter_pin">Rakenduse PIN-kood</string>
+    <string name="unlock">Lukustage lahti</string>
+    <string name="use_fingerprint">Sõrmejälje / näo tuvastusega</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Vale PIN. Veel %1$d katset, seejärel rakendus lähtestatakse.</item>
+        <item quantity="one">Vale PIN. Veel %1$d katse, seejärel rakendus lähtestatakse.</item>
+    </plurals>
+    <string name="wait_seconds">Liiga palju vigaseid katseid – palun oodake %1$d sekundit.</string>
+    <string name="wiped">Rakendus lähtestati pärast liiga paljusid vigaseid PIN-koode. Palun ühendage uuesti PaCo veebisaidi kaudu.</string>
+    <string name="biometric_title">PaCo avamine</string>
+    <string name="biometric_cancel">Kasutada rakenduse PIN-koodi</string>
+    <string name="biometric_changed">Sellele telefonile on lisatud sõrmejälg või näotuvastus. Turvalisuse huvides sisestage palun üks kord rakenduse PIN-kood.</string>
+    <string name="biometric_offer">Avada ka sõrmejälje või näoga? (Ainult turvaline biomeetria, mitte telefoni PIN-kood.)</string>
+    <string name="yes">Jah</string>
+    <string name="no">Ei</string>
+    <string name="channel_alarm">Alarmid</string>
+    <string name="channel_info">Teave</string>
+    <string name="channel_service">Ühendus</string>
+    <string name="service_text">Ühendatud %1$s-ga – alarmid jõuavad koheselt.</string>
+    <string name="service_offline">Serveriga puudub ühendus – proovi uuesti.</string>
+    <string name="public_alarm">PaCo: uus häire</string>
+    <string name="removed">See telefon on eemaldatud PaCo veebisaidilt. Alarmide saamiseks palun ühendage uuesti.</string>
+    <string name="battery_hint">Et alarmid alati kohale jõuaks, lubage rakendusel PaCo taustal töötada ilma aku piiranguteta.</string>
+    <string name="open_settings">Ava seaded</string>
+</resources>

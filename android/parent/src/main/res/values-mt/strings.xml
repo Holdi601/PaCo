@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Ġenituri</string>
+    <string name="pair_title">Ikkonnettja mas-server PaCo tiegħek</string>
+    <string name="pair_hint">Iftaħ il-websajt ta’ PaCo, ikklikkja fuq ‘Avviżi tat-Telefon Ċellular’, ikklikkja fuq ‘Ikkonnettja t-Telefon Ċellular’ u skennja l-kodiċi QR bil-kamera – jew daħħal hawnhekk l-indirizz tas-server u l-kodiċi.</string>
+    <string name="server_url">Indirizz tas-server (https://…)</string>
+    <string name="pair_code">Kodiċi (eż. K7QX-M2PA)</string>
+    <string name="pin_new">PIN ġdid tal-app (mill-inqas 6 ċifri)</string>
+    <string name="pin_repeat">Erġa\' daħħal il-PIN tal-App</string>
+    <string name="pin_explain">Il-PIN tal-app tipproteġi lil PaCo anke minn xi ħadd li jaf il-kodiċi ta’ sblokkar tat-telefown. Jekk jogħġbok tużax il-PIN tat-telefown.</string>
+    <string name="connect">Ikkonnettja</string>
+    <string name="connecting">Qed tgħaqqad …</string>
+    <string name="pin_too_short">Il-PIN teħtieġ mill-inqas 6 ċifri.</string>
+    <string name="pin_mismatch">Iż-żewġ PINs mhumiex l-istess.</string>
+    <string name="pin_trivial">Din il-PIN hija faċli wisq biex tiġi mbassra (eż. 123456 jew 111111).</string>
+    <string name="pair_failed">Il-konnessjoni ma rnexxietx: %1$s</string>
+    <string name="pair_code_invalid">Il-kodiċi huwa żbaljat, diġà użat jew skadut. Jekk jogħġbok oħloq wieħed ġdid fuq is-sit web.</string>
+    <string name="locked_title">PaCo huwa mblukkat</string>
+    <string name="enter_pin">PIN tal-App</string>
+    <string name="unlock">Iftaħ</string>
+    <string name="use_fingerprint">Bl-Impronta tas-Saba’ / Wiċċ</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">PIN żbaljata. Għad fadal %1$d tentattivi, imbagħad l-app terġa\' tibda mill-bidu.</item>
+        <item quantity="two">PIN ħażin. Għad fadal %1$d tentattivi, imbagħad l-app terġa\' tibda mill-bidu.</item>
+        <item quantity="few">PIN żbaljat. Għad fadal %1$d tentattivi, imbagħad l-app terġa\' tibda mill-bidu.</item>
+        <item quantity="many">PIN ħażin. Għad fadal %1$d tentattiv, imbagħad l-app terġa\' tibda mill-ġdid.</item>
+        <item quantity="one">PIN żbaljata. Fadal %1$d tentattiv, imbagħad l-app terġa’ tibda mill-ġdid.</item>
+    </plurals>
+    <string name="wait_seconds">Wisq ta’ tentattivi żbaljati – jekk jogħġbok stenna %1$d sekondi.</string>
+    <string name="wiped">L-app ġiet irranġata wara wisq PINs żbaljati. Jekk jogħġbok erġa\' qabbilha permezz tas-sit web ta\' PaCo.</string>
+    <string name="biometric_title">Iftaħ PaCo</string>
+    <string name="biometric_cancel">Uża PIN tal-App</string>
+    <string name="biometric_changed">F’dan it-telefon żdiedet impronta tas-swaba’ jew wiċċ. Għas-sigurtà, jekk jogħġbok daħħal il-PIN tal-app darba.</string>
+    <string name="biometric_offer">Tiftaħ ukoll b’marka tas-swaba’ jew wiċċ? (Bijometrija sigura biss, qatt il-PIN tat-telefon.)</string>
+    <string name="yes">Iva</string>
+    <string name="no">Le</string>
+    <string name="channel_alarm">Alarms</string>
+    <string name="channel_info">Informazzjoni</string>
+    <string name="channel_service">Konnessjoni</string>
+    <string name="service_text">Imqabbel ma’ %1$s – l-allarmi jaslu minnufih.</string>
+    <string name="service_offline">L-ebda konnessjoni mas-server – ipprova mill-ġdid.</string>
+    <string name="public_alarm">PaCo: Allarm ġdid</string>
+    <string name="removed">Dan il-mowbajl tneħħa mill-websajt ta’ PaCo. Jekk jogħġbok erġa’ qablu biex tirċievi l-allarmi.</string>
+    <string name="battery_hint">Biex l-allarmi dejħal jaslu, ippermetti lil PaCo taħdem fl-isfond mingħajr restrizzjonijiet fuq il-batterija.</string>
+    <string name="open_settings">Iftaħ is-Settings</string>
+</resources>

@@ -351,6 +351,7 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
                     Apps = u.Apps.ToDictionary(a => a.Key, a => new AppUsage { DisplayName = a.Value.DisplayName, Seconds = a.Value.Seconds }),
                     Groups = new Dictionary<Guid, long>(u.Groups),
                     Sites = new Dictionary<string, long>(u.Sites),
+                    TasksDone = u.TasksDone.Count == 0 ? null : u.TasksDone.ToList(),
                 });
             }
 
@@ -384,6 +385,7 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
                 NetworkMacs = NetworkInfo.ActiveMacs(),
                 InstalledApps = installed,
                 PracticeResults = rt.State.PendingPractice.Take(50).ToList(),
+                Battery = Native.Battery.Read(),
             };
         }
 
@@ -486,7 +488,7 @@ internal sealed class SyncWorker(Runtime rt, bool installUpdates = true) : Backg
             if (DateTimeOffset.UtcNow - _lastTimeWarning > TimeSpan.FromHours(1))
             {
                 _lastTimeWarning = DateTimeOffset.UtcNow;
-                rt.State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Serverzeit ohne gültige Signatur verworfen – möglicherweise ein gefälschter Server. PaCo rechnet mit der eigenen Uhr weiter."));
+                rt.State.AddEvent(DeviceEventKind.ClockTampering, LocText.Of("Eine Uhrzeit vom Server war nicht echt und wurde ignoriert – vielleicht wollte jemand PaCo täuschen. PaCo rechnet mit der eigenen Uhr weiter."));
             }
             return null;
         }

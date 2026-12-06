@@ -57,7 +57,7 @@
                             <li class="d-flex justify-content-between gap-2 py-1">
                                 <span>@grp.Name</span>
                                 <span class="text-muted text-end">
-                                    @if (grp.Kind == TimeGroupKind.Free) { @F("{0} · zählt nicht als PC-Zeit", Format.Duration(sec)) }
+                                    @if (grp.Kind == TimeGroupKind.Free) { @F("{0} · zählt nicht als Bildschirmzeit", Format.Duration(sec)) }
                                     else if (grp.MinutesPerDay is { } lim) { @F("{0} von {1}", Format.Duration(sec), Format.Duration(lim * 60L)) }
                                     else { @Format.Duration(sec) }
                                 </span>
@@ -114,7 +114,7 @@
                 {
                     var siteMax = Math.Max(1, Model.Sites[0].Seconds);
                     <table class="table table-sm mt-4 mb-0">
-                        <thead><tr><th>@T("Websites") <span class="fw-normal text-muted small">@T("(nur Zeit im Vordergrund, während das Kind aktiv war)")</span></th><th class="text-end">@T("Zeit")</th></tr></thead>
+                        <thead><tr><th>@T("Websites") <span class="fw-normal text-muted small">@T("(nur die Zeit, in der das Kind das Programm wirklich benutzt hat)")</span></th><th class="text-end">@T("Zeit")</th></tr></thead>
                         <tbody>
                             @foreach (var site in Model.Sites)
                             {

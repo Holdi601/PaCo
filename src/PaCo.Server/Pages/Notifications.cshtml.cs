@@ -25,6 +25,14 @@ public sealed class NotificationsModel(PaCoDb db, ParentActions actions, Notifie
 
     public string? AppLink { get; private set; }
 
+    /// <summary>Server address to type into the app if scanning does not work.</summary>
+    public string AppServer { get; private set; } = "";
+
+    /// <summary>Download of the parent app (newest GitHub release) and a QR code for it, to scan from the PC screen.</summary>
+    public const string AppDownload = "https://github.com/Holdi601/PaCo/releases/latest/download/PaCo-Eltern.apk";
+
+    public string DownloadQr { get; private set; } = "";
+
     public bool Configured => notifier.Configured;
 
     public string ServerUrl { get; private set; } = "";
@@ -37,6 +45,9 @@ public sealed class NotificationsModel(PaCoDb db, ParentActions actions, Notifie
 
     public string QrDataUri { get; private set; } = "";
 
+    /// <summary>Kinds of push messages the parents switched off (<see cref="PushKinds"/>).</summary>
+    public IReadOnlySet<string> Off { get; private set; } = new HashSet<string>();
+
     public async Task OnGetAsync()
     {
         var fam = await actions.GetFamilyAsync();
@@ -46,30 +57,35 @@ public sealed class NotificationsModel(PaCoDb db, ParentActions actions, Notifie
             await db.SaveChangesAsync();
         }
         Topic = fam.NtfyTopic;
+        Off = PushKinds.All.Where(k => !fam.Pushes(k.Id)).Select(k => k.Id).ToHashSet();
         await LoadAppsAsync(fam.NtfyTopic);
         ServerUrl = notifier.PublicUrl ?? "";
         Host = ServerUrl.Replace("https://", "").Replace("http://", "");
         DeepLink = $"ntfy://{Host}/{Topic}";
-        using var gen = new QRCodeGenerator();
-        using var data = gen.CreateQrCode(DeepLink, QRCodeGenerator.ECCLevel.M);
-        QrDataUri = "data:image/png;base64," + Convert.ToBase64String(new PngByteQRCode(data).GetGraphic(8));
+        QrDataUri = Qr(DeepLink);
     }
 
     private async Task LoadAppsAsync(string topic)
     {
         var now = clock.GetUtcNow();
+        AppServer = (options.Value.PublicUrl ?? $"{Request.Scheme}://{Request.Host}").TrimEnd('/');
+        DownloadQr = Qr(AppDownload);
         Apps = (await db.ParentApps.Where(a => !a.Revoked).ToListAsync())
             .Where(a => a.TokenHash is not null || a.PairExpiresUtc > now).OrderByDescending(a => a.CreatedUtc).ToList();
         AppsOnline = push.Connected(topic);
         if (TempData["AppCode"] is string code)
         {
-            var server = (options.Value.PublicUrl ?? $"{Request.Scheme}://{Request.Host}").TrimEnd('/');
             AppCode = code;
-            AppLink = ParentAppApi.PairLink(server, code);
-            using var gen = new QRCodeGenerator();
-            using var data = gen.CreateQrCode(AppLink, QRCodeGenerator.ECCLevel.M);
-            AppQr = "data:image/png;base64," + Convert.ToBase64String(new PngByteQRCode(data).GetGraphic(8));
+            AppLink = ParentAppApi.PairLink(AppServer, code);
+            AppQr = Qr(AppLink);
         }
+    }
+
+    private static string Qr(string text)
+    {
+        using var gen = new QRCodeGenerator();
+        using var data = gen.CreateQrCode(text, QRCodeGenerator.ECCLevel.M);
+        return "data:image/png;base64," + Convert.ToBase64String(new PngByteQRCode(data).GetGraphic(8));
     }
 
     /// <summary>One-time code (15 minutes) to connect a phone with the PaCo parent app.</summary>
@@ -94,6 +110,17 @@ public sealed class NotificationsModel(PaCoDb db, ParentActions actions, Notifie
         await db.SaveChangesAsync(ct);
         TempData["Message"] = Ui.F("„{0}“ bekommt keine Alarme mehr.", app.Name);
         return RedirectToPage(null, null, "app");
+    }
+
+    /// <summary>Saves which kinds of messages the family wants (unticked boxes = switched off).</summary>
+    public async Task<IActionResult> OnPostKindsAsync(string[]? on, CancellationToken ct)
+    {
+        var fam = await actions.GetFamilyAsync(ct);
+        var wanted = (on ?? []).ToHashSet();
+        fam.PushOff = PushKinds.Off(PushKinds.All.Select(k => k.Id).Where(id => !wanted.Contains(id)));
+        await db.SaveChangesAsync(ct);
+        TempData["Message"] = Ui.T("Gespeichert. Das gilt für alle Eltern-Handys eurer Familie.");
+        return RedirectToPage(null, null, "kinds");
     }
 
     public async Task<IActionResult> OnPostTestAsync(CancellationToken ct)

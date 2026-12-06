@@ -23,6 +23,7 @@
     <!-- Website translations server.{lang}.json (WithCulture=false: ".de" is not a satellite culture here). -->
     <!-- Public half of the offline release signing key (tools/release/sign.cs). -->
     <EmbeddedResource Include="release-signing.pub" LogicalName="PaCo.Server.release-signing.pub" />
+    <EmbeddedResource Include="../../tools/android/setup-child-phone.ps1" LogicalName="PaCo.Server.setup-child-phone.ps1" />
     <EmbeddedResource Include="I18n\*.json" WithCulture="false" LogicalName="PaCo.Server.I18n.%(Filename)%(Extension)" />
     <!-- Translated exercises (tools/exercises/build_bank.py), read at run time by Services/ExerciseBank.cs. -->
     <Content Update="ExerciseBank\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />

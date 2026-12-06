@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Föräldrar</string>
+    <string name="pair_title">Anslut till er PaCo-server</string>
+    <string name="pair_hint">Öppna „Telefonaviseringar“ på PaCo-webbplatsen, tryck på „Anslut telefon“ och skanna QR-koden med kameran – eller ange serveradressen och koden här.</string>
+    <string name="server_url">Serveradress (https://…)</string>
+    <string name="pair_code">Kod (t.ex. K7QX-M2PA)</string>
+    <string name="pin_new">Ny app-PIN (minst 6 siffror)</string>
+    <string name="pin_repeat">Upprepa app-PIN</string>
+    <string name="pin_explain">App-PIN-koden skyddar PaCo även mot någon som känner till telefonens upplåsningskod. Använd inte telefonens PIN-kod.</string>
+    <string name="connect">Anslut</string>
+    <string name="connecting">Ansluter …</string>
+    <string name="pin_too_short">PIN-koden måste innehålla minst 6 siffror.</string>
+    <string name="pin_mismatch">De två PIN-koderna är inte desamma.</string>
+    <string name="pin_trivial">Denna PIN är för lätt att gissa (t.ex. 123456 eller 111111).</string>
+    <string name="pair_failed">Anslutningen misslyckades: %1$s</string>
+    <string name="pair_code_invalid">Koden är felaktig, redan använd eller utgången. Vänligen generera en ny på webbplatsen.</string>
+    <string name="locked_title">PaCo är blockerad</string>
+    <string name="enter_pin">App-PIN</string>
+    <string name="unlock">Lås upp</string>
+    <string name="use_fingerprint">Med fingeravtryck / ansikte</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Felaktig PIN. %1$d försök kvar, sedan återställs appen.</item>
+        <item quantity="one">Felaktig PIN. %1$d försök kvar, sedan återställs appen.</item>
+    </plurals>
+    <string name="wait_seconds">För många felaktiga försök – vänta %1$d sekunder.</string>
+    <string name="wiped">Appen har återställts efter för många felaktiga PIN-koder. Vänlig anslut på nytt via PaCo-webbplatsen.</string>
+    <string name="biometric_title">Lås upp PaCo</string>
+    <string name="biometric_cancel">Använd app-PIN</string>
+    <string name="biometric_changed">En fingeravtryck eller ett ansikte har lagts till på den här telefonen. Av säkerhetsskäl, ange appens PIN-kod en gång.</string>
+    <string name="biometric_offer">Lås upp även med fingeravtryck eller ansiktsigenkänning? (Endast säker biometri, aldrig telefonens PIN-kod.)</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nej</string>
+    <string name="channel_alarm">Alarm</string>
+    <string name="channel_info">Information</string>
+    <string name="channel_service">Anslutning</string>
+    <string name="service_text">Ansluten till %1$s – larm kommer direkt.</string>
+    <string name="service_offline">Ingen anslutning till servern – försök igen.</string>
+    <string name="public_alarm">PaCo: nytt larm</string>
+    <string name="removed">Den här telefonen har tagits bort från PaCo-webbplatsen. Anslut igen för att få alarm.</string>
+    <string name="battery_hint">För att larm alltid ska levereras, tillåt PaCo att köras i bakgrunden utan batteribegränsningar.</string>
+    <string name="open_settings">Öppna inställningar</string>
+</resources>

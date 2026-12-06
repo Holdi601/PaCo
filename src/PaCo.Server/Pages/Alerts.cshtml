@@ -50,7 +50,8 @@
     </div>
     <details class="mt-2">
         <summary>@T("Wie entstehen Alarme?")</summary>
-        <p class="mt-2 mb-0">@Html.Raw(T("PaCo prüft auf dem PC des Kindes <strong>lokal</strong> Fenstertitel (z. B. Suchen) und – wenn eingeschaltet – den sichtbaren Text im aktiven Fenster (z. B. Chats) auf Stichwörter."))
+        <p class="mt-2 mb-0">@Html.Raw(T("PaCo achtet am PC des Kindes <strong>direkt auf dem Gerät</strong> auf Stichwörter: in Suchen und Fenster-Überschriften und – wenn eingeschaltet – im Text auf dem Bildschirm (z. B. Chats)."))
+            @T("Auf dem Handy prüft PaCo eingehende Benachrichtigungen (z. B. Chat-Nachrichten) und – wenn eingeschaltet – den Text auf dem Bildschirm.")
             @T("Hier steht nur der Treffer mit einem kurzen Ausschnitt, keine kompletten Chats.") @Html.Raw(F("Welche Stichwörter, legst du pro Kind unter <a href=\"{0}\">Kinder → Regeln</a> fest.", Html.Encode(Url.Page("/Children/Index"))))
             @Html.Raw(F("Damit du Alarme sofort bemerkst: <a href=\"{0}\">Handy-Benachrichtigungen einrichten</a>.", Html.Encode(Url.Page("/Notifications"))))</p>
     </details>

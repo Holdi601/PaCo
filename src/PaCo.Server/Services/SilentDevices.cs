@@ -40,7 +40,7 @@ public static class SilentDevices
             var fam = await db.Families.IgnoreQueryFilters().SingleAsync(f => f.Id == d.FamilyId, ct);
             var last = d.LastSeenUtc!.Value;
             db.DeviceEvents.Add(Event(d, now, DeviceEventKind.Silent, SilentEvent, Stamp(last, fam)));
-            if (fam.NtfyTopic is { } topic)
+            if (fam.NtfyTopic is { } topic && fam.Pushes(PushKinds.Silent))
             {
                 var lang = await AlertTexts.PushLanguageAsync(db, d.FamilyId, ct);
                 notifier.Enqueue(new PushMessage(topic, Ui.In(lang, SilentTitle, d.Name), Ui.In(lang, SilentText, d.Name, Local(last, fam, lang)),
@@ -61,7 +61,7 @@ public static class SilentDevices
         if (d.LastSeenUtc is not { } last) return;
         var fam = await db.Families.IgnoreQueryFilters().SingleAsync(f => f.Id == d.FamilyId, ct);
         db.DeviceEvents.Add(Event(d, now, DeviceEventKind.Info, BackEvent, Stamp(last, fam)));
-        if (fam.NtfyTopic is { } topic)
+        if (fam.NtfyTopic is { } topic && fam.Pushes(PushKinds.Silent))
         {
             var lang = await AlertTexts.PushLanguageAsync(db, d.FamilyId, ct);
             notifier.Enqueue(new PushMessage(topic, Ui.In(lang, BackTitle, d.Name), Ui.In(lang, BackText, d.Name, Local(last, fam, lang)),

@@ -37,7 +37,7 @@
     <div class="alert alert-info text-center code-alert" role="status">
         <div class="fw-semibold">@Model.NewCodeInfo</div>
         <div id="unlock-code" class="code-box my-2">@Model.NewCode</div>
-        <div class="small mb-2">@T("Das Kind tippt den Code am gesperrten Bildschirm ein. Gilt nur heute und nur einmal – klappt auch, wenn der PC kein Internet hat.")</div>
+        <div class="small mb-2">@T("Dein Kind tippt den Code auf dem Sperrbildschirm am PC oder in PaCo am Handy ein. Gilt nur heute und nur einmal – klappt auch ohne Internet.")</div>
         <div class="d-flex flex-wrap justify-content-center gap-2">
             <button type="button" class="btn btn-sm btn-outline-primary" data-copy="#unlock-code"><span class="ico ico-copy" aria-hidden="true"></span>@T("Code kopieren")</button>
             <button type="button" class="btn btn-sm btn-outline-primary" data-share="#unlock-code" data-share-title="@T("Freischaltcode")" hidden><span class="ico ico-send" aria-hidden="true"></span>@T("Code senden")</button>
@@ -50,7 +50,7 @@
 {
     <div class="alert alert-@w.Level py-2" role="@(w.Level == "danger" ? "alert" : null)">
         @w.Text
-        @if (w.Link is not null) { <a href="@w.Link" class="alert-link ms-1">@T("Ansehen")</a> }
+        @if (w.Link is not null) { <a href="@w.Link" class="alert-link ms-1">@(w.LinkText ?? T("Ansehen"))</a> }
     </div>
 }
 
@@ -85,7 +85,7 @@
                     <span class="step-num" aria-hidden="true">3</span>
                     <div>
                         <div class="fw-semibold">@T("Alarme aufs Handy bekommen")</div>
-                        <div class="small text-muted mb-2">@T("Mit der kostenlosen App ntfy kommen wichtige Alarme sofort aufs Handy (ca. 3 Minuten).")</div>
+                        <div class="small text-muted mb-2">@T("Mit der PaCo-App für Eltern (Android) oder der App ntfy (iPhone) kommen wichtige Alarme sofort aufs Handy. Einrichten dauert etwa 5 Minuten – die Seite erklärt jeden Schritt.")</div>
                         <a asp-page="/Notifications" class="btn btn-outline-primary"><span class="ico ico-phone" aria-hidden="true"></span>@T("Handy einrichten")</a>
                     </div>
                 </li>
@@ -109,6 +109,7 @@
         badge = s.Eval.Reason switch
         {
             BlockReason.LockedByParent => T("Von Eltern gesperrt"),
+            BlockReason.TaskOpen => F("Aufgabe: {0}", c.GetTask()?.Title ?? ""),
             BlockReason.PracticeFirst => T("Erst Übungen lösen"),
             BlockReason.OutsideWindow => T("Außerhalb der erlaubten Zeit"),
             _ => T("Zeit aufgebraucht"),
@@ -227,10 +228,56 @@
                     }
                 </div>
 
+                @if (c.GetTask() is { } task)
+                {
+                    <div class="task-box mb-3" role="status">
+                        <div class="fw-semibold"><span class="ico ico-check-circle me-1" aria-hidden="true"></span>@F("Aufgabe: {0}", task.Title)</div>
+                        <div class="small text-muted">@T("Alle Geräte bleiben gesperrt, bis dieser Code eingegeben wird:") @if (task.Alarm) { <span>@T("(mit Alarm)")</span> }</div>
+                        <div class="code-box my-1">@task.Code</div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-page="/Children/Task" asp-route-id="@c.Id" class="btn btn-sm btn-outline-secondary"><span class="ico ico-list" aria-hidden="true"></span>@T("Code drucken")</a>
+                            <form method="post" asp-page-handler="EndTask">
+                                <input type="hidden" name="child" value="@c.Id" />
+                                <button class="btn btn-sm btn-outline-primary" data-confirm="@F("Aufgabe für {0} beenden? Die Geräte sind dann sofort wieder frei.", c.Name)">@T("Aufgabe beenden")</button>
+                            </form>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <details class="mb-3">
+                        <summary class="small fw-semibold"><span class="ico ico-check-circle text-primary me-1" aria-hidden="true"></span>@T("Aufgabe stellen")</summary>
+                        <form method="post" asp-page-handler="Task" class="mt-2">
+                            <input type="hidden" name="child" value="@c.Id" />
+                            <label for="task-title-@c.Id" class="form-label small mb-1">@T("Was soll erledigt werden?")</label>
+                            <input id="task-title-@c.Id" name="title" class="form-control mb-2" maxlength="80" required placeholder="@T("z. B. Müll runterbringen")" />
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="checkbox" name="alarm" value="true" id="task-alarm-@c.Id" checked />
+                                <label class="form-check-label small" for="task-alarm-@c.Id">@T("Mit Alarm: lauter Ton, solange das gesperrte Gerät an ist und benutzt wird")</label>
+                            </div>
+                            <div class="form-text mb-2">@F("Alle Geräte von {0} werden gesperrt, bis der Code der Aufgabe eingegeben wird. Häng den Code dort auf, wo die Aufgabe erledigt wird – z. B. an der Mülltonne. Er gilt einmal und bis die Aufgabe erledigt ist.", c.Name)</div>
+                            <button class="btn btn-outline-danger btn-sm" data-confirm="@F("{0} jetzt bis zur erledigten Aufgabe sperren?", c.Name)">@T("Aufgabe stellen und Geräte sperren")</button>
+                        </form>
+                    </details>
+                }
+
                 <form method="post" asp-page-handler="Code" class="mb-3 code-form">
                     <input type="hidden" name="child" value="@c.Id" />
-                    <label for="code-minutes-@c.Id" class="form-label small mb-1"><span class="ico ico-key text-primary me-1" aria-hidden="true"></span>@T("Freischaltcode") <span class="text-muted">@T("(zum Eintippen am gesperrten PC – klappt auch offline)")</span></label>
+                    <label for="code-minutes-@c.Id" class="form-label small mb-1"><span class="ico ico-key text-primary me-1" aria-hidden="true"></span>@T("Freischaltcode") <span class="text-muted">@T("(zum Eintippen am gesperrten PC oder in PaCo am Handy – klappt auch offline)")</span></label>
                     <div class="input-group">
+                        @{
+                            var codeTopics = c.GetWeb().BlockedTopics.Select(WebTopics.Find).OfType<WebTopic>().Where(t => WebTopics.CodeAllowed(new ChildPolicy { Adult = c.IsAdult }, t)).ToList();
+                        }
+                        @if (codeTopics.Count > 0)
+                        {
+                            <select name="topic" class="form-select" aria-label="@T("Wofür")">
+                                <option value="">@T("Mehr Zeit")</option>
+                                @foreach (var t in codeTopics)
+                                {
+                                    <option value="@t.Id">@F("Thema öffnen: {0}", S(t.Name))</option>
+                                }
+                            </select>
+                        }
                         <select id="code-minutes-@c.Id" name="minutes" class="form-select">
                             @foreach (var m in UnlockCodes.AllowedMinutes)
                             {
@@ -260,6 +307,10 @@
                                     else if (d.Live is { Active: true } l) { <span class="status-ok">@F("{0} · noch {1}", l.CurrentApp ?? T("aktiv"), Format.Remaining(l.RemainingSeconds))</span> }
                                     else { <span>@T("verbunden")</span> }
                                     · @Format.Duration(d.UsedTodaySeconds)
+                                    @if (d.BatteryPercent is { } battery)
+                                    {
+                                        <span class="d-block text-nowrap @(Format.BatteryLow(battery, d.BatteryCharging) ? "text-danger" : "")"><span class="ico ico-battery me-1" aria-hidden="true"></span>@Format.Battery(battery, d.BatteryCharging, d.BatteryUtc, Model.Now)</span>
+                                    }
                                 </span>
                             </li>
                         }

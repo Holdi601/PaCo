@@ -179,7 +179,14 @@ def parse_array(content):
     try:
         result = json.loads(content[start:end + 1])
     except json.JSONDecodeError as e:
-        raise TranslationError(f"Antwort ist kein gültiges JSON: {e}")
+        # Some models use the language's quotation marks („…“, «…») as JSON string delimiters – repair only the
+        # delimiters (directly after "[" or "," / before "," or "]"), never quotes inside a text.
+        fixed = re.sub(r'([\[,]\s*)[„“”«»‚‘’]', r'\1"', content[start:end + 1])
+        fixed = re.sub(r'[“”«»‘’„](\s*[,\]])', r'"\1', fixed)
+        try:
+            result = json.loads(fixed)
+        except json.JSONDecodeError:
+            raise TranslationError(f"Antwort ist kein gültiges JSON: {e}")
     if not isinstance(result, list) or not all(isinstance(x, str) for x in result):
         raise TranslationError("Antwort enthält Nicht-Text")
     return result

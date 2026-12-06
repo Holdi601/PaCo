@@ -78,3 +78,26 @@ public sealed class WebReportTests
         Assert.True(AiChatbots.IsApp("ChatGPT"));
     }
 }
+
+public class EmergencyContactTests
+{
+    [Fact]
+    public void Parses_names_and_numbers_and_reports_bad_lines()
+    {
+        var (c, bad) = EmergencyContacts.Parse("Mama: +49 170 1234567\r\nOma 0711 / 12 34 56\n\nPapa – 0049 (0)151-9876543\n0800 1110111\nNachbarin: keine Ahnung\nMama doppelt: +491701234567");
+        Assert.Equal(["Mama", "Oma", "Papa", "0800 1110111".Replace(" ", "")], c.Select(x => x.Name));
+        Assert.Equal("+491701234567", c[0].Number);
+        Assert.Equal("0711123456", c[1].Number);
+        Assert.Equal("+491519876543", c[2].Number);
+        Assert.Equal(["Nachbarin: keine Ahnung"], bad);
+        Assert.Equal("Mama: +491701234567\nOma: 0711123456\nPapa: +491519876543\n08001110111", EmergencyContacts.Format(c));
+    }
+
+    [Theory]
+    [InlineData("+49 170 1234567", "0170 1234567", true)]
+    [InlineData("+491701234567", "+491701234567", true)]
+    [InlineData("0711 1234567", "0170 1234567", false)]
+    [InlineData("112", "110", false)]
+    public void Same_number_across_national_and_international_format(string a, string b, bool same) =>
+        Assert.Equal(same, EmergencyContacts.SameNumber(a, b));
+}

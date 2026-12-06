@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Szülői</string>
+    <string name="pair_title">Kapcsolódás a PaCo-szerverhez</string>
+    <string name="pair_hint">Nyissa meg a PaCo weboldalon az „Telefon értesítései” menüpontot, nyomja meg a „Telefon csatlakoztatása” gombot, és olvassa be a QR-kódot a kamerával – vagy itt adja meg a szerver címét és a kódot.</string>
+    <string name="server_url">Kiszolgáló címe (https://…)</string>
+    <string name="pair_code">Kód (pl. K7QX-M2PA)</string>
+    <string name="pin_new">Új alkalmazás PIN-kód (legalább 6 számjegy)</string>
+    <string name="pin_repeat">Ismételd meg az alkalmazás PIN-kódját</string>
+    <string name="pin_explain">Az alkalmazás PIN-kódja a PaCo-t is védi attól, aki ismeri a telefon feloldókódját. Kérjük, ne használja a telefon PIN-kódját.</string>
+    <string name="connect">Kapcsolódás</string>
+    <string name="connecting">Kapcsolódás…</string>
+    <string name="pin_too_short">A PIN-kódnak legalább 6 számjegyből kell állnia.</string>
+    <string name="pin_mismatch">A két PIN-kód nem egyezik.</string>
+    <string name="pin_trivial">Ez a PIN-kód túl könnyen kitalálható (pl. 123456 vagy 111111).</string>
+    <string name="pair_failed">A kapcsolódás sikertelen: %1$s</string>
+    <string name="pair_code_invalid">A kód helytelen, már felhasználták vagy lejárt. Kérjük, generáljon egy újat a weboldalon.</string>
+    <string name="locked_title">A PaCo le van tiltva</string>
+    <string name="enter_pin">Alkalmazás PIN-kódja</string>
+    <string name="unlock">Feloldás</string>
+    <string name="use_fingerprint">Ujjlenyomat / Arcfelismerés</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Hibás PIN. Még %1$d próbálkozás, utána az alkalmazás visszaáll.</item>
+        <item quantity="one">Hibás PIN. Még %1$d kísérlet, majd az alkalmazás visszaáll.</item>
+    </plurals>
+    <string name="wait_seconds">Túl sok hibás próbálkozás – kérjük, várjon %1$d másodpercet.</string>
+    <string name="wiped">Az alkalmazás visszaállításra került a túl sok hibás PIN-kód miatt. Kérjük, csatlakozzon újra a PaCo weboldalon keresztül.</string>
+    <string name="biometric_title">PaCo feloldása</string>
+    <string name="biometric_cancel">App-PIN használata</string>
+    <string name="biometric_changed">Ezen a telefonon ujjlenyomat vagy arc felismerés hozzáadása történt. A biztonság érdekében kérjük, adja meg egyszer az alkalmazás PIN-kódját.</string>
+    <string name="biometric_offer">Feloldás ujjlenyomattal vagy arcfelismeréssel is? (Csak biztonságos biometria, soha ne a telefon PIN-kódja.)</string>
+    <string name="yes">Igen</string>
+    <string name="no">Nem</string>
+    <string name="channel_alarm">Riasztások</string>
+    <string name="channel_info">Információk</string>
+    <string name="channel_service">Kapcsolat</string>
+    <string name="service_text">Kapcsolódva %1$s – a riasztások azonnal megérkeznek.</string>
+    <string name="service_offline">Nincs kapcsolat a szerverrel – próbálja újra.</string>
+    <string name="public_alarm">PaCo: új riasztás</string>
+    <string name="removed">Ezt a telefont eltávolították a PaCo weboldaláról. Kérjük, csatlakoztassa újra az riasztások fogadásához.</string>
+    <string name="battery_hint">Ahhoz, hogy az riasztások mindig megérkezzenek, engedélyezd a PaCo számára, hogy akkumulátor-korlátozás nélkül fusson a háttérben.</string>
+    <string name="open_settings">Beállítások megnyitása</string>
+</resources>

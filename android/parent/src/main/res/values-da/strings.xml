@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Translated automatically from values-de; corrections welcome. -->
+<resources>
+    <string name="app_name">PaCo Forældre</string>
+    <string name="pair_title">Opret forbindelse til jeres PaCo-server</string>
+    <string name="pair_hint">Åbn „Telefonnotifikationer“ på PaCo-webstedet, tryk på „Forbind telefon“, og scan QR-koden med kameraet – eller indtast serveradressen og koden her.</string>
+    <string name="server_url">Serveradresse (https://…)</string>
+    <string name="pair_code">Kode (f.eks. K7QX-M2PA)</string>
+    <string name="pin_new">Ny app-PIN (mindst 6 cifre)</string>
+    <string name="pin_repeat">Gentag app-PIN</string>
+    <string name="pin_explain">App-PIN\'en beskytter PaCo, selv mod nogen, der kender telefonens oplåsningskode. Brug venligst ikke telefonens PIN-kode.</string>
+    <string name="connect">Opret forbindelse</string>
+    <string name="connecting">Opretter forbindelse …</string>
+    <string name="pin_too_short">Pinkoden skal indeholde mindst 6 cifre.</string>
+    <string name="pin_mismatch">De to PIN-koder er ikke ens.</string>
+    <string name="pin_trivial">Denne PIN-kode er for let at gætte (f.eks. 123456 eller 111111).</string>
+    <string name="pair_failed">Forbindelse mislykkedes: %1$s</string>
+    <string name="pair_code_invalid">Koden er forkert, allerede brugt eller udløbet. Opret en ny på hjemmesiden.</string>
+    <string name="locked_title">PaCo er blokeret</string>
+    <string name="enter_pin">App-PIN</string>
+    <string name="unlock">Lås op</string>
+    <string name="use_fingerprint">Med fingeraftryk / ansigt</string>
+    <plurals name="wrong_pin">
+        <item quantity="other">Forkert PIN. %1$d forsøg tilbage, derefter nulstilles appen.</item>
+        <item quantity="one">Forkert PIN. %1$d forsøg tilbage, derefter nulstilles appen.</item>
+    </plurals>
+    <string name="wait_seconds">For mange forkerte forsøg – vent venligst %1$d sekunder.</string>
+    <string name="wiped">Appen er blevet nulstillet efter for mange forkerte PIN-koder. Opret venligst forbindelse igen via PaCo-webstedet.</string>
+    <string name="biometric_title">Lås op for PaCo</string>
+    <string name="biometric_cancel">Brug app-PIN</string>
+    <string name="biometric_changed">Der er tilføjet et fingeraftryk eller ansigt på denne telefon. Indtast venligst app-PIN\'en én gang for sikkerhedens skyld.</string>
+    <string name="biometric_offer">Lås også op med fingeraftryk eller ansigt? (Kun sikker biometri, aldrig telefonens PIN-kode.)</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nej</string>
+    <string name="channel_alarm">Alarm</string>
+    <string name="channel_info">Informationer</string>
+    <string name="channel_service">Forbindelse</string>
+    <string name="service_text">Forbundet med %1$s – alarmer modtages straks.</string>
+    <string name="service_offline">Ingen forbindelse til serveren – prøv igen.</string>
+    <string name="public_alarm">PaCo: ny alarm</string>
+    <string name="removed">Denne telefon er blevet fjernet fra PaCo-webstedet. Opret forbindelse igen for at modtage alarmer.</string>
+    <string name="battery_hint">For at alarmer altid skal kunne komme frem, skal du give PaCo tilladelse til at køre i baggrunden uden batteribegrænsninger.</string>
+    <string name="open_settings">Åbn indstillinger</string>
+</resources>

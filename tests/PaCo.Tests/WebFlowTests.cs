@@ -99,7 +99,7 @@ public partial class WebFlowTests : IClassFixture<PaCoFactory>
         {
             ["Name"] = "Lena", ["ExpiryAction"] = "Logoff", ["Paused"] = "false", ["BlockedApps"] = "Discord.exe\nsteam",
             ["BlockOtherBrowsers"] = "true", ["BlockedSites"] = "https://www.TikTok.com/foo", ["ForceSafeSearch"] = "true",
-            ["YouTubeRestricted"] = "true", ["BlockPrivateBrowsing"] = "true", ["AddPresets"] = "Glücksspiel",
+            ["YouTubeRestricted"] = "true", ["BlockPrivateBrowsing"] = "true", ["Topics"] = "gambling", ["TopicsForm"] = "true",
         };
         for (var i = 0; i < 7; i++)
         {
@@ -124,13 +124,14 @@ public partial class WebFlowTests : IClassFixture<PaCoFactory>
             Assert.Contains("discord", lena.GetBlockedApps());
             Assert.Contains("brave", lena.GetBlockedApps());
             Assert.Contains("tiktok.com", lena.GetWeb().BlockedSites);
-            Assert.Contains("bet365.com", lena.GetWeb().BlockedSites);
+            Assert.Contains("gambling", lena.GetWeb().BlockedTopics);
+            Assert.DoesNotContain("bet365.com", lena.GetWeb().BlockedSites);
         }
 
         // Saving with empty optional fields (no blocked apps/sites) must work too.
         form["BlockedApps"] = "";
         form["BlockedSites"] = "";
-        form.Remove("AddPresets");
+        form.Remove("Topics");
         form["BlockOtherBrowsers"] = "false";
         var savedEmpty = await PostFormAsync(parent, editUrl, await parent.GetStringAsync(editUrl), form);
         Assert.Equal(HttpStatusCode.Redirect, savedEmpty.StatusCode);
@@ -581,7 +582,7 @@ public partial class WebFlowTests : IClassFixture<PaCoFactory>
         }
 
         string[] pages = ["/Dashboard", "/Children", $"/Children/Edit/{child}", $"/Children/Stats/{child}", "/Devices",
-            $"/Devices/Log/{device}", $"/Devices/Location/{device}", "/Alerts", "/Family", "/Notifications", "/Account/Manage"];
+            $"/Devices/Log/{device}", $"/Devices/Location/{device}", $"/Children/PhoneApps/{child}", $"/Children/Task/{child}", "/Alerts", "/Family", "/Notifications", "/Account/Manage"];
         foreach (var lang in PaCo.Shared.I18n.Languages.All)
         {
             var page = await b.GetStringAsync("/Account/Manage");

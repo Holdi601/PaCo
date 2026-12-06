@@ -19,7 +19,7 @@ public enum LocationMode
     Off,
     /// <summary>Only when a parent presses "Jetzt orten".</summary>
     OnRequest,
-    /// <summary>Every 15 minutes, plus on request.</summary>
+    /// <summary>Every 15 minutes on PCs, every minute on phones, plus on request.</summary>
     Continuous,
 }
 
@@ -160,6 +160,9 @@ public sealed record UsageReport
 
     /// <summary>Website host → seconds in front (only growing within a day).</summary>
     public IReadOnlyDictionary<string, long>? Sites { get; init; }
+
+    /// <summary>Tasks finished with their code on this device (the server then ends the task everywhere).</summary>
+    public IReadOnlyList<Guid>? TasksDone { get; init; }
 }
 
 public enum DeviceEventKind
@@ -190,6 +193,8 @@ public enum DeviceEventKind
     SiteBlocked,
     /// <summary>The child used an AI chatbot (website or app) – only when the parents want to know.</summary>
     AiChatbot,
+    /// <summary>The keyword alarms cannot see everything (phone: notification access or the accessibility service is off).</summary>
+    AlertsOff,
 }
 
 public sealed record DeviceEvent
@@ -258,6 +263,19 @@ public sealed record SyncRequest
 
     /// <summary>Exercise blocks solved since the last successful sync.</summary>
     public IReadOnlyList<Exercises.PracticeResult> PracticeResults { get; init; } = [];
+
+    /// <summary>Battery of a laptop or phone (null = no battery, e.g. a desktop PC).</summary>
+    public BatteryStatus? Battery { get; init; }
+}
+
+/// <summary>Charge level reported with every sync – shown to the parents on the device card.</summary>
+public sealed record BatteryStatus
+{
+    /// <summary>0–100.</summary>
+    public int Percent { get; init; }
+
+    /// <summary>Plugged in and charging (or full on the charger).</summary>
+    public bool Charging { get; init; }
 }
 
 /// <summary>A program from the PC's Start menu: process name (without .exe), shortcut name, program description.</summary>
